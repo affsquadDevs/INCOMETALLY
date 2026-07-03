@@ -22,7 +22,7 @@ export async function generateMetadata({
       title: t('metaTitle'),
       description: t('metaDescription'),
       type: 'website',
-      url: `${siteConfig.domain}/guides`,
+      url: buildAlternates(locale, '/guides').canonical,
     },
   };
 }

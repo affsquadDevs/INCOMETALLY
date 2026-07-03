@@ -21,7 +21,7 @@ export async function generateMetadata({
       title: t('meta.title'),
       description: t('meta.description'),
       type: 'website',
-      url: '/net-salary-calculator',
+      url: buildAlternates(locale, '/net-salary-calculator').canonical,
     },
   };
 }

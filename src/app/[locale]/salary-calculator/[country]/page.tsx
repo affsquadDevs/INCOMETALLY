@@ -56,7 +56,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const url = `${siteConfig.domain}/salary-calculator/${params.country.toLowerCase()}`;
+  const url = buildAlternates(
+    params.locale,
+    `/salary-calculator/${params.country.toLowerCase()}`
+  ).canonical;
 
   return {
     title: country.title,

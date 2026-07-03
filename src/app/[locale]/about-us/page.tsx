@@ -20,7 +20,7 @@ export async function generateMetadata({
     openGraph: {
       title: about.title,
       description: md('about'),
-      url: '/about-us',
+      url: buildAlternates(locale, '/about-us').canonical,
       type: 'website',
     },
   };
