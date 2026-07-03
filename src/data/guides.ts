@@ -1742,6 +1742,277 @@ Freelancing can pay well, but a higher rate is not automatically more money. Onc
       },
     ],
   },
+  {
+    slug: 'how-bonuses-are-taxed',
+    pillar: 'income-tax',
+    title: 'How Bonuses Are Taxed: Why Your Take-Home Bonus Is Smaller Than Expected',
+    description:
+      "Bonuses aren't taxed at a special rate — they're withheld aggressively. Learn how US and UK bonus taxation really works and why your take-home is smaller.",
+    date: '2026-07-03',
+    updated: '2026-07-03',
+    keywords: [
+      'how bonuses are taxed',
+      'bonus tax rate',
+      'supplemental wage withholding',
+      'bonus take-home pay',
+      'PAYE bonus tax UK',
+      'bonus withholding vs tax',
+    ],
+    content: `Getting a bonus feels great until you see the deposit. A £5,000 or $5,000 bonus almost never lands in your account as £5,000 or $5,000, and the gap can be large enough to feel like a mistake. It usually is not a mistake. In most cases your bonus is taxed the same way as the rest of your income, but the *way it is withheld* at the moment of payment can make the deduction look far heavier than your true tax bill. Understanding that difference is the key to knowing what you will actually keep.
+
+This guide explains the mechanism behind bonus taxation, walks through labelled US and UK examples, and shows why the amount taken at payday is often not the final word. Because rules and thresholds differ by country and change over time, treat every figure here as illustrative and confirm the current numbers for your own situation.
+
+## There is no special "bonus tax rate"
+
+The most common myth is that bonuses are taxed at a punitive, higher rate than ordinary earnings. That is not how it works. A bonus is treated as ordinary taxable income and is taxed at your normal rates. What differs is **withholding** — the amount your employer holds back and sends to the tax authority when the bonus is paid. Withholding is only an estimate of what you owe. Your actual tax liability is settled when you file a return (in the US) or across the tax year through the PAYE system (in the UK), and any over-collection can come back to you.
+
+If your take-home bonus looks small, the culprit is usually one of three things: a flat withholding rate applied at payment, the bonus temporarily pushing you into a higher marginal band, or payroll software annualising a one-off payment. Each is explained below.
+
+## How bonuses are taxed in the United States
+
+For US employees, a bonus is a type of "supplemental wage." Employers can withhold federal income tax on it in one of two ways:
+
+- **Flat-rate (percentage) method.** If the bonus is identified separately from regular wages, the employer may withhold federal income tax at a flat **22%**. Any supplemental wages above **$1 million** in a calendar year are withheld at **37%**. (Source: IRS Publication 15, for use in 2026.)
+- **Aggregate method.** The employer combines the bonus with a recent regular paycheck and withholds as if that larger amount were your normal pay, which can pull a lot more tax at the moment of payment.
+
+Either way, the bonus is *also* subject to Social Security tax (6.2% up to the annual wage base), Medicare (1.45%, plus a 0.9% Additional Medicare surcharge above high-income thresholds), and any applicable state and local income tax.
+
+The critical point: **22% is a withholding rate, not your tax rate.** If your marginal federal rate is only 12%, too much was withheld and you recover the difference as a refund when you file. If your marginal rate is 32% or 35%, the flat 22% may under-withhold, and you could owe more at filing. The bonus itself did not change the tax you owe — only the timing and size of what was collected up front.
+
+### Illustrative US example
+
+*Illustrative only — assumes a single filer, separately paid bonus, flat method, 2026 figures.* Suppose you receive a $10,000 bonus.
+
+| Item | Rate | Amount withheld |
+| --- | --- | --- |
+| Federal income tax (flat supplemental) | 22% | $2,200 |
+| Social Security | 6.2% | $620 |
+| Medicare | 1.45% | $145 |
+| **Total federal payroll withholding** | **29.65%** | **$2,965** |
+| **Net bonus (before any state tax)** | | **$7,035** |
+
+If your actual marginal income-tax rate for the year turns out to be 12%, part of that $2,200 comes back to you at filing. State income tax, where it applies, would reduce the net further.
+
+## How bonuses are taxed in the United Kingdom
+
+The UK has no separate bonus tax. A bonus runs through **PAYE** and is taxed at your **marginal rate** alongside your salary, and it is subject to **National Insurance** as well. For England, Wales and Northern Ireland in **2026/27**, the bands are:
+
+| Band | Taxable income (2026/27) | Income tax | Employee NI |
+| --- | --- | --- | --- |
+| Personal Allowance | Up to £12,570 | 0% | 0% up to £12,570 |
+| Basic rate | £12,571 – £50,270 | 20% | 8% |
+| Higher rate | £50,271 – £125,140 | 40% | 2% |
+| Additional rate | Over £125,140 | 45% | 2% |
+
+*(Scotland sets its own income tax bands, so Scottish taxpayers face different rates. NI bands align to the same £12,570 and £50,270 thresholds.)*
+
+Two quirks make UK bonuses feel especially heavy:
+
+1. **Marginal-rate stacking.** A bonus sits on top of your salary, so it is taxed at your *highest* band. If your salary is already in the higher-rate band, the whole bonus is taxed at 40% plus 2% NI before you see it.
+2. **PAYE month-based smoothing.** PAYE often treats a one-off bonus as if you will earn that much *every* month, temporarily over-taxing the payment. Because PAYE is cumulative across the tax year, this usually self-corrects in later paychecks, so an unusually harsh single deduction is frequently recovered automatically.
+
+There is also the **"60% trap"**: once total income exceeds £100,000, the Personal Allowance is withdrawn by £1 for every £2 earned, disappearing entirely at £125,140. A bonus that crosses £100,000 can therefore be taxed at an effective marginal rate of around 60% within that band (2026/27 thresholds).
+
+### Illustrative UK example
+
+*Illustrative only — England/Wales/NI, higher-rate taxpayer, 2026/27 rates.* Suppose your salary already exceeds £50,270 and you receive a £5,000 bonus. The whole bonus falls in the higher-rate band:
+
+| Deduction | Rate | Amount |
+| --- | --- | --- |
+| Income tax | 40% | £2,000 |
+| National Insurance | 2% | £100 |
+| **Total deducted** | **42%** | **£2,100** |
+| **Net bonus** | | **£2,900** |
+
+A basic-rate taxpayer whose bonus stays within the basic band would instead lose roughly 20% tax plus 8% NI — about 28% — keeping around £3,600 of the same £5,000. Student loan repayments, where they apply, would reduce take-home further.
+
+## Why the payday figure often overstates your real tax
+
+Pulling the threads together, the deduction you see on a bonus payslip is a *withholding estimate*, not a final settlement:
+
+- In the **US**, the flat 22% is a convention. Your true liability is reconciled on your annual return, so over-withholding returns as a refund and under-withholding becomes a balance due.
+- In the **UK**, cumulative PAYE and month-based smoothing mean an unusually large one-off deduction often evens out over the remaining pay periods of the tax year.
+
+If you want to see your whole-year picture rather than a single distorted payslip, model your salary plus bonus together. Our [salary calculator](/salary-calculator) lets you add a one-off payment and see estimated annual take-home, which is far more meaningful than the payday snapshot.
+
+## Ways to keep more of a bonus
+
+- **Pension contributions.** Paying part or all of a bonus into a pension (a "bonus sacrifice" in the UK, or a 401(k) deferral in the US) can reduce the taxable amount and, in the UK, cut NI too.
+- **Timing.** Where you have a say, taking a bonus in a year when your other income is lower can keep more of it in lower bands.
+- **Check your tax code or W-4.** In the UK, verify your tax code after a large bonus so any smoothing correction flows through; in the US, adjust your W-4 if bonuses routinely leave you over- or under-withheld.
+
+For the machinery behind these figures, see our guides on [how income tax works](/guides/how-income-tax-works), [understanding tax brackets](/guides/understanding-tax-brackets), [tax deductions explained](/guides/tax-deductions-explained), and [what take-home pay actually means](/guides/what-is-take-home-pay).
+
+## Final thoughts
+
+A bonus is not taxed by some special penalty rate — it is ordinary income that is simply *withheld* aggressively at the moment it is paid. In the US the flat 22% supplemental rate is reconciled on your tax return; in the UK cumulative PAYE usually corrects an over-harsh single deduction over the rest of the year. The real drivers of a smaller-than-expected bonus are marginal-rate stacking, flat withholding conventions, and payroll smoothing — not a hidden tax on success.
+
+Tax rates, allowances and thresholds change from year to year and vary by country and region, and the figures in this guide are illustrative for the tax years stated. For decisions that matter to your finances, confirm the current rules for your jurisdiction and consider consulting a qualified tax professional or accountant.`,
+    sources: [
+      {
+        label: "IRS Publication 15 (Circular E), Employer's Tax Guide (for use in 2026)",
+        url: 'https://www.irs.gov/publications/p15',
+      },
+      {
+        label: 'GOV.UK – Income Tax rates and Personal Allowances',
+        url: 'https://www.gov.uk/income-tax-rates',
+      },
+      {
+        label: 'House of Commons Library – Direct taxes: Rates and allowances for 2026/27',
+        url: 'https://commonslibrary.parliament.uk/research-briefings/cbp-10618/',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Are bonuses taxed at a higher rate than my salary?',
+        answer:
+          'No. A bonus is ordinary taxable income taxed at your normal rates. What makes it look heavily taxed is withholding at the moment of payment — for example the US flat 22% supplemental rate, or a bonus stacking on top of your salary into a higher UK band. Your actual tax is reconciled on your US return or across the year through UK PAYE, so over-withholding can come back to you.',
+      },
+      {
+        question: 'What is the US flat withholding rate on bonuses?',
+        answer:
+          'When a bonus is paid separately from regular wages, employers may withhold federal income tax at a flat 22%, rising to 37% on supplemental wages above $1 million in a calendar year (IRS Publication 15, 2026). This is a withholding rate, not your final tax rate — you settle up when you file. Social Security and Medicare taxes also apply, plus any state and local tax.',
+      },
+      {
+        question: 'Why did my UK bonus lose so much to tax in one month?',
+        answer:
+          'UK PAYE often treats a one-off bonus as if you will earn that amount every month, temporarily over-taxing it. Because PAYE is cumulative across the tax year, the excess usually corrects itself in later paychecks. A bonus is also taxed at your marginal rate plus National Insurance, so higher-rate earners typically lose about 42% up front (2026/27 rates).',
+      },
+      {
+        question: 'Can I reduce the tax on my bonus?',
+        answer:
+          'Often, yes. Paying a bonus into a pension (a UK bonus sacrifice, or a US 401(k) deferral) can lower the taxable amount and, in the UK, cut National Insurance too. Timing a bonus for a lower-income year and keeping your tax code or W-4 accurate can also help. Rules vary by country and year, so confirm current thresholds or consult a tax professional.',
+      },
+    ],
+  },
+  {
+    slug: 'tax-residency-working-abroad',
+    pillar: 'income-tax',
+    title: 'Tax Residency Explained: How Your Income Is Taxed When You Work Abroad',
+    description:
+      'Understand tax residency when working abroad: how countries decide residency, the 183-day rule myth, double-taxation relief, and a pre-move checklist.',
+    date: '2026-07-03',
+    updated: '2026-07-03',
+    keywords: [
+      'tax residency',
+      'working abroad taxes',
+      '183-day rule',
+      'double taxation treaty',
+      'substantial presence test',
+      'foreign earned income exclusion',
+    ],
+    content: `Taking a job in another country changes more than your commute and your currency. It can change *which* government has the right to tax your salary, your savings interest, and even income you earn back home. The concept that decides this is **tax residency** — and it is not the same thing as your nationality, your visa, or where your employer is based.
+
+Many people assume that spending fewer than 183 days in a country means they owe it nothing. That "183-day rule" is one of the most persistent myths in international tax. In reality, most countries use a bundle of tests — where you keep a home, where your family and economic life sit, and how many days you spend there — and a day count is only one piece. This guide explains how residency is actually determined, how double taxation is avoided, and what to check before you move.
+
+## Residency vs. nationality vs. domicile
+
+These three ideas get muddled constantly, so it is worth separating them:
+
+- **Nationality (citizenship)** is your legal relationship with a country. For most people it has no direct bearing on income tax. The main exception is the United States, which taxes its citizens and green-card holders on worldwide income *regardless of where they live*.
+- **Tax residency** is a status defined by each country's tax law. It usually determines whether you are taxed on your worldwide income or only on income arising in that country.
+- **Domicile** is a separate, longer-term concept used in some jurisdictions (notably the UK) that broadly reflects your permanent home. It can affect how certain foreign income and inheritances are treated, independent of residency.
+
+You can be a citizen of one country, tax-resident in a second, and domiciled in a third at the same time.
+
+## How countries decide you are resident
+
+Most residency tests combine several factors. The table below shows how three widely used systems approach it. Rules and thresholds change, so always confirm the current position with the official source before relying on it.
+
+| Country | Core test | Day count that matters | Notes |
+|---|---|---|---|
+| United Kingdom | Statutory Residence Test (automatic overseas tests, automatic UK tests, then a "sufficient ties" test) | 183+ days in a tax year is automatically resident; fewer days may still be resident depending on ties | UK tax year runs 6 April–5 April |
+| United States | Green-card test **or** Substantial Presence Test | 31 days in the current year **and** 183 weighted days over 3 years | US also taxes citizens abroad on worldwide income |
+| Germany | Residence (a dwelling you keep and use) **or** habitual abode | No fixed 183-day threshold in domestic law; a long-term home can trigger residency much sooner | Habitual abode broadly means a non-temporary stay |
+
+### The UK Statutory Residence Test
+
+The UK does not rely on a single day count. Its Statutory Residence Test works in order: first the automatic overseas tests (which can make you non-resident), then the automatic UK tests, then a "sufficient ties" test that weighs connections such as family, accommodation, work, and prior presence against the number of days you spend in the UK. Spending 183 or more days in a UK tax year makes you automatically resident with no further analysis needed, but you can also become resident with far fewer days if you have enough ties.
+
+### The US Substantial Presence Test
+
+If you are not a US citizen or green-card holder, the Substantial Presence Test decides residency. You meet it if you are present in the US for **at least 31 days in the current year** and **183 or more "weighted" days** across a three-year window, counting all days this year, one-third of last year's days, and one-sixth of the days from the year before that.
+
+**Illustrative example (not tax advice):** Suppose someone spends 120 days in the US this year, 120 last year, and 120 the year before. The weighted total is 120 + (120 ÷ 3) + (120 ÷ 6) = 120 + 40 + 20 = **180 days**. That is below 183, so on those figures alone they would *not* meet the test — even though the raw total across three years is 360 days.
+
+### Germany and the "dwelling" trap
+
+Germany illustrates why the 183-day rule is unreliable as a universal test. Under German domestic law, you can become tax-resident simply by keeping a home ("Wohnsitz") that you use, or by having a "habitual abode" — a stay that is not merely temporary. Signing a long-term lease can be enough to create a filing obligation well before you hit any day count.
+
+## The 183-day rule: what it really means
+
+The 183-day figure is real, but it is usually a **tax-treaty** concept, not a domestic residency test. In a typical double-taxation treaty, employment income earned by a resident of one country while working short-term in another can remain taxable only at home if three conditions all hold: the worker spends no more than 183 days in the other country in the relevant period, the pay comes from an employer that is not resident there, and the cost is not borne by a permanent establishment in that country. Miss any condition and the exemption falls away. So the rule protects certain short assignments — it does not set a blanket "under 183 days = tax-free" threshold.
+
+## Avoiding double taxation
+
+If two countries both claim you, you are not necessarily taxed twice. Several mechanisms exist:
+
+- **Tax treaties and tie-breaker rules.** Where a treaty applies and you are resident in both countries under domestic law, the treaty's tie-breaker tests (based on the OECD Model) assign residency to one country by working through a sequence: permanent home available to you, then centre of vital interests (personal and economic ties), then habitual abode, then nationality, and finally mutual agreement between the tax authorities.
+- **Foreign tax credits.** Many countries let you credit tax already paid abroad against domestic tax on the same income, so you effectively pay the higher of the two rates rather than both in full.
+- **Exemptions and exclusions.** Some systems exempt qualifying foreign income. US citizens abroad, for example, may use the Foreign Earned Income Exclusion (Form 2555) to exclude up to **$130,000 of foreign earned income for the 2025 tax year** if they meet the bona fide residence test or the physical presence test (330 full days abroad in a 12-month period). Passive income such as dividends, interest, and pensions does not qualify.
+
+Which mechanism applies depends on the specific treaty and the two countries involved, so the same move can be handled very differently depending on the pairing.
+
+## A practical checklist before you move
+
+1. **Identify both countries' domestic residency rules** — day counts, home/dwelling tests, and any ties tests.
+2. **Check whether a tax treaty exists** between them and read its tie-breaker and employment-income articles.
+3. **Track your days precisely**, including partial days, since thresholds can turn on a single day.
+4. **Keep evidence** of where your home, family, and economic life sit — leases, utility bills, employment contracts.
+5. **Model your take-home pay** in each scenario. Our [salary calculator](/salary-calculator) and our comparison of [take-home pay in the US, UK, and Germany](/guides/take-home-pay-us-uk-germany) can help you estimate the gross-to-net difference before you commit.
+
+To go deeper on the underlying mechanics, see our explainer on [how income tax works](/guides/how-income-tax-works) and our [guide to social security contributions](/guides/social-security-contributions-guide), which are handled separately from income tax and often follow their own cross-border rules.
+
+## Final thoughts
+
+Tax residency is decided by a combination of tests — home, ties, economic life, and days — and the 183-day rule is only a fragment of that picture, often relevant mainly inside tax treaties. Double taxation is usually avoidable through treaties, foreign tax credits, and exclusions, but the outcome depends heavily on the specific countries and the treaty between them.
+
+The figures and thresholds in this guide reflect the tax years indicated and can change from year to year; rates, allowances, and even the tests themselves are periodically revised. Nothing here is personalised tax advice. Before you act on a move abroad, confirm the current rules with the official tax authorities in both countries and consult a qualified cross-border tax professional about your own situation.`,
+    sources: [
+      {
+        label: 'IRS – Substantial Presence Test',
+        url: 'https://www.irs.gov/individuals/international-taxpayers/substantial-presence-test',
+      },
+      {
+        label: 'IRS – Figuring the Foreign Earned Income Exclusion (2025 amount)',
+        url: 'https://www.irs.gov/individuals/international-taxpayers/figuring-the-foreign-earned-income-exclusion',
+      },
+      {
+        label: 'GOV.UK – RDR3: Statutory Residence Test guidance',
+        url: 'https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt/guidance-note-for-statutory-residence-test-srt-rdr3',
+      },
+      {
+        label: 'GOV.UK / HMRC – Double taxation agreements: dual residents (tie-breaker)',
+        url: 'https://www.gov.uk/hmrc-internal-manuals/international-manual/intm154020',
+      },
+      {
+        label: 'PwC Worldwide Tax Summaries – Germany: Individual residence',
+        url: 'https://taxsummaries.pwc.com/germany/individual/residence',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Does spending fewer than 183 days in a country mean I owe no tax there?',
+        answer:
+          "Not necessarily. The 183-day figure is mainly a tax-treaty concept for certain short work assignments, not a universal residency test. Many countries can make you tax-resident on other grounds — such as keeping a home there or having strong family and economic ties — with far fewer than 183 days. Germany, for example, can treat you as resident based on a long-term dwelling regardless of day count. Always check both countries' domestic rules.",
+      },
+      {
+        question: 'If two countries both consider me resident, will I be taxed twice?',
+        answer:
+          'Usually not in full. If a double-taxation treaty exists, its tie-breaker rules assign residency to one country using a sequence of tests: permanent home, centre of vital interests, habitual abode, nationality, and finally agreement between the authorities. Even without a treaty, foreign tax credits often let you offset tax paid abroad against domestic tax on the same income, so you typically pay the higher of the two rates rather than both.',
+      },
+      {
+        question: 'How does the US Substantial Presence Test work?',
+        answer:
+          "It applies to people who are not US citizens or green-card holders. You are treated as a US resident for tax if you are present at least 31 days in the current year and reach 183 weighted days over three years — counting all current-year days, one-third of the prior year's days, and one-sixth of the days from the year before that. Because of the weighting, a raw three-year total above 183 does not automatically mean you meet the test.",
+      },
+      {
+        question: 'As a US citizen working abroad, do I still file US taxes?',
+        answer:
+          'Yes. The US taxes its citizens and green-card holders on worldwide income wherever they live. You generally must still file, but relief mechanisms can reduce or eliminate double taxation — including the Foreign Earned Income Exclusion (up to $130,000 of foreign earned income for the 2025 tax year, if you qualify) and foreign tax credits. Eligibility depends on tests such as the bona fide residence or physical presence test, so confirm your position with a professional.',
+      },
+    ],
+  },
 ];
 
 /**
