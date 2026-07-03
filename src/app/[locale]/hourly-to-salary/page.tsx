@@ -27,7 +27,7 @@ export async function generateMetadata({
       title: t('meta.title'),
       description: t('meta.ogDescription'),
       type: 'website',
-      url: '/hourly-to-salary',
+      url: buildAlternates(locale, '/hourly-to-salary').canonical,
     },
   };
 }

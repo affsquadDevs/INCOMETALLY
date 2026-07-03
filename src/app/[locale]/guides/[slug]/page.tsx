@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const url = `${siteConfig.domain}/guides/${guide.slug}`;
+  const url = buildAlternates(params.locale, `/guides/${guide.slug}`).canonical;
   const author = getLocalizedAuthor(guide.authorId, params.locale);
   const pillar = getLocalizedPillar(guide.pillar, params.locale);
 
@@ -116,7 +116,7 @@ export default async function GuidePage({ params }: PageProps) {
   // Strip a leading H1 from the markdown so each page has a single H1 (the header below)
   const contentBody = guide.content.replace(/^#\s+.+\n+/, '');
   const toc = extractTOC(contentBody);
-  const url = `${siteConfig.domain}/guides/${guide.slug}`;
+  const url = buildAlternates(params.locale, `/guides/${guide.slug}`).canonical;
   const breadcrumbs = [
     { name: t('breadcrumbHome'), url: siteConfig.domain },
     { name: t('breadcrumbGuides'), url: `${siteConfig.domain}/guides` },

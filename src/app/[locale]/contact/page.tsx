@@ -18,7 +18,7 @@ export async function generateMetadata({
     openGraph: {
       title: contactPage.metaTitle,
       description: md('contact'),
-      url: '/contact',
+      url: buildAlternates(locale, '/contact').canonical,
       type: 'website',
     },
   };

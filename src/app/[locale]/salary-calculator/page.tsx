@@ -34,7 +34,7 @@ export async function generateMetadata({
       title: t('metaTitle'),
       description: t('metaDescription'),
       type: 'website',
-      url: `${siteConfig.domain}/salary-calculator`,
+      url: buildAlternates(locale, '/salary-calculator').canonical,
     },
     robots: {
       index: true,

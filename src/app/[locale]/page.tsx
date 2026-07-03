@@ -22,7 +22,7 @@ export async function generateMetadata({
     openGraph: {
       title: t('meta.title'),
       description: t('meta.description'),
-      url: '/',
+      url: buildAlternates(locale, '/').canonical,
       type: 'website',
     },
   };

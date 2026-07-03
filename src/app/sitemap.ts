@@ -5,7 +5,8 @@ import { buildAlternates } from '@/i18n/seo';
 import { locales } from '@/i18n/routing';
 
 // Fixed build-stable timestamp (no Date.now()) so the sitemap is deterministic.
-const LAST_MODIFIED = '2026-06-01';
+// Bump on meaningful site-wide changes (canonical/content) to prompt a recrawl.
+const LAST_MODIFIED = '2026-07-03';
 
 type ChangeFrequency = MetadataRoute.Sitemap[number]['changeFrequency'];
 
