@@ -117,6 +117,22 @@ export default async function NetSalaryCalculatorPage({
             <p>{t('explainer.p3')}</p>
           </div>
         </section>
+
+        {/* What affects your net salary */}
+        <section className="mt-12 bg-white rounded-lg border border-black border-opacity-10 p-8 lg:p-12 text-left">
+          <h2 className="text-2xl md:text-3xl font-normal text-black mb-4">
+            {t('factors.heading')}
+          </h2>
+          <div className="space-y-4 text-base text-black opacity-80 leading-relaxed">
+            <p>{t('factors.intro')}</p>
+            <ul className="list-disc list-inside space-y-2">
+              {(t.raw('factors.items') as string[]).map((item, i) => (
+                <li key={i}>{item}</li>
+              ))}
+            </ul>
+            <p>{t('factors.closing')}</p>
+          </div>
+        </section>
       </div>
     </div>
   );

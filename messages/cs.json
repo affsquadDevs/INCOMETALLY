@@ -550,7 +550,7 @@
   "netPage": {
     "meta": {
       "title": "Kalkulačka čisté mzdy – Vypočítejte svou čistou výplatu",
-      "description": "Bezplatná kalkulačka čisté mzdy. Spočítejte si čistou výplatu po odečtení daně z příjmu a sociálních odvodů pro USA, Německo a Velkou Británii."
+      "description": "Bezplatná kalkulačka čisté mzdy: spočítejte si čistý příjem po zdanění a odvodech na sociální pojištění v devíti zemích, aktualizováno pro rok 2026."
     },
     "title": "Kalkulačka čisté mzdy",
     "intro": "Vypočítejte si čistý příjem (mzdu, kterou si odnesete domů) po odečtení daní a sociálních odvodů. Naše komplexní kalkulačka mzdy vám pomůže přesně pochopit, kolik dostanete po všech srážkách.",
@@ -563,7 +563,7 @@
       "net": "Čistý příjem (mzda, kterou si odnesete domů)",
       "effectiveRate": "Efektivní daňové sazby"
     },
-    "availability": "Dostupné pro více zemí včetně Spojených států, Německa a Velké Británie. Vyberte si zemi a začněte s přesnými, aktuálními výpočty daní pro rok 2026.",
+    "availability": "Dostupné pro devět zemí — Spojené státy, Velkou Británii, Německo, Francii, Španělsko, Itálii, Polsko, Portugalsko a Švédsko. Vyberte tu svou a začněte s přesnými a aktuálními výpočty daní pro daňový rok 2026.",
     "specialized": "Můžete také využít naše specializované kalkulačky:",
     "links": {
       "hourly": "Převodník z hodinové sazby na mzdu",
@@ -575,7 +575,18 @@
       "heading": "Co je čistá mzda?",
       "p1": "Vaše <b>čistá mzda</b> – často nazývaná mzda, kterou si odnesete domů – je částka, která skutečně dorazí na váš bankovní účet po odečtení povinných srážek z hrubé mzdy. Hrubá mzda je hlavní údaj ve vaší pracovní smlouvě; čistá mzda je to, s čím můžete plánovat rozpočet a utrácet.",
       "p2": "Rozdíl mezi nimi tvoří <b>daň z příjmu</b> a <b>sociální odvody</b>. Daň z příjmu je obvykle progresivní, což znamená, že vyšší části vašeho příjmu jsou zdaněny vyššími sazbami. Sociální odvody financují programy jako státní důchody, zdravotní péči a pojištění v nezaměstnanosti a přesné sazby závisí na tom, kde žijete.",
-      "p3": "Protože každá země počítá tyto srážky jinak, stejná hrubá mzda může vést k velmi rozdílné čisté výplatě ve Spojených státech, Německu nebo Velké Británii. Vyberte si zemi výše a zobrazte podrobný rozpis pro konkrétní zemi pro daňový rok 2026."
+      "p3": "Protože každá země počítá tyto odvody jinak, může stejná hrubá mzda znamenat velmi rozdílný čistý příjem místo od místa. IncomeTally podporuje devět zemí — Spojené státy, Velkou Británii, Německo, Francii, Španělsko, Itálii, Polsko, Portugalsko a Švédsko — takže si výše vyberte tu svou a získejte podrobný přehled na míru dané zemi pro daňový rok 2026."
+    },
+    "factors": {
+      "heading": "Co ovlivňuje vaši čistou mzdu",
+      "intro": "Dva lidé se stejnou hrubou mzdou si mohou domů odnést velmi rozdílné částky. Velikost rozdílu mezi hrubou a čistou mzdou závisí na několika faktorech, z nichž většinu vám kalkulačka umožňuje upravit:",
+      "items": [
+        "Daňová pásma — kolik vašeho příjmu spadá do jednotlivých progresivních sazeb a jaká nezdanitelná částka nebo základní sleva vám náleží.",
+        "Sociální odvody a odvody ze mzdy — příspěvky zaměstnance na důchodové, zdravotní a nemocenské pojištění, které se mezi zeměmi výrazně liší a někdy se zastavují na horním stropu.",
+        "Situace vaší domácnosti — v několika zemích konečnou částku mění společné zdanění s manželem či manželkou, vyživované děti nebo regionální a místní daně.",
+        "Odpočty před zdaněním — příspěvky na penzijní či důchodové spoření a podobné úlevy, které snižují váš základ daně ještě před uplatněním daně z příjmu."
+      ],
+      "closing": "Upravte tyto hodnoty tam, kde jsou na stránce dané země dostupné, a posuňte se od hrubého odhadu k částce, která odráží vaši skutečnou situaci."
     }
   },
   "hourlyPage": {

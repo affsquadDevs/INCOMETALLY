@@ -548,7 +548,7 @@
   "netPage": {
     "meta": {
       "title": "Nettogehalt-Rechner - Berechnen Sie Ihr Nettogehalt",
-      "description": "Kostenloser Nettogehalt-Rechner. Ermitteln Sie Ihr Nettogehalt nach Einkommensteuer und Sozialabgaben fuer die USA, Deutschland und Grossbritannien."
+      "description": "Kostenloser Nettolohn-Rechner: Berechnen Sie Ihr Nettogehalt nach Steuern und Sozialabgaben für neun Länder — aktualisiert für das Steuerjahr 2026."
     },
     "title": "Nettogehalt-Rechner",
     "intro": "Berechnen Sie Ihr Nettoeinkommen (Nettogehalt) nach Steuern und Sozialabgaben. Unser umfassender Gehaltsrechner hilft Ihnen zu verstehen, wie viel Sie nach allen Abzuegen genau erhalten.",
@@ -561,7 +561,7 @@
       "net": "Nettoeinkommen (Nettogehalt)",
       "effectiveRate": "Effektive Steuersaetze"
     },
-    "availability": "Verfuegbar fuer mehrere Laender, darunter die USA, Deutschland und Grossbritannien. Waehlen Sie Ihr Land aus, um mit genauen, aktuellen Steuerberechnungen fuer 2026 zu beginnen.",
+    "availability": "Verfügbar für neun Länder — USA, Vereinigtes Königreich, Deutschland, Frankreich, Spanien, Italien, Polen, Portugal und Schweden. Wählen Sie Ihr Land und starten Sie mit präzisen, aktuellen Steuerberechnungen für das Steuerjahr 2026.",
     "specialized": "Sie koennen auch auf unsere spezialisierten Rechner zugreifen:",
     "links": {
       "hourly": "Stundenlohn-in-Gehalt-Umrechner",
@@ -573,7 +573,18 @@
       "heading": "Was ist das Nettogehalt?",
       "p1": "Ihr <b>Nettogehalt</b> — oft auch als Nettolohn bezeichnet — ist der Betrag, der nach Abzug der Pflichtabgaben von Ihrem Bruttogehalt tatsaechlich auf Ihrem Bankkonto landet. Das Bruttogehalt ist die Kennzahl in Ihrem Arbeitsvertrag; das Nettogehalt ist das, was Sie einplanen und ausgeben koennen.",
       "p2": "Die Differenz zwischen beiden setzt sich aus <b>Einkommensteuer</b> und <b>Sozialabgaben</b> zusammen. Die Einkommensteuer ist in der Regel progressiv, das heisst, hoehere Einkommensteile werden mit hoeheren Saetzen besteuert. Sozialabgaben finanzieren Programme wie staatliche Renten, Gesundheitsversorgung und Arbeitslosenversicherung, und die genauen Saetze haengen von Ihrem Wohnort ab.",
-      "p3": "Da jedes Land diese Abzuege unterschiedlich berechnet, kann dasselbe Bruttogehalt in den USA, Deutschland oder Grossbritannien zu sehr unterschiedlichen Nettogehaeltern fuehren. Waehlen Sie oben Ihr Land aus, um eine detaillierte, laenderspezifische Aufschluesselung fuer das Steuerjahr 2026 zu sehen."
+      "p3": "Da jedes Land diese Abzüge anders berechnet, kann dasselbe Bruttogehalt von Ort zu Ort ein sehr unterschiedliches Nettogehalt ergeben. IncomeTally unterstützt neun Länder — USA, Vereinigtes Königreich, Deutschland, Frankreich, Spanien, Italien, Polen, Portugal und Schweden. Wählen Sie oben Ihr Land für eine detaillierte, länderspezifische Aufschlüsselung für das Steuerjahr 2026."
+    },
+    "factors": {
+      "heading": "Was Ihr Nettogehalt beeinflusst",
+      "intro": "Zwei Personen mit demselben Bruttogehalt können sehr unterschiedliche Beträge nach Hause bringen. Wie groß die Lücke zwischen Brutto und Netto ausfällt, hängt von wenigen Faktoren ab, von denen sich die meisten im Rechner anpassen lassen:",
+      "items": [
+        "Steuerstufen — wie viel Ihres Einkommens in die jeweilige progressive Steuerstufe fällt und welchen Grundfreibetrag oder Pauschbetrag Ihnen zusteht.",
+        "Sozial- oder Lohnabgaben — Beiträge zur Renten-, Kranken- und Arbeitslosenversicherung, die von Land zu Land stark variieren und mitunter bei einer Beitragsbemessungsgrenze enden.",
+        "Ihre Haushaltssituation — in mehreren Ländern verändern die gemeinsame Veranlagung mit dem Ehepartner, unterhaltsberechtigte Kinder oder regionale und lokale Steuern den Endbetrag.",
+        "Abzüge vor Steuern — Beiträge zur Altersvorsorge und ähnliche Vergünstigungen, die Ihr zu versteuerndes Einkommen vor der Einkommensteuer senken."
+      ],
+      "closing": "Passen Sie diese Werte dort an, wo sie auf der jeweiligen Länderseite verfügbar sind, um von einer groben Schätzung zu einem Betrag zu gelangen, der Ihre tatsächliche Situation widerspiegelt."
     }
   },
   "hourlyPage": {

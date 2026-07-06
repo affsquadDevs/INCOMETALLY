@@ -549,7 +549,7 @@
   "netPage": {
     "meta": {
       "title": "Nettolönekalkylator - Beräkna din nettolön",
-      "description": "Gratis nettolönekalkylator. Räkna ut din nettolön efter inkomstskatt och sociala avgifter för USA, Tyskland och Storbritannien."
+      "description": "Gratis nettolönekalkylator: beräkna din lön efter skatt och sociala avgifter i nio länder, uppdaterad för skatteåret 2026. Snabbt och exakt."
     },
     "title": "Nettolönekalkylator",
     "intro": "Beräkna din nettoinkomst (nettolön) efter skatt och sociala avgifter. Vår omfattande lönekalkylator hjälper dig att förstå exakt hur mycket du får ut efter alla avdrag.",
@@ -562,7 +562,7 @@
       "net": "Nettoinkomst (nettolön)",
       "effectiveRate": "Effektiva skattesatser"
     },
-    "availability": "Tillgänglig för flera länder, däribland USA, Tyskland och Storbritannien. Välj ditt land för att komma igång med korrekta och aktuella skatteberäkningar för 2026.",
+    "availability": "Tillgänglig för nio länder — USA, Storbritannien, Tyskland, Frankrike, Spanien, Italien, Polen, Portugal och Sverige. Välj ditt land för att komma igång med korrekta och aktuella skatteberäkningar för skatteåret 2026.",
     "specialized": "Du kan även använda våra specialiserade kalkylatorer:",
     "links": {
       "hourly": "Omvandlare från timlön till lön",
@@ -574,7 +574,18 @@
       "heading": "Vad är nettolön?",
       "p1": "Din <b>nettolön</b> — ofta kallad nettolön eller utbetald lön — är det belopp som faktiskt landar på ditt bankkonto efter att obligatoriska avdrag dragits från din bruttolön. Bruttolönen är huvudbeloppet i ditt anställningsavtal; nettolönen är det du kan budgetera och spendera.",
       "p2": "Skillnaden mellan de två består av <b>inkomstskatt</b> och <b>sociala avgifter</b>. Inkomstskatten är vanligtvis progressiv, vilket innebär att högre delar av din inkomst beskattas med högre skattesatser. Sociala avgifter finansierar program som statlig pension, sjukvård och arbetslöshetsförsäkring, och de exakta satserna beror på var du bor.",
-      "p3": "Eftersom varje land beräknar dessa avdrag olika kan samma bruttolön ge mycket olika nettolön i USA, Tyskland eller Storbritannien. Välj ditt land ovan för att se en detaljerad, landsspecifik uppdelning för skatteåret 2026."
+      "p3": "Eftersom varje land beräknar dessa avdrag på olika sätt kan samma bruttolön ge mycket olika nettolön från plats till plats. IncomeTally stöder nio länder — USA, Storbritannien, Tyskland, Frankrike, Spanien, Italien, Polen, Portugal och Sverige — så välj ditt land ovan för en detaljerad, landsspecifik uppdelning för skatteåret 2026."
+    },
+    "factors": {
+      "heading": "Vad som påverkar din nettolön",
+      "intro": "Två personer med samma bruttolön kan få ut mycket olika belopp. Hur stor skillnaden mellan brutto och netto blir beror på en handfull faktorer, som du oftast kan justera i kalkylatorn:",
+      "items": [
+        "Skatteskikt — hur stor del av din inkomst som hamnar i varje progressiv skattesats, samt det grundavdrag eller den skattefria del du har rätt till.",
+        "Sociala avgifter — anställdas avgifter för pension, sjukvård och arbetslöshet, som varierar kraftigt mellan länder och ibland upphör vid ett övre tak.",
+        "Din hushållssituation — i flera länder påverkas slutbeloppet av gemensam beskattning med make eller maka, barn du försörjer, eller regionala och lokala skatter.",
+        "Avdrag före skatt — pensionsavsättningar och liknande avdrag som sänker din beskattningsbara inkomst innan inkomstskatten tas ut."
+      ],
+      "closing": "Justera dessa där de finns tillgängliga på respektive lands sida för att gå från en grov uppskattning till ett belopp som speglar dina verkliga förhållanden."
     }
   },
   "hourlyPage": {

@@ -550,7 +550,7 @@
   "netPage": {
     "meta": {
       "title": "Calculadora de Salário Líquido - Calcule o Seu Salário Líquido",
-      "description": "Calculadora gratuita de salário líquido. Calcule o seu salário líquido após o imposto sobre o rendimento e as contribuições sociais para os EUA, Alemanha e Reino Unido."
+      "description": "Calculadora de salário líquido gratuita: estime o seu ordenado após IRS e contribuições sociais em nove países, atualizada para o ano fiscal de 2026."
     },
     "title": "Calculadora de Salário Líquido",
     "intro": "Calcule o seu rendimento líquido (salário líquido) após impostos e contribuições sociais. A nossa calculadora de salário abrangente ajuda-o a perceber exatamente quanto vai receber após todas as deduções.",
@@ -563,7 +563,7 @@
       "net": "Rendimento líquido (salário líquido)",
       "effectiveRate": "Taxas de imposto efetivas"
     },
-    "availability": "Disponível para vários países, incluindo os Estados Unidos, a Alemanha e o Reino Unido. Selecione o seu país para começar com cálculos de impostos precisos e atualizados para 2026.",
+    "availability": "Disponível para nove países — Estados Unidos, Reino Unido, Alemanha, França, Espanha, Itália, Polónia, Portugal e Suécia. Selecione o seu para começar com cálculos fiscais rigorosos e atualizados para o ano fiscal de 2026.",
     "specialized": "Também pode aceder às nossas calculadoras especializadas:",
     "links": {
       "hourly": "Conversor de Valor à Hora para Salário",
@@ -575,7 +575,18 @@
       "heading": "O Que É o Salário Líquido?",
       "p1": "O seu <b>salário líquido</b> — muitas vezes chamado de salário a receber — é o montante que chega efetivamente à sua conta bancária depois de removidas as deduções obrigatórias do seu salário bruto. O salário bruto é o valor principal no seu contrato de trabalho; o salário líquido é o que pode orçamentar e gastar.",
       "p2": "A diferença entre os dois é composta pelo <b>imposto sobre o rendimento</b> e pelas <b>contribuições sociais</b>. O imposto sobre o rendimento é normalmente progressivo, o que significa que as parcelas mais elevadas do seu rendimento são tributadas a taxas mais altas. As contribuições sociais financiam programas como as pensões do Estado, os cuidados de saúde e o seguro de desemprego, e as taxas exatas dependem do local onde vive.",
-      "p3": "Como cada país calcula estas deduções de forma diferente, o mesmo salário bruto pode resultar em salários líquidos muito diferentes nos Estados Unidos, na Alemanha ou no Reino Unido. Escolha o seu país acima para ver uma discriminação detalhada e específica do país para o ano fiscal de 2026."
+      "p3": "Como cada país calcula estas deduções de forma diferente, o mesmo salário bruto pode resultar em valores líquidos muito distintos de um lugar para o outro. A IncomeTally abrange nove países — Estados Unidos, Reino Unido, Alemanha, França, Espanha, Itália, Polónia, Portugal e Suécia — por isso escolha o seu acima para obter uma análise detalhada e específica de cada país para o ano fiscal de 2026."
+    },
+    "factors": {
+      "heading": "O que influencia o seu salário líquido",
+      "intro": "Duas pessoas com o mesmo salário bruto podem receber valores líquidos muito diferentes. A dimensão da diferença entre o bruto e o líquido resume-se a alguns fatores, a maioria dos quais a calculadora permite ajustar:",
+      "items": [
+        "Escalões de IRS — a parte do seu rendimento que recai em cada taxa progressiva e a isenção ou dedução específica a que tem direito.",
+        "Contribuições sociais ou para a segurança social — descontos do trabalhador para pensão, saúde e desemprego, que variam muito de país para país e por vezes têm um limite máximo.",
+        "A sua situação familiar — em vários países, a tributação conjunta com o cônjuge, os filhos dependentes ou os impostos regionais e locais alteram o valor final.",
+        "Deduções antes de impostos — contribuições para pensões ou reformas e benefícios semelhantes que reduzem o seu rendimento tributável antes da aplicação do imposto."
+      ],
+      "closing": "Ajuste estes fatores onde estiverem disponíveis em cada página de país para passar de uma estimativa aproximada para um valor que reflita a sua situação real."
     }
   },
   "hourlyPage": {

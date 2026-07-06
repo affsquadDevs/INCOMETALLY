@@ -114,7 +114,7 @@ Our salary calculator automates this process. Simply enter your gross income, se
     pillar: 'income-tax',
     title: 'Understanding Tax Brackets: How Progressive Taxation Works',
     description:
-      'Learn how progressive tax brackets work and how they affect your take-home pay. Understand marginal vs effective tax rates.',
+      'Learn how progressive tax brackets work, why only part of your income is taxed at the top rate, and how marginal and effective rates shape your take-home pay.',
     date: '2026-01-14',
     keywords: [
       'tax brackets',
@@ -282,7 +282,7 @@ Our hourly to salary converter automates these calculations and shows both gross
     pillar: 'income-tax',
     title: 'Tax Deductions Explained: What Reduces Your Taxable Income',
     description:
-      'Understand tax deductions, allowances, and how they reduce your taxable income. Learn about standard vs itemized deductions.',
+      'Understand how tax deductions and allowances reduce your taxable income, the difference between standard and itemized deductions, and which reliefs cut your bill.',
     date: '2026-01-12',
     keywords: [
       'tax deductions',
@@ -489,7 +489,7 @@ Contributions fund:
     pillar: 'salary-career',
     title: 'Salary Negotiation Tips: Using Net Income Calculations',
     description:
-      'Learn how to use net salary calculations in salary negotiations. Understand your true take-home pay before accepting an offer.',
+      'Learn how to use net take-home pay in salary negotiations: see what an offer is really worth after tax and negotiate from an informed, confident position.',
     date: '2026-01-10',
     keywords: ['salary negotiation', 'net income', 'job offer', 'compensation', 'take-home pay'],
     content: `# Salary Negotiation Tips: Using Net Income Calculations
