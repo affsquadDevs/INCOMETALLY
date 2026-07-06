@@ -550,7 +550,7 @@
   "netPage": {
     "meta": {
       "title": "Calcolatore Stipendio Netto - Calcola Quanto Porti a Casa",
-      "description": "Calcolatore gratuito dello stipendio netto. Calcola quanto porti a casa dopo l'imposta sul reddito e i contributi sociali per USA, Germania e Regno Unito."
+      "description": "Calcolatore gratuito dello stipendio netto: stima la retribuzione netta dopo imposte e contributi in nove Paesi, aggiornato all'anno fiscale 2026."
     },
     "title": "Calcolatore Stipendio Netto",
     "intro": "Calcola il tuo reddito netto (quanto porti a casa) dopo tasse e contributi sociali. Il nostro calcolatore completo dello stipendio ti aiuta a capire esattamente quanto riceverai dopo tutte le trattenute.",
@@ -563,7 +563,7 @@
       "net": "Reddito netto (quanto porti a casa)",
       "effectiveRate": "Aliquote fiscali effettive"
     },
-    "availability": "Disponibile per diversi paesi, tra cui Stati Uniti, Germania e Regno Unito. Seleziona il tuo paese per iniziare con calcoli fiscali accurati e aggiornati per il 2026.",
+    "availability": "Disponibile per nove Paesi: Stati Uniti, Regno Unito, Germania, Francia, Spagna, Italia, Polonia, Portogallo e Svezia. Seleziona il tuo per iniziare con calcoli fiscali accurati e aggiornati all'anno fiscale 2026.",
     "specialized": "Puoi anche accedere ai nostri calcolatori specializzati:",
     "links": {
       "hourly": "Convertitore da Paga Oraria a Stipendio",
@@ -575,7 +575,18 @@
       "heading": "Cos'è lo Stipendio Netto?",
       "p1": "Il tuo <b>stipendio netto</b> — spesso chiamato quanto porti a casa — è l'importo che arriva effettivamente sul tuo conto bancario dopo che le trattenute obbligatorie sono state sottratte dal tuo stipendio lordo. Lo stipendio lordo è la cifra principale indicata nel tuo contratto di lavoro; lo stipendio netto è ciò che puoi gestire come budget e spendere.",
       "p2": "La differenza tra i due è composta da <b>imposta sul reddito</b> e <b>contributi sociali</b>. L'imposta sul reddito è solitamente progressiva, il che significa che le porzioni più alte del tuo reddito sono tassate ad aliquote più elevate. I contributi sociali finanziano programmi come le pensioni statali, la sanità e l'assicurazione contro la disoccupazione, e le aliquote esatte dipendono da dove vivi.",
-      "p3": "Poiché ogni paese calcola queste trattenute in modo diverso, lo stesso stipendio lordo può tradursi in importi netti molto diversi negli Stati Uniti, in Germania o nel Regno Unito. Scegli il tuo paese qui sopra per vedere una suddivisione dettagliata e specifica per paese relativa all'anno fiscale 2026."
+      "p3": "Poiché ogni Paese calcola queste trattenute in modo diverso, lo stesso stipendio lordo può tradursi in retribuzioni nette molto diverse da un luogo all'altro. IncomeTally supporta nove Paesi — Stati Uniti, Regno Unito, Germania, Francia, Spagna, Italia, Polonia, Portogallo e Svezia — quindi scegli il tuo qui sopra per un dettaglio specifico per Paese relativo all'anno fiscale 2026."
+    },
+    "factors": {
+      "heading": "Cosa incide sul tuo stipendio netto",
+      "intro": "Due persone con lo stesso stipendio lordo possono portare a casa importi molto diversi. L'ampiezza del divario tra lordo e netto dipende da pochi fattori, la maggior parte dei quali il calcolatore ti permette di regolare:",
+      "items": [
+        "Scaglioni dell'imposta sul reddito — quanta parte del tuo reddito rientra in ciascuna aliquota progressiva e la fascia esente o la detrazione standard a cui hai diritto.",
+        "Contributi sociali o previdenziali — contributi del dipendente per pensione, sanità e disoccupazione, che variano molto da Paese a Paese e talvolta si fermano a un massimale.",
+        "La tua situazione familiare — in diversi Paesi la dichiarazione congiunta con il coniuge, i figli a carico o le imposte regionali e locali modificano l'importo finale.",
+        "Deduzioni prima delle imposte — contributi pensionistici o previdenziali e agevolazioni simili che riducono il reddito imponibile prima dell'applicazione dell'imposta sul reddito."
+      ],
+      "closing": "Regola questi elementi dove sono disponibili nella pagina di ciascun Paese per passare da una stima approssimativa a una cifra che rispecchia la tua reale situazione."
     }
   },
   "hourlyPage": {

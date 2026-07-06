@@ -549,7 +549,7 @@
   "netPage": {
     "meta": {
       "title": "Calculadora de sueldo neto - Calcula lo que te llevas a casa",
-      "description": "Calculadora gratuita de sueldo neto. Calcula lo que te llevas a casa después del impuesto sobre la renta y las cotizaciones sociales en EE. UU., Alemania y el Reino Unido."
+      "description": "Calculadora de salario neto gratuita: estima tu sueldo tras impuestos y cotizaciones sociales en nueve países, actualizada para el año fiscal 2026."
     },
     "title": "Calculadora de sueldo neto",
     "intro": "Calcula tu sueldo neto (lo que te llevas a casa) después de impuestos y cotizaciones sociales. Nuestra completa calculadora de salario te ayuda a entender exactamente cuánto recibirás tras todas las deducciones.",
@@ -562,7 +562,7 @@
       "net": "Sueldo neto (lo que te llevas a casa)",
       "effectiveRate": "Tipos impositivos efectivos"
     },
-    "availability": "Disponible para varios países, incluidos Estados Unidos, Alemania y el Reino Unido. Selecciona tu país para empezar con cálculos fiscales precisos y actualizados para 2026.",
+    "availability": "Disponible para nueve países: Estados Unidos, Reino Unido, Alemania, Francia, España, Italia, Polonia, Portugal y Suecia. Selecciona el tuyo para empezar con cálculos fiscales precisos y actualizados para el año fiscal 2026.",
     "specialized": "También puedes acceder a nuestras calculadoras especializadas:",
     "links": {
       "hourly": "Conversor de salario por hora a anual",
@@ -574,7 +574,18 @@
       "heading": "¿Qué es el sueldo neto?",
       "p1": "Tu <b>sueldo neto</b> —a menudo llamado lo que te llevas a casa— es la cantidad que realmente llega a tu cuenta bancaria una vez restadas las deducciones obligatorias de tu salario bruto. El salario bruto es la cifra principal de tu contrato laboral; el sueldo neto es lo que puedes presupuestar y gastar.",
       "p2": "La diferencia entre ambos la forman el <b>impuesto sobre la renta</b> y las <b>cotizaciones sociales</b>. El impuesto sobre la renta suele ser progresivo, lo que significa que las partes más altas de tus ingresos tributan a tipos más elevados. Las cotizaciones sociales financian programas como las pensiones públicas, la sanidad y el seguro de desempleo, y los tipos exactos dependen de dónde vivas.",
-      "p3": "Como cada país calcula estas deducciones de forma diferente, el mismo salario bruto puede dar lugar a un sueldo neto muy distinto en Estados Unidos, Alemania o el Reino Unido. Elige tu país arriba para ver un desglose detallado y específico de cada país para el ejercicio fiscal de 2026."
+      "p3": "Como cada país calcula estas deducciones de forma distinta, un mismo salario bruto puede dar lugar a sueldos netos muy diferentes de un lugar a otro. IncomeTally admite nueve países — Estados Unidos, Reino Unido, Alemania, Francia, España, Italia, Polonia, Portugal y Suecia — así que elige el tuyo arriba para obtener un desglose detallado y específico de cada país para el año fiscal 2026."
+    },
+    "factors": {
+      "heading": "Qué afecta a tu salario neto",
+      "intro": "Dos personas con el mismo salario bruto pueden llevarse a casa cantidades muy distintas. La diferencia entre el bruto y el neto depende de unos pocos factores, la mayoría de los cuales la calculadora te permite ajustar:",
+      "items": [
+        "Tramos del impuesto sobre la renta: cuánto de tus ingresos entra en cada tipo progresivo y el mínimo exento o la deducción estándar a la que tienes derecho.",
+        "Cotizaciones sociales o a la seguridad social: aportaciones del empleado a pensiones, sanidad y desempleo, que varían mucho según el país y a veces se detienen en un tope máximo.",
+        "Tu situación familiar: en varios países, la declaración conjunta con el cónyuge, los hijos a cargo o los impuestos regionales y locales cambian la cifra final.",
+        "Deducciones antes de impuestos: aportaciones a planes de pensiones o jubilación y beneficios similares que reducen tu base imponible antes de aplicar el impuesto sobre la renta."
+      ],
+      "closing": "Ajusta estos factores donde estén disponibles en cada página de país para pasar de una estimación aproximada a una cifra que refleje tu situación real."
     }
   },
   "hourlyPage": {

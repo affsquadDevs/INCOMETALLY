@@ -550,7 +550,7 @@
   "netPage": {
     "meta": {
       "title": "Calculateur de salaire net - Calculez votre salaire net",
-      "description": "Calculateur de salaire net gratuit. Déterminez votre salaire net après l'impôt sur le revenu et les cotisations sociales aux États-Unis, en Allemagne et au Royaume-Uni."
+      "description": "Calculateur de salaire net gratuit : estimez votre revenu net après impôt et cotisations sociales dans neuf pays, mis à jour pour l'année fiscale 2026."
     },
     "title": "Calculateur de salaire net",
     "intro": "Calculez votre revenu net (salaire net) après impôts et cotisations sociales. Notre calculateur de salaire complet vous aide à comprendre exactement combien vous percevrez après tous les prélèvements.",
@@ -563,7 +563,7 @@
       "net": "Revenu net (salaire net)",
       "effectiveRate": "Taux d'imposition effectifs"
     },
-    "availability": "Disponible pour plusieurs pays, dont les États-Unis, l'Allemagne et le Royaume-Uni. Sélectionnez votre pays pour commencer avec des calculs d'impôts précis et à jour pour 2026.",
+    "availability": "Disponible pour neuf pays — les États-Unis, le Royaume-Uni, l'Allemagne, la France, l'Espagne, l'Italie, la Pologne, le Portugal et la Suède. Sélectionnez le vôtre pour commencer avec des calculs fiscaux précis et à jour pour l'année fiscale 2026.",
     "specialized": "Vous pouvez également accéder à nos calculateurs spécialisés :",
     "links": {
       "hourly": "Convertisseur salaire horaire en annuel",
@@ -575,7 +575,18 @@
       "heading": "Qu'est-ce que le salaire net ?",
       "p1": "Votre <b>salaire net</b> — souvent appelé salaire net à payer — est le montant qui arrive réellement sur votre compte bancaire une fois les prélèvements obligatoires retirés de votre salaire brut. Le salaire brut est le montant phare de votre contrat de travail ; le salaire net est ce que vous pouvez budgétiser et dépenser.",
       "p2": "L'écart entre les deux se compose de l'<b>impôt sur le revenu</b> et des <b>cotisations sociales</b>. L'impôt sur le revenu est généralement progressif, ce qui signifie que des parts plus élevées de votre revenu sont imposées à des taux plus élevés. Les cotisations sociales financent des programmes tels que les retraites publiques, la santé et l'assurance chômage, et les taux exacts dépendent de votre lieu de résidence.",
-      "p3": "Comme chaque pays calcule ces prélèvements différemment, un même salaire brut peut donner un salaire net très différent aux États-Unis, en Allemagne ou au Royaume-Uni. Choisissez votre pays ci-dessus pour voir une décomposition détaillée et propre à chaque pays pour l'année fiscale 2026."
+      "p3": "Comme chaque pays calcule ces prélèvements différemment, un même salaire brut peut donner un revenu net très différent d'un endroit à l'autre. IncomeTally couvre neuf pays — les États-Unis, le Royaume-Uni, l'Allemagne, la France, l'Espagne, l'Italie, la Pologne, le Portugal et la Suède — alors choisissez le vôtre ci-dessus pour obtenir un détail précis, propre à chaque pays, pour l'année fiscale 2026."
+    },
+    "factors": {
+      "heading": "Ce qui influe sur votre salaire net",
+      "intro": "Deux personnes ayant le même salaire brut peuvent toucher des montants très différents. L'écart entre le brut et le net tient à quelques facteurs, dont la plupart sont ajustables dans le calculateur :",
+      "items": [
+        "Les tranches d'imposition — la part de votre revenu qui relève de chaque taux progressif, ainsi que l'abattement ou la déduction forfaitaire auxquels vous avez droit.",
+        "Les cotisations sociales ou salariales — cotisations de retraite, de santé et d'assurance chômage à la charge du salarié, qui varient fortement d'un pays à l'autre et sont parfois plafonnées.",
+        "Votre situation familiale — dans plusieurs pays, l'imposition commune avec un conjoint, les enfants à charge ou les impôts régionaux et locaux modifient le montant final.",
+        "Les déductions avant impôt — les cotisations de retraite ou d'épargne retraite et autres dispositifs similaires qui réduisent votre revenu imposable avant l'application de l'impôt."
+      ],
+      "closing": "Ajustez ces éléments lorsqu'ils sont disponibles sur la page de chaque pays pour passer d'une estimation approximative à un montant qui reflète votre situation réelle."
     }
   },
   "hourlyPage": {

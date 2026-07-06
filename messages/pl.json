@@ -550,7 +550,7 @@
   "netPage": {
     "meta": {
       "title": "Kalkulator wynagrodzenia netto - oblicz swoje wynagrodzenie na rękę",
-      "description": "Bezpłatny kalkulator wynagrodzenia netto. Oblicz swoje wynagrodzenie na rękę po podatku dochodowym i składkach społecznych dla USA, Niemiec i Wielkiej Brytanii."
+      "description": "Darmowy kalkulator wynagrodzenia netto: oblicz pensję na rękę po podatku i składkach w dziewięciu krajach, zaktualizowany na rok podatkowy 2026."
     },
     "title": "Kalkulator wynagrodzenia netto",
     "intro": "Oblicz swój dochód netto (wynagrodzenie na rękę) po opodatkowaniu i składkach społecznych. Nasz kompleksowy kalkulator wynagrodzeń pomaga zrozumieć dokładnie, ile otrzymasz po wszystkich potrąceniach.",
@@ -563,7 +563,7 @@
       "net": "Dochód netto (wynagrodzenie na rękę)",
       "effectiveRate": "Efektywne stopy podatkowe"
     },
-    "availability": "Dostępny dla wielu krajów, w tym Stanów Zjednoczonych, Niemiec i Wielkiej Brytanii. Wybierz swój kraj, aby rozpocząć dokładne, aktualne obliczenia podatkowe na rok 2026.",
+    "availability": "Dostępny dla dziewięciu krajów — Stanów Zjednoczonych, Wielkiej Brytanii, Niemiec, Francji, Hiszpanii, Włoch, Polski, Portugalii i Szwecji. Wybierz swój, aby rozpocząć dokładne, aktualne obliczenia podatkowe dla roku podatkowego 2026.",
     "specialized": "Możesz również skorzystać z naszych wyspecjalizowanych kalkulatorów:",
     "links": {
       "hourly": "Przelicznik stawki godzinowej na wynagrodzenie",
@@ -575,7 +575,18 @@
       "heading": "Czym jest wynagrodzenie netto?",
       "p1": "Twoje <b>wynagrodzenie netto</b> — często nazywane wynagrodzeniem na rękę — to kwota, która faktycznie trafia na Twoje konto bankowe po odjęciu obowiązkowych potrąceń od wynagrodzenia brutto. Wynagrodzenie brutto to główna kwota w Twojej umowie o pracę; wynagrodzenie netto to kwota, którą możesz zaplanować w budżecie i wydać.",
       "p2": "Różnicę między nimi stanowią <b>podatek dochodowy</b> i <b>składki społeczne</b>. Podatek dochodowy jest zazwyczaj progresywny, co oznacza, że wyższe części Twojego dochodu są opodatkowane wyższymi stawkami. Składki społeczne finansują programy takie jak emerytury państwowe, opieka zdrowotna i ubezpieczenie na wypadek bezrobocia, a dokładne stawki zależą od miejsca zamieszkania.",
-      "p3": "Ponieważ każdy kraj oblicza te potrącenia inaczej, to samo wynagrodzenie brutto może dawać bardzo różne wynagrodzenie na rękę w Stanach Zjednoczonych, Niemczech czy Wielkiej Brytanii. Wybierz swój kraj powyżej, aby zobaczyć szczegółowy podział dla danego kraju w roku podatkowym 2026."
+      "p3": "Ponieważ każdy kraj oblicza te potrącenia inaczej, ta sama pensja brutto może dać bardzo różne wynagrodzenie na rękę w zależności od miejsca. IncomeTally obsługuje dziewięć krajów — Stany Zjednoczone, Wielką Brytanię, Niemcy, Francję, Hiszpanię, Włochy, Polskę, Portugalię i Szwecję — więc wybierz swój powyżej, aby zobaczyć szczegółowe zestawienie właściwe dla danego kraju na rok podatkowy 2026."
+    },
+    "factors": {
+      "heading": "Co wpływa na Twoje wynagrodzenie netto",
+      "intro": "Dwie osoby o tej samej pensji brutto mogą otrzymać na rękę bardzo różne kwoty. Wielkość różnicy między brutto a netto zależy od kilku czynników, z których większość możesz dostosować w kalkulatorze:",
+      "items": [
+        "Progi podatkowe — jaka część Twojego dochodu wpada w każdą progresywną stawkę oraz jaka kwota wolna od podatku lub standardowe odliczenie Ci przysługuje.",
+        "Składki na ubezpieczenia społeczne — składki pracownika na emeryturę, zdrowie i bezrobocie, które znacznie różnią się w zależności od kraju i czasem zatrzymują się na górnym limicie.",
+        "Sytuacja Twojego gospodarstwa domowego — w kilku krajach wspólne rozliczenie z małżonkiem, dzieci na utrzymaniu lub podatki regionalne i lokalne zmieniają ostateczną kwotę.",
+        "Odliczenia przed opodatkowaniem — składki emerytalne i podobne ulgi, które obniżają Twój dochód do opodatkowania, zanim naliczony zostanie podatek dochodowy."
+      ],
+      "closing": "Dostosuj te wartości tam, gdzie są dostępne na stronie każdego kraju, aby przejść od zgrubnego szacunku do kwoty odzwierciedlającej Twoją rzeczywistą sytuację."
     }
   },
   "hourlyPage": {
