@@ -4,6 +4,7 @@ import Script from 'next/script';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import '../globals.css';
+import AdSense from '@/components/AdSense';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { siteConfig } from '@/config/site';
@@ -89,11 +90,7 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <head>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2980943706375055"
-          crossOrigin="anonymous"
-        />
+        <AdSense />
       </head>
       <body className="bg-[#F5F5F0]">
         <Script
