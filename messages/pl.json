@@ -515,8 +515,8 @@
   "calcPage": {
     "meta": {
       "title": "Kalkulator wynagrodzenia i podatku — oszacuj swój dochód netto",
-      "description": "Bezpłatny kalkulator podatku od wynagrodzenia. Wprowadź swój dochód brutto, aby oszacować wynagrodzenie netto, podatek dochodowy i składki społeczne dla USA, Niemiec i Wielkiej Brytanii w 2026 roku.",
-      "ogDescription": "Bezpłatny kalkulator podatku od wynagrodzenia. Oszacuj wynagrodzenie netto, podatek dochodowy i składki społeczne dla USA, Niemiec i Wielkiej Brytanii."
+      "description": "Oszacuj wynagrodzenie netto, podatek dochodowy i składki społeczne w dziewięciu krajach w 2026 roku. Podaj wynagrodzenie brutto i wybierz okres rozliczeniowy.",
+      "ogDescription": "Bezpłatny kalkulator wynagrodzeń dla dziewięciu krajów. Oblicz wynagrodzenie netto i sprawdź wysokość podatku oraz składek."
     },
     "title": "Kalkulator wynagrodzenia i podatku",
     "intro": "Oszacuj swój dochód netto (wynagrodzenie na rękę) po podatku dochodowym i składkach społecznych. Wprowadź swoje wynagrodzenie brutto, wybierz kraj i okres rozliczeniowy i otrzymaj natychmiastowy podział dla roku podatkowego 2026.",

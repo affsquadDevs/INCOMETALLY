@@ -515,8 +515,8 @@
   "calcPage": {
     "meta": {
       "title": "Calculadora de Salário e Impostos — Estime o Seu Rendimento Líquido",
-      "description": "Calculadora gratuita de impostos sobre o salário. Introduza o seu rendimento bruto para estimar o salário líquido, o imposto sobre o rendimento e as contribuições sociais para os EUA, Alemanha e Reino Unido em 2026.",
-      "ogDescription": "Calculadora gratuita de impostos sobre o salário. Estime o salário líquido, o imposto sobre o rendimento e as contribuições sociais para os EUA, Alemanha e Reino Unido."
+      "description": "Estime o salário líquido, o imposto sobre o rendimento e as contribuições sociais em nove países em 2026. Introduza o salário bruto e escolha o período de pagamento.",
+      "ogDescription": "Calculadora de salário gratuita para nove países. Estime o salário líquido e consulte a discriminação dos impostos e contribuições."
     },
     "title": "Calculadora de Salário e Impostos",
     "intro": "Estime o seu rendimento líquido (salário líquido) após o imposto sobre o rendimento e as contribuições sociais. Introduza o seu salário bruto, escolha o país e o período de pagamento e obtenha uma discriminação instantânea para o ano fiscal de 2026.",

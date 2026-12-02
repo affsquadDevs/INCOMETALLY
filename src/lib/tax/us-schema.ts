@@ -16,7 +16,7 @@ const PayrollSchema = z.object({
     socialSecurityWageBase: z.number().min(0),
     medicareRate: z.number().min(0).max(1),
     additionalMedicareRate: z.number().min(0).max(1),
-    additionalMedicareThreshold: z.record(FilingStatusSchema, z.number().min(0)),
+    additionalMedicareThreshold: z.partialRecord(FilingStatusSchema, z.number().min(0)),
   }),
   selfEmployed: z.object({
     seEarningsMultiplier: z.number().min(0).max(1),
@@ -24,19 +24,19 @@ const PayrollSchema = z.object({
     socialSecurityWageBase: z.number().min(0),
     medicareRate: z.number().min(0).max(1),
     additionalMedicareRate: z.number().min(0).max(1),
-    additionalMedicareThreshold: z.record(FilingStatusSchema, z.number().min(0)),
+    additionalMedicareThreshold: z.partialRecord(FilingStatusSchema, z.number().min(0)),
   }),
 });
 
 const CreditsSchema = z.object({
   childTaxCredit: z.object({
     amountPerChildUnder17: z.number().min(0),
-    phaseoutStart: z.record(FilingStatusSchema, z.number().min(0)),
+    phaseoutStart: z.partialRecord(FilingStatusSchema, z.number().min(0)),
     phaseoutReductionPer1000: z.number().min(0),
   }),
   otherDependentCredit: z.object({
     amountPerDependent: z.number().min(0),
-    phaseoutStart: z.record(FilingStatusSchema, z.number().min(0)),
+    phaseoutStart: z.partialRecord(FilingStatusSchema, z.number().min(0)),
     phaseoutReductionPer1000: z.number().min(0),
   }),
 });
@@ -62,12 +62,12 @@ export const USOptionsDataSchema = z.object({
       })
     )
     .min(1),
-  standardDeduction: z.record(FilingStatusSchema, z.number().min(0)),
+  standardDeduction: z.partialRecord(FilingStatusSchema, z.number().min(0)),
   additionalStandardDeduction: z.object({
     singleOrHoh: z.number().min(0),
     marriedOrMfs: z.number().min(0),
   }),
-  federalBrackets: z.record(FilingStatusSchema, z.array(UseOptionsTaxBracketSchema).min(1)),
+  federalBrackets: z.partialRecord(FilingStatusSchema, z.array(UseOptionsTaxBracketSchema).min(1)),
   payroll: PayrollSchema,
   credits: CreditsSchema,
 });
@@ -107,7 +107,7 @@ export function validateUsOptionsData(data: unknown): {
     if (error instanceof z.ZodError) {
       return {
         valid: false,
-        errors: error.errors.map((e) => `${e.path.join('.')}: ${e.message}`),
+        errors: error.issues.map((e) => `${e.path.join('.')}: ${e.message}`),
       };
     }
     return {

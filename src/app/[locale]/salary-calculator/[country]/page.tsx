@@ -2,10 +2,8 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import Script from 'next/script';
-import dynamic from 'next/dynamic';
 import ErrorBoundary from '@/components/ErrorBoundary';
-import CalculatorSkeleton from '@/components/CalculatorSkeleton';
+import LazySalaryCalculator from '@/components/LazySalaryCalculator';
 import ExampleCalculation from '@/components/ExampleCalculation';
 import TaxDisclaimer from '@/components/TaxDisclaimer';
 import FAQAccordion from '@/components/FAQAccordion';
@@ -14,21 +12,14 @@ import { getLocalizedCountry, getLocalizedCountryFAQs } from '@/lib/content';
 import { getTaxTable } from '@/lib/tax';
 import { generateFAQJsonLd } from '@/lib/seo/faq';
 import { generateBreadcrumbJsonLd } from '@/lib/seo/breadcrumbs';
-import { siteConfig } from '@/config/site';
-import { buildAlternates } from '@/i18n/seo';
+import { buildPageSeo, localizedUrl } from '@/i18n/seo';
 import DataSources from '@/components/DataSources';
 
-// Dynamic import for heavy calculator component
-const SalaryCalculator = dynamic(() => import('@/components/SalaryCalculator'), {
-  loading: () => <CalculatorSkeleton />,
-  ssr: false, // Calculator requires client-side hydration for localStorage
-});
-
 interface PageProps {
-  params: {
+  params: Promise<{
     locale: string;
     country: string;
-  };
+  }>;
 }
 
 // Generate static params for SSG
@@ -48,7 +39,8 @@ export async function generateStaticParams() {
 
 // Generate metadata for each country
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const country = getLocalizedCountry(params.country, params.locale);
+  const { locale, country: countryCode } = await params;
+  const country = getLocalizedCountry(countryCode, locale);
 
   if (!country) {
     return {
@@ -56,24 +48,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const url = buildAlternates(
-    params.locale,
-    `/salary-calculator/${params.country.toLowerCase()}`
-  ).canonical;
-
   return {
     title: country.title,
     description: country.description,
-    alternates: buildAlternates(
-      params.locale,
-      `/salary-calculator/${params.country.toLowerCase()}`
-    ),
-    openGraph: {
+    ...buildPageSeo(locale, `/salary-calculator/${country.code.toLowerCase()}`, {
       title: country.title,
       description: country.description,
       type: 'website',
-      url,
-    },
+    }),
   };
 }
 
@@ -88,11 +70,11 @@ function getTaxData(countryCode: string, year: number) {
 }
 
 export default async function CountryCalculatorPage({ params }: PageProps) {
-  const { locale } = params;
+  const { locale, country: countryCode } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations('country');
+  const [t, footer] = await Promise.all([getTranslations('country'), getTranslations('footer')]);
 
-  const country = getLocalizedCountry(params.country, locale);
+  const country = getLocalizedCountry(countryCode, locale);
 
   if (!country) {
     notFound();
@@ -104,21 +86,23 @@ export default async function CountryCalculatorPage({ params }: PageProps) {
     .map((other) => getLocalizedCountry(other.code, locale) ?? other);
   const faqs = getLocalizedCountryFAQs(country.code, locale);
   const faqJsonLd = generateFAQJsonLd(faqs);
-  const url = `${siteConfig.domain}/salary-calculator/${params.country.toLowerCase()}`;
   const breadcrumbs = [
-    { name: 'Home', url: siteConfig.domain },
-    { name: 'Salary Calculator Hub', url: `${siteConfig.domain}/salary-calculator` },
-    { name: `${country.displayName} Calculator`, url },
+    { name: footer('home'), url: localizedUrl(locale, '/') },
+    { name: footer('salaryCalculatorHub'), url: localizedUrl(locale, '/salary-calculator') },
+    {
+      name: `${country.displayName} ${t('h1Suffix')}`,
+      url: localizedUrl(locale, `/salary-calculator/${country.code.toLowerCase()}`),
+    },
   ];
 
   return (
     <>
-      <Script
+      <script
         id="faq-jsonld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: faqJsonLd }}
       />
-      <Script
+      <script
         id="breadcrumb-jsonld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: generateBreadcrumbJsonLd(breadcrumbs) }}
@@ -170,7 +154,7 @@ export default async function CountryCalculatorPage({ params }: PageProps) {
           {/* Calculator */}
           <div className="mb-12">
             <ErrorBoundary>
-              <SalaryCalculator
+              <LazySalaryCalculator
                 initialCountryCode={country.code}
                 initialYear={2026}
                 initialMode={country.exampleMode}

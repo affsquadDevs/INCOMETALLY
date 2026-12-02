@@ -2,33 +2,29 @@ import { Link } from '@/i18n/navigation';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getPrivacy } from '@/lib/content';
-import { buildAlternates } from '@/i18n/seo';
+import { buildPageSeo } from '@/i18n/seo';
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const { locale } = await params;
   const { title } = getPrivacy(locale);
   const md = await getTranslations({ locale, namespace: 'metaDesc' });
   return {
     title,
     description: md('privacy'),
-    alternates: buildAlternates(locale, '/privacy'),
-    openGraph: {
+    ...buildPageSeo(locale, '/privacy', {
       title,
       description: md('privacy'),
-      url: buildAlternates(locale, '/privacy').canonical,
       type: 'website',
-    },
+    }),
   };
 }
 
-export default async function PrivacyPolicy({
-  params: { locale },
-}: {
-  params: { locale: string };
-}) {
+export default async function PrivacyPolicy({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('common');
   const { title, lastUpdated, intro, sections } = getPrivacy(locale);

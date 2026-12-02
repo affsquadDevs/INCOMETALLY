@@ -1,11 +1,15 @@
 import { ImageResponse } from 'next/og';
+import { getTranslations } from 'next-intl/server';
 
 // Site-wide Open Graph / social share image (1200x630)
-export const alt = 'Income Tally — Net Salary & Take-Home Pay Calculator';
+export const alt = 'Income Tally';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-export default function OpengraphImage() {
+export default async function OpengraphImage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'home' });
+
   return new ImageResponse(
     <div
       style={{
@@ -30,10 +34,7 @@ export default function OpengraphImage() {
           letterSpacing: '-0.02em',
         }}
       >
-        Net Salary &amp; Take-Home Pay Calculator
-      </div>
-      <div style={{ fontSize: 34, marginTop: 28, opacity: 0.92 }}>
-        Free, country-specific tax estimates for the US, Germany &amp; the UK
+        {t('hero.title')}
       </div>
     </div>,
     { ...size }

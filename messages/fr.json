@@ -515,8 +515,8 @@
   "calcPage": {
     "meta": {
       "title": "Calculateur de salaire et d'impôts — Estimez votre revenu net",
-      "description": "Calculateur de salaire net gratuit. Saisissez votre revenu brut pour estimer votre salaire net, l'impôt sur le revenu et les cotisations sociales aux États-Unis, en Allemagne et au Royaume-Uni en 2026.",
-      "ogDescription": "Calculateur de salaire net gratuit. Estimez votre salaire net, l'impôt sur le revenu et les cotisations sociales aux États-Unis, en Allemagne et au Royaume-Uni."
+      "description": "Estimez votre salaire net, votre impôt sur le revenu et vos cotisations sociales dans neuf pays en 2026. Indiquez votre salaire brut et la période de paie.",
+      "ogDescription": "Calculateur de salaire gratuit pour neuf pays. Estimez votre salaire net et consultez le détail des impôts et des cotisations."
     },
     "title": "Calculateur de salaire et d'impôts",
     "intro": "Estimez votre revenu net (salaire net) après l'impôt sur le revenu et les cotisations sociales. Saisissez votre salaire brut, choisissez votre pays et votre période de paie, et obtenez une décomposition instantanée pour l'année fiscale 2026.",

@@ -43,7 +43,6 @@ import {
   trackCalcFinished,
 } from '@/lib/analytics';
 import TaxDisclaimer from './TaxDisclaimer';
-import AdSlot from './AdSlot';
 import CalculatorForm from './CalculatorForm';
 import CustomSelect from './CustomSelect';
 import { TaxData } from '@/types/tax';
@@ -2361,14 +2360,6 @@ export default function SalaryCalculator({
           <TaxDisclaimer countryCode={countryCode} />
         </div>
       )}
-
-      {/* Ad Slot - Below Results Section */}
-      {/* 
-        AdSense Policy Compliance:
-        - Placed below results section, well away from form controls (inputs, buttons)
-        - Minimum 150px spacing from interactive elements maintained
-        - Clear visual separation from calculator functionality
-      */}
 
       {!result && !error && !isLoading && taxTable && (
         <div className="bg-white rounded-lg border border-black border-opacity-10 p-6 text-center">

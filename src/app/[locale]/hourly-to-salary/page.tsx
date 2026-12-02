@@ -1,42 +1,35 @@
 import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import dynamic from 'next/dynamic';
 import ErrorBoundary from '@/components/ErrorBoundary';
-import CalculatorSkeleton from '@/components/CalculatorSkeleton';
+import LazySalaryCalculator from '@/components/LazySalaryCalculator';
 import FAQAccordion, { type FAQ } from '@/components/FAQAccordion';
-import { buildAlternates } from '@/i18n/seo';
-
-// Dynamic import for calculator - reduces initial page load
-const SalaryCalculator = dynamic(() => import('@/components/SalaryCalculator'), {
-  loading: () => <CalculatorSkeleton />,
-  ssr: false,
-});
+import { buildPageSeo } from '@/i18n/seo';
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'hourlyPage' });
   return {
     title: t('meta.title'),
     description: t('meta.description'),
-    alternates: buildAlternates(locale, '/hourly-to-salary'),
-    openGraph: {
+    ...buildPageSeo(locale, '/hourly-to-salary', {
       title: t('meta.title'),
       description: t('meta.ogDescription'),
       type: 'website',
-      url: buildAlternates(locale, '/hourly-to-salary').canonical,
-    },
+    }),
   };
 }
 
 export default async function HourlyToSalaryPage({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('hourlyPage');
 
@@ -77,7 +70,7 @@ export default async function HourlyToSalaryPage({
           <h2 className="text-2xl font-normal text-black mb-6">{t('calc.heading')}</h2>
           <p className="text-base text-black opacity-70 mb-6">{t('calc.intro')}</p>
           <ErrorBoundary>
-            <SalaryCalculator
+            <LazySalaryCalculator
               initialCountryCode="US"
               initialYear={2026}
               initialMode="hourly"

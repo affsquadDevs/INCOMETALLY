@@ -7,24 +7,23 @@ import FAQAccordion from '@/components/FAQAccordion';
 import { generateFAQJsonLd, type FAQ } from '@/lib/seo/faq';
 import { countries } from '@/lib/countries';
 import { getLocalizedCountry, getLocalizedPillars, getLocalizedGuideBySlug } from '@/lib/content';
-import { buildAlternates } from '@/i18n/seo';
+import { buildPageSeo } from '@/i18n/seo';
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'home' });
   return {
     title: { absolute: t('meta.title') },
     description: t('meta.description'),
-    alternates: buildAlternates(locale, '/'),
-    openGraph: {
+    ...buildPageSeo(locale, '/', {
       title: t('meta.title'),
       description: t('meta.description'),
-      url: buildAlternates(locale, '/').canonical,
       type: 'website',
-    },
+    }),
   };
 }
 
@@ -45,7 +44,8 @@ const sourcesByCountry = [
   { code: 'PT', sources: 'Portal das Finanças · Segurança Social' },
 ];
 
-export default async function Home({ params: { locale } }: { params: { locale: string } }) {
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('home');
 

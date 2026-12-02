@@ -1,29 +1,26 @@
 import { MetadataRoute } from 'next';
 import { getAllCountryCodes } from '@/lib/countries';
-import { getAllGuideSlugs } from '@/data/guides';
+import { guides } from '@/data/guides';
+import { getLocalizedGuideBySlug } from '@/lib/content';
 import { buildAlternates } from '@/i18n/seo';
 import { locales } from '@/i18n/routing';
-
-// Fixed build-stable timestamp (no Date.now()) so the sitemap is deterministic.
-// Bump on meaningful site-wide changes (canonical/content) to prompt a recrawl.
-const LAST_MODIFIED = '2026-07-03';
 
 type ChangeFrequency = MetadataRoute.Sitemap[number]['changeFrequency'];
 
 /**
  * A single indexable path (locale-independent, beginning with '/') plus its
- * SEO weighting. The default-locale URL is emitted as the entry `url`, and the
- * full per-locale hreflang map is attached via `alternates.languages`.
+ * sitemap properties. Every locale is emitted with its own URL and the full
+ * hreflang map.
  */
 interface Route {
   path: string;
   changeFrequency: ChangeFrequency;
   priority: number;
+  guideSlug?: string;
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const countries = getAllCountryCodes();
-  const guides = getAllGuideSlugs();
 
   const routes: Route[] = [
     { path: '/', changeFrequency: 'weekly', priority: 1 },
@@ -46,24 +43,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
     // Guide pages
     ...guides.map(
-      (slug): Route => ({
+      ({ slug }): Route => ({
         path: `/guides/${slug}`,
         changeFrequency: 'monthly',
         priority: 0.7,
+        guideSlug: slug,
       })
     ),
   ];
 
   // Emit one <url> entry per (path × locale) so every localized URL is its own
   // <loc>, each carrying the full hreflang alternate set (incl. x-default).
-  return routes.flatMap(({ path, changeFrequency, priority }) => {
+  return routes.flatMap(({ path, changeFrequency, priority, guideSlug }) => {
     const { languages } = buildAlternates('en', path);
-    return locales.map((locale) => ({
-      url: languages[locale],
-      lastModified: LAST_MODIFIED,
-      changeFrequency,
-      priority,
-      alternates: { languages },
-    }));
+    return locales.map((locale) => {
+      const guide = guideSlug ? getLocalizedGuideBySlug(guideSlug, locale) : undefined;
+      return {
+        url: languages[locale],
+        lastModified: guide?.updated ?? guide?.date,
+        changeFrequency,
+        priority,
+        alternates: { languages },
+      };
+    });
   });
 }

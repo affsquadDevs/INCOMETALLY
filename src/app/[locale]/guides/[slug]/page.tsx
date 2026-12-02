@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { createElement } from 'react';
 import { Link } from '@/i18n/navigation';
-import Script from 'next/script';
-import dynamic from 'next/dynamic';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getAllGuideSlugs } from '@/data/guides';
@@ -15,25 +15,15 @@ import {
 import FAQAccordion from '@/components/FAQAccordion';
 import { generateFAQJsonLd } from '@/lib/seo/faq';
 import { generateBreadcrumbJsonLd } from '@/lib/seo/breadcrumbs';
+import { serializeJsonLd } from '@/lib/seo/json-ld';
 import { siteConfig } from '@/config/site';
-import { buildAlternates } from '@/i18n/seo';
-
-// Dynamic import for react-markdown - heavy library, only load when needed
-const ReactMarkdown = dynamic(() => import('react-markdown'), {
-  loading: () => (
-    <div className="animate-pulse space-y-4">
-      <div className="h-8 bg-gray-200 rounded w-3/4"></div>
-      <div className="h-4 bg-gray-200 rounded"></div>
-      <div className="h-4 bg-gray-200 rounded w-5/6"></div>
-    </div>
-  ),
-});
+import { buildPageSeo, localizedUrl } from '@/i18n/seo';
 
 interface PageProps {
-  params: {
+  params: Promise<{
     locale: string;
     slug: string;
-  };
+  }>;
 }
 
 // Generate static params for SSG
@@ -44,7 +34,8 @@ export async function generateStaticParams() {
 
 // Generate metadata
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const guide = getLocalizedGuideBySlug(params.slug, params.locale);
+  const { locale, slug } = await params;
+  const guide = getLocalizedGuideBySlug(slug, locale);
 
   if (!guide) {
     return {
@@ -52,15 +43,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const url = buildAlternates(params.locale, `/guides/${guide.slug}`).canonical;
-  const author = getLocalizedAuthor(guide.authorId, params.locale);
-  const pillar = getLocalizedPillar(guide.pillar, params.locale);
+  const author = getLocalizedAuthor(guide.authorId, locale);
+  const pillar = getLocalizedPillar(guide.pillar, locale);
 
   return {
     title: guide.title,
     description: guide.description,
-    alternates: buildAlternates(params.locale, `/guides/${guide.slug}`),
-    openGraph: {
+    ...buildPageSeo(locale, `/guides/${guide.slug}`, {
       title: guide.title,
       description: guide.description,
       type: 'article',
@@ -69,42 +58,35 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       authors: [author.name],
       section: pillar?.title,
       tags: guide.keywords,
-      url,
-    },
+    }),
     keywords: guide.keywords,
   };
 }
 
-// Simple TOC extraction from markdown headers
-function extractTOC(content: string): Array<{ id: string; text: string; level: number }> {
-  const lines = content.split('\n');
-  const toc: Array<{ id: string; text: string; level: number }> = [];
+function extractTOC(content: string) {
+  return content.split('\n').flatMap((line, index) => {
+    const heading = line.match(/^(#{1,6})\s+(.+)$/);
+    if (!heading) return [];
 
-  lines.forEach((line, index) => {
-    const headerMatch = line.match(/^(#{1,6})\s+(.+)$/);
-    if (headerMatch) {
-      const level = headerMatch[1].length;
-      const text = headerMatch[2].trim();
-      const slug = text
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '');
-      // Fall back to a positional id for non-Latin scripts where the slug is empty
-      const id = slug || `section-${index}`;
-      toc.push({ id, text, level });
-    }
+    const lineNumber = index + 1;
+    return [
+      {
+        id: `section-${lineNumber}`,
+        text: heading[2].trim(),
+        level: heading[1].length,
+        lineNumber,
+      },
+    ];
   });
-
-  return toc;
 }
 
 export default async function GuidePage({ params }: PageProps) {
-  const { locale } = params;
+  const { locale, slug } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('guides');
   const dateLocale = locale === 'en' ? 'en-US' : locale;
 
-  const guide = getLocalizedGuideBySlug(params.slug, locale);
+  const guide = getLocalizedGuideBySlug(slug, locale);
 
   if (!guide) {
     notFound();
@@ -116,10 +98,37 @@ export default async function GuidePage({ params }: PageProps) {
   // Strip a leading H1 from the markdown so each page has a single H1 (the header below)
   const contentBody = guide.content.replace(/^#\s+.+\n+/, '');
   const toc = extractTOC(contentBody);
-  const url = buildAlternates(params.locale, `/guides/${guide.slug}`).canonical;
+  const headingIds = new Map(toc.map(({ lineNumber, id }) => [lineNumber, id]));
+  const renderHeading: Components['h2'] = ({ node, children }) => {
+    const id = node?.position && headingIds.get(node.position.start.line);
+    return createElement(node?.tagName ?? 'h2', { id }, children);
+  };
+  const markdownComponents: Components = {
+    h1: renderHeading,
+    h2: renderHeading,
+    h3: renderHeading,
+    h4: renderHeading,
+    h5: renderHeading,
+    h6: renderHeading,
+    a: ({ href, title, children }) => {
+      if (href?.startsWith('/') && !href.startsWith('//')) {
+        return (
+          <Link href={href} title={title}>
+            {children}
+          </Link>
+        );
+      }
+      return (
+        <a href={href} title={title}>
+          {children}
+        </a>
+      );
+    },
+  };
+  const url = localizedUrl(locale, `/guides/${guide.slug}`);
   const breadcrumbs = [
-    { name: t('breadcrumbHome'), url: siteConfig.domain },
-    { name: t('breadcrumbGuides'), url: `${siteConfig.domain}/guides` },
+    { name: t('breadcrumbHome'), url: localizedUrl(locale, '/') },
+    { name: t('breadcrumbGuides'), url: localizedUrl(locale, '/guides') },
     { name: guide.title, url },
   ];
 
@@ -137,7 +146,7 @@ export default async function GuidePage({ params }: PageProps) {
     author: {
       '@type': author.type,
       name: author.name,
-      url: `${siteConfig.domain}${author.url}`,
+      url: localizedUrl(locale, author.url),
     },
     publisher: {
       '@type': 'Organization',
@@ -168,18 +177,18 @@ export default async function GuidePage({ params }: PageProps) {
 
   return (
     <>
-      <Script
+      <script
         id="blogposting-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema, null, 2) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogPostingSchema) }}
       />
-      <Script
+      <script
         id="breadcrumb-jsonld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: generateBreadcrumbJsonLd(breadcrumbs) }}
       />
       {faqJsonLd && (
-        <Script
+        <script
           id="faq-jsonld"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: faqJsonLd }}
@@ -244,7 +253,9 @@ export default async function GuidePage({ params }: PageProps) {
             <div className="lg:col-span-3">
               <article className="bg-white rounded-lg border border-black border-opacity-10 p-6 lg:p-8 mb-8">
                 <div className="prose prose-lg max-w-none">
-                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{contentBody}</ReactMarkdown>
+                  <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+                    {contentBody}
+                  </ReactMarkdown>
                 </div>
               </article>
 

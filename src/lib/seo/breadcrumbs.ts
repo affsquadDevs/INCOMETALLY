@@ -1,6 +1,7 @@
 /**
  * Breadcrumb JSON-LD schema generation
  */
+import { serializeJsonLd } from './json-ld';
 
 export interface BreadcrumbItem {
   name: string;
@@ -22,5 +23,5 @@ export function generateBreadcrumbJsonLd(items: BreadcrumbItem[]): string {
     })),
   };
 
-  return JSON.stringify(breadcrumbSchema, null, 2);
+  return serializeJsonLd(breadcrumbSchema);
 }

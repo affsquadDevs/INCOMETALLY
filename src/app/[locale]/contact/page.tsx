@@ -2,29 +2,29 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { siteConfig } from '@/config/site';
 import { getContact } from '@/lib/content';
-import { buildAlternates } from '@/i18n/seo';
+import { buildPageSeo } from '@/i18n/seo';
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const { locale } = await params;
   const contactPage = getContact(locale);
   const md = await getTranslations({ locale, namespace: 'metaDesc' });
   return {
     title: contactPage.metaTitle,
     description: md('contact'),
-    alternates: buildAlternates(locale, '/contact'),
-    openGraph: {
+    ...buildPageSeo(locale, '/contact', {
       title: contactPage.metaTitle,
       description: md('contact'),
-      url: buildAlternates(locale, '/contact').canonical,
       type: 'website',
-    },
+    }),
   };
 }
 
-export default async function Contact({ params: { locale } }: { params: { locale: string } }) {
+export default async function Contact({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   setRequestLocale(locale);
   const contactPage = getContact(locale);
   const { contact } = siteConfig;

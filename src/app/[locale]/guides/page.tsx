@@ -1,29 +1,28 @@
 import { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
-import Script from 'next/script';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { type Guide } from '@/data/guides';
 import { getLocalizedGuides, getLocalizedGuidesByPillar, getLocalizedPillars } from '@/lib/content';
 import { generateBreadcrumbJsonLd } from '@/lib/seo/breadcrumbs';
+import { serializeJsonLd } from '@/lib/seo/json-ld';
 import { siteConfig } from '@/config/site';
-import { buildAlternates } from '@/i18n/seo';
+import { buildPageSeo, localizedUrl } from '@/i18n/seo';
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'guides' });
   return {
     title: t('metaTitle'),
     description: t('metaDescription'),
-    alternates: buildAlternates(locale, '/guides'),
-    openGraph: {
+    ...buildPageSeo(locale, '/guides', {
       title: t('metaTitle'),
       description: t('metaDescription'),
       type: 'website',
-      url: buildAlternates(locale, '/guides').canonical,
-    },
+    }),
   };
 }
 
@@ -32,7 +31,8 @@ function orderGuides(guides: Guide[]): Guide[] {
   return [...guides].sort((a, b) => Number(b.isPillar ?? false) - Number(a.isPillar ?? false));
 }
 
-export default async function GuidesPage({ params: { locale } }: { params: { locale: string } }) {
+export default async function GuidesPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('guides');
   const dateLocale = locale === 'en' ? 'en-US' : locale;
@@ -40,9 +40,10 @@ export default async function GuidesPage({ params: { locale } }: { params: { loc
   const pillars = getLocalizedPillars(locale);
   const allGuides = getLocalizedGuides(locale);
 
+  const url = localizedUrl(locale, '/guides');
   const breadcrumbs = [
-    { name: t('breadcrumbHome'), url: siteConfig.domain },
-    { name: t('breadcrumbGuides'), url: `${siteConfig.domain}/guides` },
+    { name: t('breadcrumbHome'), url: localizedUrl(locale, '/') },
+    { name: t('breadcrumbGuides'), url },
   ];
 
   const collectionSchema = {
@@ -50,14 +51,15 @@ export default async function GuidesPage({ params: { locale } }: { params: { loc
     '@type': 'CollectionPage',
     name: t('title'),
     description: t('metaDescription'),
-    url: `${siteConfig.domain}/guides`,
+    url,
+    inLanguage: locale,
     isPartOf: { '@id': `${siteConfig.domain}/#website` },
     mainEntity: {
       '@type': 'ItemList',
       itemListElement: allGuides.map((guide, index) => ({
         '@type': 'ListItem',
         position: index + 1,
-        url: `${siteConfig.domain}/guides/${guide.slug}`,
+        url: localizedUrl(locale, `/guides/${guide.slug}`),
         name: guide.title,
       })),
     },
@@ -65,12 +67,12 @@ export default async function GuidesPage({ params: { locale } }: { params: { loc
 
   return (
     <>
-      <Script
+      <script
         id="collection-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionSchema) }}
       />
-      <Script
+      <script
         id="breadcrumb-jsonld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: generateBreadcrumbJsonLd(breadcrumbs) }}

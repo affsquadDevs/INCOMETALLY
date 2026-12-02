@@ -21,7 +21,7 @@ function splitLocale(pathname: string): { locale: string | null; rest: string } 
   return { locale: null, rest: pathname };
 }
 
-export default function middleware(request: NextRequest) {
+export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // 1) Strip trailing slash (except root).
@@ -40,7 +40,7 @@ export default function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
-  // 3) Hand off to next-intl for locale detection and prefixing.
+  // 3) Resolve the locale from the URL and apply its prefix rules.
   return intlMiddleware(request);
 }
 

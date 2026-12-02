@@ -4,29 +4,29 @@ import FAQAccordion from '@/components/FAQAccordion';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getAbout } from '@/lib/content';
-import { buildAlternates } from '@/i18n/seo';
+import { buildPageSeo } from '@/i18n/seo';
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const { locale } = await params;
   const about = getAbout(locale);
   const md = await getTranslations({ locale, namespace: 'metaDesc' });
   return {
     title: about.title,
     description: md('about'),
-    alternates: buildAlternates(locale, '/about-us'),
-    openGraph: {
+    ...buildPageSeo(locale, '/about-us', {
       title: about.title,
       description: md('about'),
-      url: buildAlternates(locale, '/about-us').canonical,
       type: 'website',
-    },
+    }),
   };
 }
 
-export default async function AboutUs({ params: { locale } }: { params: { locale: string } }) {
+export default async function AboutUs({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('common');
   const aboutUs = getAbout(locale);

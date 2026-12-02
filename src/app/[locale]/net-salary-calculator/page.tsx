@@ -1,36 +1,36 @@
 import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { buildAlternates } from '@/i18n/seo';
+import { buildPageSeo } from '@/i18n/seo';
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'netPage' });
   return {
     title: t('meta.title'),
     description: t('meta.description'),
-    alternates: buildAlternates(locale, '/net-salary-calculator'),
     robots: {
       index: true,
       follow: true,
     },
-    openGraph: {
+    ...buildPageSeo(locale, '/net-salary-calculator', {
       title: t('meta.title'),
       description: t('meta.description'),
       type: 'website',
-      url: buildAlternates(locale, '/net-salary-calculator').canonical,
-    },
+    }),
   };
 }
 
 export default async function NetSalaryCalculatorPage({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('netPage');
 
