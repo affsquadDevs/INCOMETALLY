@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import Script from 'next/script';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import '../globals.css';
@@ -7,23 +8,14 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { siteConfig } from '@/config/site';
 import { routing, type Locale } from '@/i18n/routing';
+import { buildPageSeo } from '@/i18n/seo';
 
-// Maps next-intl locale codes to OpenGraph locale identifiers.
-const ogLocaleMap: Record<string, string> = {
-  en: 'en_US',
-  pl: 'pl_PL',
-  es: 'es_ES',
-  pt: 'pt_PT',
-  fr: 'fr_FR',
-  it: 'it_IT',
-  de: 'de_DE',
-  uk: 'uk_UA',
-  sv: 'sv_SE',
-  cs: 'cs_CZ',
-  el: 'el_GR',
-};
-
-export function generateMetadata({ params: { locale } }: { params: { locale: string } }): Metadata {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
   return {
     metadataBase: new URL(siteConfig.domain),
     title: {
@@ -35,18 +27,13 @@ export function generateMetadata({ params: { locale } }: { params: { locale: str
     icons: {
       icon: '/favicon.ico',
     },
-    openGraph: {
+    openGraph: buildPageSeo(locale, '/', {
       type: 'website',
-      siteName: siteConfig.name,
       title: `${siteConfig.name} - ${siteConfig.tagline}`,
       description: siteConfig.description,
-      url: siteConfig.domain,
-      locale: ogLocaleMap[locale] ?? 'en_US',
-    },
+    }).openGraph,
     twitter: {
       card: 'summary_large_image',
-      title: `${siteConfig.name} - ${siteConfig.tagline}`,
-      description: siteConfig.description,
     },
     robots: {
       index: true,
@@ -84,11 +71,12 @@ export function generateStaticParams() {
 
 export default async function RootLayout({
   children,
-  params: { locale },
+  params,
 }: {
   children: React.ReactNode;
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params;
   if (!routing.locales.includes(locale as Locale)) {
     notFound();
   }
@@ -96,14 +84,21 @@ export default async function RootLayout({
   // Enable static rendering for this locale.
   setRequestLocale(locale);
 
-  const messages = await getMessages();
+  const { nav, calculator } = await getMessages();
 
   return (
     <html lang={locale}>
       <head>
-        {/* Google Tag Manager - Deferred for better performance */}
         <script
-          defer
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2980943706375055"
+          crossOrigin="anonymous"
+        />
+      </head>
+      <body className="bg-[#F5F5F0]">
+        <Script
+          id="google-tag-manager"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -112,14 +107,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-N5JD3SV7');`,
           }}
         />
-        {/* Google AdSense - Deferred for better performance */}
-        <script
-          defer
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2980943706375055"
-          crossOrigin="anonymous"
-        />
-      </head>
-      <body className="bg-[#F5F5F0]">
         {/* Organization & WebSite structured data (JSON-LD) */}
         <script
           type="application/ld+json"
@@ -134,7 +121,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             style={{ display: 'none', visibility: 'hidden' }}
           />
         </noscript>
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={{ nav, calculator }}>
           <Navbar />
           <main>{children}</main>
           <Footer />

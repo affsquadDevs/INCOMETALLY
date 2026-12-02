@@ -514,8 +514,8 @@
   "calcPage": {
     "meta": {
       "title": "Calculadora de salario e impuestos — Estima tu sueldo neto",
-      "description": "Calculadora gratuita de impuestos sobre el salario. Introduce tu salario bruto para estimar el sueldo neto, el impuesto sobre la renta y las cotizaciones sociales en EE. UU., Alemania y el Reino Unido en 2026.",
-      "ogDescription": "Calculadora gratuita de impuestos sobre el salario. Estima el sueldo neto, el impuesto sobre la renta y las cotizaciones sociales en EE. UU., Alemania y el Reino Unido."
+      "description": "Estima tu sueldo neto, el impuesto sobre la renta y las cotizaciones sociales en nueve países en 2026. Introduce el salario bruto y elige el periodo de pago.",
+      "ogDescription": "Calculadora de salario gratuita para nueve países. Estima tu sueldo neto y consulta el desglose de impuestos y cotizaciones."
     },
     "title": "Calculadora de salario e impuestos",
     "intro": "Estima tu sueldo neto (lo que te llevas a casa) después del impuesto sobre la renta y las cotizaciones sociales. Introduce tu salario bruto, elige tu país y periodo de pago, y obtén un desglose instantáneo para el ejercicio fiscal de 2026.",

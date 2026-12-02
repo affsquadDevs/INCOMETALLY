@@ -14,6 +14,8 @@ A comprehensive salary tax calculator supporting multiple countries with detaile
 
 ## Getting Started
 
+Use Node.js 20.19 or later.
+
 ### Installation
 
 ```bash
@@ -137,7 +139,6 @@ template/
 │   │   └── sitemap.ts            # Dynamic sitemap generator
 │   │
 │   ├── components/                # React components
-│   │   ├── AdSlot.tsx            # Advertisement slot component
 │   │   ├── AnimatedBlock.tsx     # Animated block component
 │   │   ├── BlogCard.tsx          # Blog card component
 │   │   ├── CalculatorForm.tsx    # Calculator form component
@@ -202,7 +203,7 @@ template/
 │   │   ├── uk.ts                # UK-specific types
 │   │   └── us.ts                # US-specific types
 │   │
-│   └── middleware.ts             # Next.js middleware
+│   └── proxy.ts                  # Locale routing and redirects
 │
 ├── .gitignore                    # Git ignore rules
 ├── next-env.d.ts                 # Next.js TypeScript declarations
@@ -220,7 +221,7 @@ template/
 
 ### Key Directories
 
-- **`src/app/`** - Next.js 14 App Router pages and routes
+- **`src/app/`** - Next.js App Router pages and routes
 - **`src/components/`** - Reusable React components
 - **`src/lib/tax/`** - Core tax calculation logic for different countries
 - **`src/data/tax/`** - JSON files containing tax brackets and rules by country
@@ -229,7 +230,7 @@ template/
 
 ## Tech Stack
 
-- **Next.js 14** - React framework with App Router
+- **Next.js 16** - React framework with App Router
 - **TypeScript** - Type safety
 - **Tailwind CSS** - Styling
 - **Vitest** - Testing

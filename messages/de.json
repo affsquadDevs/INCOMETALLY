@@ -513,8 +513,8 @@
   "calcPage": {
     "meta": {
       "title": "Gehalts- & Steuerrechner — Schaetzen Sie Ihr Nettoeinkommen",
-      "description": "Kostenloser Gehalts- und Steuerrechner. Geben Sie Ihr Bruttoeinkommen ein, um Nettogehalt, Einkommensteuer und Sozialabgaben fuer die USA, Deutschland und Grossbritannien im Jahr 2026 zu schaetzen.",
-      "ogDescription": "Kostenloser Gehalts- und Steuerrechner. Schaetzen Sie Nettogehalt, Einkommensteuer und Sozialabgaben fuer die USA, Deutschland und Grossbritannien."
+      "description": "Berechnen Sie Ihr Nettogehalt, Ihre Einkommensteuer und Ihre Sozialabgaben für 2026 in neun Ländern. Geben Sie Ihr Bruttogehalt und den Abrechnungszeitraum ein.",
+      "ogDescription": "Kostenloser Gehaltsrechner für neun Länder. Schätzen Sie Ihr Nettogehalt und sehen Sie, welche Steuern und Sozialabgaben anfallen."
     },
     "title": "Gehalts- & Steuerrechner",
     "intro": "Schaetzen Sie Ihr Nettoeinkommen (Nettogehalt) nach Einkommensteuer und Sozialabgaben. Geben Sie Ihr Bruttogehalt ein, waehlen Sie Ihr Land und Ihren Abrechnungszeitraum und erhalten Sie eine sofortige Aufschluesselung fuer das Steuerjahr 2026.",

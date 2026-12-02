@@ -6,9 +6,9 @@ import Link from 'next/link';
 import FAQAccordion from '@/components/FAQAccordion';
 
 interface BlogPostPageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export async function generateStaticParams() {
@@ -18,9 +18,10 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function BlogPost({ params }: BlogPostPageProps) {
+export default async function BlogPost({ params }: BlogPostPageProps) {
+  const { slug } = await params;
   const { blogs } = siteConfig;
-  const blog = blogs.find((b) => b.slug === params.slug);
+  const blog = blogs.find((b) => b.slug === slug);
 
   if (!blog) {
     notFound();

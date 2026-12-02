@@ -45,4 +45,6 @@ export const routing = defineRouting({
   locales,
   defaultLocale,
   localePrefix: 'as-needed',
+  localeDetection: false,
+  alternateLinks: false, // Each page declares its alternates in metadata and the sitemap.
 });

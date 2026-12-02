@@ -515,8 +515,8 @@
   "calcPage": {
     "meta": {
       "title": "Calcolatore Stipendio e Tasse — Stima il Tuo Reddito Netto",
-      "description": "Calcolatore gratuito delle tasse sullo stipendio. Inserisci il tuo reddito lordo per stimare la retribuzione netta, l'imposta sul reddito e i contributi sociali per USA, Germania e Regno Unito nel 2026.",
-      "ogDescription": "Calcolatore gratuito delle tasse sullo stipendio. Stima la retribuzione netta, l'imposta sul reddito e i contributi sociali per USA, Germania e Regno Unito."
+      "description": "Stima lo stipendio netto, le imposte sul reddito e i contributi sociali in nove paesi nel 2026. Inserisci lo stipendio lordo e scegli il periodo di paga.",
+      "ogDescription": "Calcolatore gratuito per nove paesi. Stima lo stipendio netto e consulta il dettaglio di imposte e contributi."
     },
     "title": "Calcolatore Stipendio e Tasse",
     "intro": "Stima il tuo reddito netto (quanto porti a casa) dopo l'imposta sul reddito e i contributi sociali. Inserisci il tuo stipendio lordo, scegli il paese e il periodo di paga e ottieni una suddivisione immediata per l'anno fiscale 2026.",

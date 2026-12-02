@@ -75,7 +75,7 @@ function isGlobal(f) {
     f === 'src/config/site.ts' ||
     f === 'messages/en.json' ||
     f === 'src/app/sitemap.ts' ||
-    f === 'src/middleware.ts' ||
+    f === 'src/proxy.ts' ||
     f === 'next.config.js' ||
     f.startsWith('tailwind') ||
     f.startsWith('postcss') ||

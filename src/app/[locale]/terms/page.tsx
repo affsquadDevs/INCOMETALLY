@@ -2,33 +2,29 @@ import { Link } from '@/i18n/navigation';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getTerms } from '@/lib/content';
-import { buildAlternates } from '@/i18n/seo';
+import { buildPageSeo } from '@/i18n/seo';
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const { locale } = await params;
   const { title } = getTerms(locale);
   const md = await getTranslations({ locale, namespace: 'metaDesc' });
   return {
     title,
     description: md('terms'),
-    alternates: buildAlternates(locale, '/terms'),
-    openGraph: {
+    ...buildPageSeo(locale, '/terms', {
       title,
       description: md('terms'),
-      url: buildAlternates(locale, '/terms').canonical,
       type: 'website',
-    },
+    }),
   };
 }
 
-export default async function TermsOfService({
-  params: { locale },
-}: {
-  params: { locale: string };
-}) {
+export default async function TermsOfService({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('common');
   const { title, lastUpdated, intro, sections } = getTerms(locale);

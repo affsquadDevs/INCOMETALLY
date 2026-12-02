@@ -1,41 +1,31 @@
 import { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
-import Script from 'next/script';
-import dynamic from 'next/dynamic';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import ErrorBoundary from '@/components/ErrorBoundary';
-import CalculatorSkeleton from '@/components/CalculatorSkeleton';
+import LazySalaryCalculator from '@/components/LazySalaryCalculator';
 import { getAllCountryCodes } from '@/lib/countries';
 import { getLocalizedCountry, getLocalizedHubFAQs } from '@/lib/content';
 import FAQAccordion from '@/components/FAQAccordion';
 import { type IncomeMode } from '@/lib/tax/types';
 import { generateFAQJsonLd } from '@/lib/seo/faq';
 import { generateBreadcrumbJsonLd } from '@/lib/seo/breadcrumbs';
-import { siteConfig } from '@/config/site';
-import { buildAlternates } from '@/i18n/seo';
-
-// Dynamic import for heavy calculator component
-const SalaryCalculator = dynamic(() => import('@/components/SalaryCalculator'), {
-  loading: () => <CalculatorSkeleton />,
-  ssr: false,
-});
+import { buildPageSeo, localizedUrl } from '@/i18n/seo';
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'hub' });
   return {
     title: t('metaTitle'),
     description: t('metaDescription'),
-    alternates: buildAlternates(locale, '/salary-calculator'),
-    openGraph: {
+    ...buildPageSeo(locale, '/salary-calculator', {
       title: t('metaTitle'),
       description: t('metaDescription'),
       type: 'website',
-      url: buildAlternates(locale, '/salary-calculator').canonical,
-    },
+    }),
     robots: {
       index: true,
       follow: true,
@@ -44,21 +34,23 @@ export async function generateMetadata({
 }
 
 interface PageProps {
-  params: { locale: string };
-  searchParams: {
-    mode?: string;
-  };
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ mode?: string }>;
 }
 
-export default async function SalaryCalculatorHub({ params: { locale }, searchParams }: PageProps) {
+export default async function SalaryCalculatorHub({ params, searchParams }: PageProps) {
+  const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations('hub');
+  const [t, footer] = await Promise.all([getTranslations('hub'), getTranslations('footer')]);
   const allCountries = getAllCountryCodes().map((code) => getLocalizedCountry(code, locale)!);
-  const mode = searchParams.mode as IncomeMode | undefined;
+  const mode = (await searchParams).mode as IncomeMode | undefined;
   const showCalculator = mode && ['hourly', 'monthly', 'yearly'].includes(mode);
   const faqs = getLocalizedHubFAQs(locale);
   const faqJsonLd = generateFAQJsonLd(faqs);
-  const breadcrumbs = [{ name: t('title'), url: `${siteConfig.domain}/salary-calculator` }];
+  const breadcrumbs = [
+    { name: footer('home'), url: localizedUrl(locale, '/') },
+    { name: t('title'), url: localizedUrl(locale, '/salary-calculator') },
+  ];
 
   const modeTitle =
     mode === 'hourly'
@@ -69,12 +61,12 @@ export default async function SalaryCalculatorHub({ params: { locale }, searchPa
 
   return (
     <>
-      <Script
+      <script
         id="faq-jsonld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: faqJsonLd }}
       />
-      <Script
+      <script
         id="breadcrumb-jsonld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: generateBreadcrumbJsonLd(breadcrumbs) }}
@@ -116,7 +108,11 @@ export default async function SalaryCalculatorHub({ params: { locale }, searchPa
             <section className="mb-12">
               <h2 className="text-2xl font-normal text-black mb-6">{modeTitle}</h2>
               <ErrorBoundary>
-                <SalaryCalculator initialCountryCode="US" initialYear={2026} initialMode={mode} />
+                <LazySalaryCalculator
+                  initialCountryCode="US"
+                  initialYear={2026}
+                  initialMode={mode}
+                />
               </ErrorBoundary>
             </section>
           )}

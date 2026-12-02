@@ -521,8 +521,8 @@
   "calcPage": {
     "meta": {
       "title": "Salary & Tax Calculator — Estimate Your Net Income",
-      "description": "Free salary tax calculator. Enter your gross income to estimate net pay, income tax, and social contributions for the US, Germany, and the UK in 2026.",
-      "ogDescription": "Free salary tax calculator. Estimate net pay, income tax, and social contributions for the US, Germany, and the UK."
+      "description": "Estimate your 2026 take-home pay, income tax, and social contributions in nine countries. Enter your gross salary and choose a pay period.",
+      "ogDescription": "Free salary tax calculator for nine countries. Estimate take-home pay and see a breakdown of taxes and social contributions."
     },
     "title": "Salary & Tax Calculator",
     "intro": "Estimate your net income (take-home pay) after income tax and social contributions. Enter your gross salary, choose your country and pay period, and get an instant breakdown for the 2026 tax year.",

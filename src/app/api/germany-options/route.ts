@@ -3,6 +3,8 @@ import fs from 'fs';
 import path from 'path';
 import { GermanyOptionsData } from '@/types/germany';
 
+export const dynamic = 'force-static';
+
 export async function GET() {
   try {
     const optionsPath = path.join(

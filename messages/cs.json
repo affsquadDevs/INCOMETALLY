@@ -515,8 +515,8 @@
   "calcPage": {
     "meta": {
       "title": "Kalkulačka mzdy a daně – Odhadněte svůj čistý příjem",
-      "description": "Bezplatná kalkulačka daně z mzdy. Zadejte svůj hrubý příjem a odhadněte čistou mzdu, daň z příjmu a sociální odvody pro USA, Německo a Velkou Británii v roce 2026.",
-      "ogDescription": "Bezplatná kalkulačka daně z mzdy. Odhadněte čistou mzdu, daň z příjmu a sociální odvody pro USA, Německo a Velkou Británii."
+      "description": "Odhadněte čistou mzdu, daň z příjmu a sociální odvody v devíti zemích pro rok 2026. Zadejte hrubou mzdu a vyberte výplatní období.",
+      "ogDescription": "Bezplatná mzdová kalkulačka pro devět zemí. Spočítejte si čistou mzdu a zobrazte rozpis daně a odvodů."
     },
     "title": "Kalkulačka mzdy a daně",
     "intro": "Odhadněte si čistý příjem (mzdu, kterou si odnesete domů) po odečtení daně z příjmu a sociálních odvodů. Zadejte hrubou mzdu, zvolte zemi a výplatní období a získejte okamžitý rozpis pro daňový rok 2026.",

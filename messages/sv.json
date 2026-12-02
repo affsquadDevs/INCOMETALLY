@@ -514,8 +514,8 @@
   "calcPage": {
     "meta": {
       "title": "Löne- och skattekalkylator — Uppskatta din nettoinkomst",
-      "description": "Gratis lönekalkylator. Ange din bruttoinkomst för att uppskatta nettolön, inkomstskatt och sociala avgifter för USA, Tyskland och Storbritannien 2026.",
-      "ogDescription": "Gratis lönekalkylator. Uppskatta nettolön, inkomstskatt och sociala avgifter för USA, Tyskland och Storbritannien."
+      "description": "Beräkna nettolön, inkomstskatt och sociala avgifter i nio länder för 2026. Ange din bruttolön och välj löneperiod.",
+      "ogDescription": "Gratis lönekalkylator för nio länder. Uppskatta din nettolön och se hur skatter och avgifter fördelas."
     },
     "title": "Löne- och skattekalkylator",
     "intro": "Uppskatta din nettoinkomst (nettolön) efter inkomstskatt och sociala avgifter. Ange din bruttolön, välj land och löneperiod och få en omedelbar uppdelning för skatteåret 2026.",

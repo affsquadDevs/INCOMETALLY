@@ -1,41 +1,30 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import dynamic from 'next/dynamic';
 import ErrorBoundary from '@/components/ErrorBoundary';
-import CalculatorSkeleton from '@/components/CalculatorSkeleton';
-import { buildAlternates } from '@/i18n/seo';
-
-// Dynamic import - calculator is heavy, load on demand
-const SalaryCalculator = dynamic(() => import('@/components/SalaryCalculator'), {
-  loading: () => <CalculatorSkeleton />,
-  ssr: false,
-});
+import LazySalaryCalculator from '@/components/LazySalaryCalculator';
+import { buildPageSeo } from '@/i18n/seo';
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'calcPage' });
   return {
     title: t('meta.title'),
     description: t('meta.description'),
-    alternates: buildAlternates(locale, '/calculator'),
-    openGraph: {
+    ...buildPageSeo(locale, '/calculator', {
       title: t('meta.title'),
       description: t('meta.ogDescription'),
-      url: buildAlternates(locale, '/calculator').canonical,
       type: 'website',
-    },
+    }),
   };
 }
 
-export default async function CalculatorPage({
-  params: { locale },
-}: {
-  params: { locale: string };
-}) {
+export default async function CalculatorPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('calcPage');
 
@@ -53,7 +42,7 @@ export default async function CalculatorPage({
         {/* Calculator */}
         <div className="mb-12">
           <ErrorBoundary>
-            <SalaryCalculator />
+            <LazySalaryCalculator />
           </ErrorBoundary>
         </div>
 

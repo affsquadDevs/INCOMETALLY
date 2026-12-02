@@ -1,6 +1,7 @@
 /**
  * FAQ data and JSON-LD schema generation for SEO
  */
+import { serializeJsonLd } from './json-ld';
 
 export interface FAQ {
   question: string;
@@ -24,7 +25,7 @@ export function generateFAQJsonLd(faqs: FAQ[]): string {
     })),
   };
 
-  return JSON.stringify(faqPageSchema, null, 2);
+  return serializeJsonLd(faqPageSchema);
 }
 
 /**
