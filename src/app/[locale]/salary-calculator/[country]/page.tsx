@@ -173,6 +173,16 @@ export default async function CountryCalculatorPage({ params }: PageProps) {
               <div className="text-black opacity-90 leading-relaxed whitespace-pre-line">
                 {country.taxExplanation}
               </div>
+              {locale === 'es' && country.code === 'ES' && (
+                <p className="mt-4 text-black opacity-90">
+                  Si tu empresa cambia el importe que te retiene aunque tu sueldo bruto siga igual,
+                  consulta{' '}
+                  <Link href="/guides/spain-payslip-irpf-withholding" className="underline">
+                    cómo se regulariza la retención del IRPF en tu nómina
+                  </Link>
+                  .
+                </p>
+              )}
             </div>
           </section>
 
