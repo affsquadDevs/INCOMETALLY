@@ -697,5 +697,25 @@
         "answer": "Sí. Estados Unidos grava a sus ciudadanos y a los titulares de la green card sobre su renta mundial dondequiera que vivan. Por lo general, aún debes presentar la declaración, pero existen mecanismos de alivio que pueden reducir o eliminar la doble imposición, incluida la Foreign Earned Income Exclusion (hasta $130,000 de ingresos ganados en el extranjero en el año fiscal 2025, si cumples los requisitos) y los créditos por impuestos pagados en el extranjero. La elegibilidad depende de pruebas como la de residencia de buena fe o la de presencia física, así que confirma tu situación con un profesional."
       }
     ]
+  },
+  "spain-payslip-irpf-withholding": {
+    "title": "Por qué cambia la retención de IRPF en tu nómina",
+    "description": "Compara dos nóminas españolas y comprueba cómo una regularización del IRPF cambia el sueldo neto. Aprende qué cifras pedir a la empresa.",
+    "keywords": ["retención IRPF nómina", "regularización IRPF nómina", "salario neto España"],
+    "content": "Si has cobrado menos y tu sueldo bruto sigue igual, compara las líneas de IRPF y Seguridad Social de las dos nóminas. El IRPF que te retiene la empresa es un pago a cuenta del impuesto sobre la renta. Una regularización puede cambiar la retención de las nóminas que quedan hasta final de año.\n\n## Compara dos nóminas\n\nImagina que trabajas en Madrid con contrato indefinido. En octubre y noviembre de 2026 cobras 2.400 € brutos en dinero y tu base de cotización también es de 2.400 €. En noviembre la empresa aplica un tipo de IRPF mayor tras revisar la retribución anual prevista. En este ejemplo no hay otras deducciones ni percepciones en especie.\n\n| Concepto | Octubre | Noviembre |\n| --- | ---: | ---: |\n| Salario bruto | 2.400 € | 2.400 € |\n| Cotización del trabajador a la Seguridad Social | 156 € | 156 € |\n| Tipo de retención de IRPF | 15 % | 20 % |\n| IRPF retenido | 360 € | 480 € |\n| Líquido a percibir | 1.884 € | 1.764 € |\n\nCobras 120 € menos por la subida de cinco puntos porcentuales en la retención (2.400 € × 0,05). En este ejemplo, la cotización del trabajador es el 6,50 % de la base de 2.400 €. En el Régimen General, para este contrato indefinido en 2026, ese porcentaje suma un 4,70 % por contingencias comunes, un 1,55 % por desempleo, un 0,10 % por formación profesional y un 0,15 % por el Mecanismo de Equidad Intergeneracional (MEI).\n\n## Comprueba de dónde sale el nuevo tipo\n\nSegún el artículo 87 del Reglamento del IRPF, la empresa recalcula la retención anual cuando se da un supuesto de regularización, como una variación de las retribuciones previstas. Tiene en cuenta el IRPF ya retenido y calcula el nuevo tipo con las retribuciones que quedan por pagar hasta final de año.\n\nSupón que la empresa recalcula una cuota anual de retención de 4.560 €, que hasta octubre ya ha retenido 3.600 € y que quedan 4.800 € brutos por cobrar en noviembre y diciembre. Quedan 960 € por retener, el 20 % de 4.800 €. La cuota anual y el tipo inicial son cifras ilustrativas. En una nómina real dependen de la situación del trabajador y de las reglas aplicables.\n\nPide a la empresa esas tres cifras y comprueba el importe ya retenido con el IRPF acumulado de tu nómina. Si no aparece, suma las retenciones de las nóminas anteriores. Pregunta si la previsión incluye primas u otros pagos pendientes. Si el bruto y las deducciones no explican el ingreso bancario, revisa si hay retribuciones en especie, anticipos u otros descuentos.\n\n## Estima el neto anual y comprueba la retención\n\nCon la [calculadora de salario de España](/salary-calculator/es) puedes estimar el neto anual a partir del bruto anual, la comunidad autónoma, la modalidad de declaración y el número de hijos. El resultado mensual es un promedio. La herramienta estima el impuesto con tramos estatales y autonómicos y no solicita las retenciones acumuladas ni las retribuciones pendientes. Para comprobar una regularización concreta en territorio común, usa el servicio de cálculo de retenciones de la Agencia Tributaria para el ejercicio de la nómina y los datos de la empresa. En la [guía sobre el sueldo neto](/guides/what-is-take-home-pay) puedes consultar otras deducciones que afectan al importe que recibes.",
+    "sources": [
+      {
+        "label": "Reglamento del IRPF, artículo 87",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820#a87"
+      },
+      {
+        "label": "Agencia Tributaria, servicio de cálculo de retenciones y documentación técnica",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/Retenciones.shtml"
+      },
+      {
+        "label": "Orden PJC/297/2026 de cotización a la Seguridad Social",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-7296"
+      }
+    ]
   }
 }

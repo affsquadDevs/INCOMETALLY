@@ -2013,6 +2013,56 @@ The figures and thresholds in this guide reflect the tax years indicated and can
       },
     ],
   },
+  {
+    slug: 'spain-payslip-irpf-withholding',
+    pillar: 'income-basics',
+    title: 'Spain payslips: Why your IRPF withholding changed',
+    description:
+      'Compare two Spanish payslips, see how an IRPF withholding adjustment changes take-home pay, and learn which figures to ask payroll for.',
+    date: '2026-12-07',
+    keywords: ['Spain payslip IRPF', 'Spain payroll withholding adjustment', 'Spain take-home pay'],
+    content: `To explain a smaller bank deposit when your gross pay stayed the same, compare the IRPF and Social Security lines on both payslips. IRPF withheld by your employer is an advance payment of Spanish income tax. A payroll adjustment (*regularización*) can change that advance for the rest of the calendar year.
+
+## Reconcile two payslips
+
+Suppose you work in Madrid on a permanent contract. In October and November 2026, both your cash gross pay and your contribution base are €2,400. Your employer applies a higher IRPF rate in November after revising its estimate of your annual earnings. There are no other deductions or non-cash earnings in this example.
+
+| Payslip line | October | November |
+| --- | ---: | ---: |
+| Gross pay | €2,400 | €2,400 |
+| Employee Social Security | €156 | €156 |
+| IRPF withholding rate | 15% | 20% |
+| IRPF withheld | €360 | €480 |
+| Take-home pay (*líquido a percibir*) | €1,884 | €1,764 |
+
+The €120 drop comes from the five-percentage-point increase in withholding (€2,400 × 0.05). The employee contribution in this example is 6.50% of the €2,400 base. Under the 2026 general rules for this permanent contract, that combines 4.70% for common contingencies, 1.55% for unemployment, 0.10% for training and 0.15% for the intergenerational equity mechanism (MEI).
+
+## Check how payroll got the new rate
+
+Under Article 87 of Spain’s income tax regulations, payroll recalculates the annual withholding amount when an applicable change occurs, such as a revision to expected pay. It takes account of amounts already withheld and calculates the new rate using eligible pay still due through year-end.
+
+For example, assume payroll recalculates annual withholding at €4,560, has already withheld €3,600 through October, and expects €4,800 in gross pay over November and December. That leaves €960 to withhold, or 20% of €4,800. The annual withholding amount and the starting rate are illustrative inputs. They depend on the worker’s circumstances and the applicable rules.
+
+Ask payroll for these three figures and check the amount already withheld against the year-to-date IRPF total on your payslip, or add up the IRPF lines yourself. Check whether any bonus or other salary still due was included in the projection. If the gross and deduction amounts still don’t explain the bank deposit, check for non-cash earnings, advances or other deductions.
+
+## Estimate annual net pay and check payroll withholding
+
+Use the [Spain salary calculator](/salary-calculator/es) to estimate annual take-home pay from annual gross salary, using your autonomous community, filing status and number of children. The monthly result is an average. The calculator estimates income tax using state and regional scales, and it has no inputs for year-to-date withholding or remaining pay. To check a specific payroll adjustment in Spain’s common tax territory, use the Agencia Tributaria withholding service for the payslip year and the figures from payroll. The [take-home pay guide](/guides/what-is-take-home-pay) explains other deductions that can affect the amount you receive.`,
+    sources: [
+      {
+        label: 'Spanish income tax regulations, Article 87',
+        url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820#a87',
+      },
+      {
+        label: 'Agencia Tributaria, withholding calculator and technical documentation',
+        url: 'https://sede.agenciatributaria.gob.es/Sede/Retenciones.shtml',
+      },
+      {
+        label: '2026 Social Security contribution order',
+        url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2026-7296',
+      },
+    ],
+  },
 ];
 
 /**
