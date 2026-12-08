@@ -47,8 +47,13 @@
     "metaTitle": "Salary Tax Calculator Hub - Calculate Net Income by Country",
     "metaDescription": "Free salary tax calculators for multiple countries. Calculate your net income after taxes and social contributions in the US, Germany, UK, and more.",
     "title": "Salary Tax Calculator Hub",
-    "intro1": "Calculate your net income after taxes and social contributions. Our free calculators help you understand how much you'll take home in different countries, with detailed breakdowns of income tax, social security contributions, and other deductions.",
-    "intro2": "Select a country below to get started, or choose a calculation mode that fits your needs.",
+    "intro1": "Choose the country where your pay is taxed to estimate take-home pay with its income tax and payroll rules. The country pages explain the deductions and show which assumptions apply.",
+    "intro2": "Choose a country below for local payroll rules, or use a calculation mode to start with hourly, monthly or yearly pay.",
+    "toolGuide": {
+      "heading": "From hourly pay to take-home pay",
+      "example": "At $25 per hour for 40 hours a week and 48 paid weeks a year, gross pay is $48,000 a year ($25 × 40 × 48), or $4,000 per month on average ($48,000 ÷ 12). Enter the same rate, hours and weeks in the <converter>hourly to salary converter</converter> to reproduce the gross amounts.",
+      "nextStep": "For a U.S. take-home estimate, enter $48,000 as yearly gross pay in the <us>U.S. salary calculator</us>. It covers federal taxes and payroll contributions. For pay taxed elsewhere, choose the relevant country below, or use the <general>general salary calculator</general> to switch countries in one place."
+    },
     "byCountryHeading": "Calculate by Country",
     "calculateCta": "Calculate →",
     "hourlyTitle": "Hourly Income Calculator",
