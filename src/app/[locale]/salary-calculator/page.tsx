@@ -82,6 +82,37 @@ export default async function SalaryCalculatorHub({ params, searchParams }: Page
             <p className="text-base text-black opacity-70">{t('intro2')}</p>
           </div>
 
+          {locale === 'en' && !showCalculator && (
+            <section className="mb-12">
+              <h2 className="text-2xl font-normal text-black mb-4">{t('toolGuide.heading')}</h2>
+              <div className="space-y-4 text-base text-black opacity-70">
+                <p>
+                  {t.rich('toolGuide.example', {
+                    converter: (chunks) => (
+                      <Link href="/hourly-to-salary" className="underline">
+                        {chunks}
+                      </Link>
+                    ),
+                  })}
+                </p>
+                <p>
+                  {t.rich('toolGuide.nextStep', {
+                    us: (chunks) => (
+                      <Link href="/salary-calculator/us" className="underline">
+                        {chunks}
+                      </Link>
+                    ),
+                    general: (chunks) => (
+                      <Link href="/calculator" className="underline">
+                        {chunks}
+                      </Link>
+                    ),
+                  })}
+                </p>
+              </div>
+            </section>
+          )}
+
           {/* Country List Cards */}
           <section className="mb-12">
             <h2 className="text-2xl font-normal text-black mb-6">{t('byCountryHeading')}</h2>
