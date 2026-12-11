@@ -9,6 +9,7 @@ A comprehensive salary tax calculator supporting multiple countries with detaile
 - **Detailed Breakdowns**: See income tax, social contributions, and net income
 - **Country-Specific Pages**: Dedicated pages with tax explanations and FAQs
 - **Guides Section**: Educational articles on salary calculations and taxes
+- **Tax News**: Dated updates from official tax and payroll authorities
 - **SEO Optimized**: Complete metadata, sitemaps, and structured data
 - **Performance Optimized**: Dynamic imports, server components, and Core Web Vitals optimizations
 
@@ -34,6 +35,16 @@ npm run dev
 npm run build
 npm start
 ```
+
+### Adding a Tax News Article
+
+Read a source brief from Germany’s official Finance Ministry feed with Python 3.9 or later.
+
+```bash
+python3 scripts/fetch-tax-news.py --match 'Lohnsteuer ab Januar 2027'
+```
+
+After verifying the notice, add the English article to `src/content/news.json`. The build validates the article format and publishes it under `/news/<slug>`. Use the source publication date separately from the article date. `effectiveDate` supports a full date, a month in `YYYY-MM` format, or `null`.
 
 ## Adding a New Country
 

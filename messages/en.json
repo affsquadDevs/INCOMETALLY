@@ -76,8 +76,10 @@
     "getStarted": "Get Started",
     "aboutUs": "About Us",
     "guides": "Guides",
+    "news": "News",
     "toggleMenu": "Toggle menu",
-    "selectLanguage": "Select language"
+    "selectLanguage": "Select language",
+    "selectHomeLanguage": "Select a language to open its home page"
   },
   "footer": {
     "productTitle": "PRODUCT",

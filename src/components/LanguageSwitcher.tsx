@@ -17,16 +17,19 @@ export default function LanguageSwitcher({ className = '' }: { className?: strin
   const router = useRouter();
   const pathname = usePathname();
   const [isPending, startTransition] = useTransition();
+  const isNews = pathname === '/news' || pathname.startsWith('/news/');
+  const label = t(isNews ? 'selectHomeLanguage' : 'selectLanguage');
 
   return (
     <select
-      aria-label={t('selectLanguage')}
+      aria-label={label}
+      title={isNews ? label : undefined}
       value={locale}
       disabled={isPending}
       onChange={(e) => {
         const next = e.target.value as Locale;
         startTransition(() => {
-          router.replace(pathname, { locale: next });
+          router.replace(isNews ? '/' : pathname, { locale: next });
         });
       }}
       className={`bg-transparent text-black text-xs tracking-[0.05em] uppercase border border-black border-opacity-20 rounded-sm px-2 py-1.5 cursor-pointer hover:border-opacity-40 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F5F0] disabled:opacity-50 ${className}`}

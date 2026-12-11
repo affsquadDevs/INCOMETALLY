@@ -90,6 +90,14 @@ function matcherFor(f) {
   if (isIgnored(f)) return null;
   if (isGlobal(f)) return 'GLOBAL';
 
+  if (
+    f === 'src/content/news.json' ||
+    f === 'src/data/news.ts' ||
+    f.startsWith('src/app/[locale]/news/')
+  ) {
+    return (p) => p.locale === 'en' && (p.path === '/news' || p.path.startsWith('/news/'));
+  }
+
   let m;
   if ((m = f.match(/^messages\/([a-z]{2})\.json$/))) {
     const loc = m[1];
