@@ -1,9 +1,10 @@
 import { MetadataRoute } from 'next';
 import { getAllCountryCodes } from '@/lib/countries';
 import { guides } from '@/data/guides';
+import { getNewsArticles } from '@/data/news';
 import { getLocalizedGuideBySlug } from '@/lib/content';
-import { buildAlternates } from '@/i18n/seo';
-import { locales } from '@/i18n/routing';
+import { buildAlternates, localizedUrl } from '@/i18n/seo';
+import { defaultLocale, locales } from '@/i18n/routing';
 
 type ChangeFrequency = MetadataRoute.Sitemap[number]['changeFrequency'];
 
@@ -54,7 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Emit one <url> entry per (path × locale) so every localized URL is its own
   // <loc>, each carrying the full hreflang alternate set (incl. x-default).
-  return routes.flatMap(({ path, changeFrequency, priority, guideSlug }) => {
+  const localizedRoutes = routes.flatMap(({ path, changeFrequency, priority, guideSlug }) => {
     const { languages } = buildAlternates('en', path);
     return locales.map((locale) => {
       const guide = guideSlug ? getLocalizedGuideBySlug(guideSlug, locale) : undefined;
@@ -67,4 +68,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       };
     });
   });
+
+  const news = getNewsArticles();
+  return [
+    ...localizedRoutes,
+    { url: localizedUrl(defaultLocale, '/news'), lastModified: news[0]?.publishedAt },
+    ...news.map(({ slug, publishedAt }) => ({
+      url: localizedUrl(defaultLocale, `/news/${slug}`),
+      lastModified: publishedAt,
+    })),
+  ];
 }

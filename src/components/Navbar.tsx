@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import NextLink from 'next/link';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { siteConfig } from '@/config/site';
@@ -12,6 +13,7 @@ const navLinks = [
   { href: '/calculator', key: 'getStarted' },
   { href: '/about-us', key: 'aboutUs' },
   { href: '/guides', key: 'guides' },
+  { href: '/news', key: 'news' },
 ] as const;
 
 export default function Navbar() {
@@ -71,25 +73,32 @@ export default function Navbar() {
                 />
               </Link>
             </div>
-            <div className="hidden md:flex items-center gap-8">
-              {navLinks.map((link, index) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-black hover:opacity-70 transition-all duration-300 font-normal text-xs tracking-[0.05em] uppercase relative group"
-                  style={{ animationDelay: `${index * 50}ms` }}
-                >
-                  {t(link.key).toUpperCase()}
-                  <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-black transition-all duration-300 group-hover:w-full"></span>
-                </Link>
-              ))}
+            <div className="hidden lg:flex items-center gap-6 xl:gap-8">
+              {navLinks.map((link, index) => {
+                const isNews = link.href === '/news';
+                const NavLink = isNews ? NextLink : Link;
+                return (
+                  <NavLink
+                    key={link.href}
+                    href={link.href}
+                    hrefLang={isNews ? 'en' : undefined}
+                    className="text-black hover:opacity-70 transition-all duration-300 font-normal text-xs tracking-[0.05em] uppercase relative group"
+                    style={{ animationDelay: `${index * 50}ms` }}
+                  >
+                    {t(link.key).toUpperCase()}
+                    <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-black transition-all duration-300 group-hover:w-full"></span>
+                  </NavLink>
+                );
+              })}
               <LanguageSwitcher />
             </div>
-            <div className="md:hidden">
+            <div className="lg:hidden">
               <button
                 onClick={toggleMobileMenu}
                 className="text-black hover:opacity-70 transition-opacity"
                 aria-label={t('toggleMenu')}
+                aria-expanded={isMobileMenuOpen}
+                aria-controls="site-mobile-menu"
               >
                 {isMobileMenuOpen ? (
                   <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -118,7 +127,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`fixed inset-0 bg-black bg-opacity-50 z-40 transition-opacity duration-300 md:hidden ${
+        className={`fixed inset-0 bg-black bg-opacity-50 z-40 transition-opacity duration-300 lg:hidden ${
           isMobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
         onClick={closeMobileMenu}
@@ -126,23 +135,30 @@ export default function Navbar() {
 
       {/* Mobile Menu Sidebar */}
       <div
-        className={`fixed top-0 right-0 h-full w-64 bg-[#F5F5F0] z-50 shadow-xl transition-transform duration-300 ease-in-out md:hidden ${
+        id="site-mobile-menu"
+        inert={!isMobileMenuOpen}
+        className={`fixed top-0 right-0 h-full w-64 bg-[#F5F5F0] z-50 shadow-xl transition-transform duration-300 ease-in-out lg:hidden ${
           isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         <div className="flex flex-col h-full pt-16">
           <div className="flex-1 overflow-y-auto px-6 py-4">
             <nav className="flex flex-col gap-6">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={closeMobileMenu}
-                  className="text-black hover:opacity-70 transition-all duration-300 font-normal text-xs tracking-[0.05em] uppercase border-b border-black border-opacity-10 pb-4"
-                >
-                  {t(link.key).toUpperCase()}
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                const isNews = link.href === '/news';
+                const NavLink = isNews ? NextLink : Link;
+                return (
+                  <NavLink
+                    key={link.href}
+                    href={link.href}
+                    hrefLang={isNews ? 'en' : undefined}
+                    onClick={closeMobileMenu}
+                    className="text-black hover:opacity-70 transition-all duration-300 font-normal text-xs tracking-[0.05em] uppercase border-b border-black border-opacity-10 pb-4"
+                  >
+                    {t(link.key).toUpperCase()}
+                  </NavLink>
+                );
+              })}
               <div className="pt-2">
                 <LanguageSwitcher className="w-full" />
               </div>
