@@ -18,6 +18,8 @@ journalctl --user -u incometally-news.service -n 50
 
 `status` reports source counts, pending work, held items, and release PRs. Job state lives in `~/.local/state/incometally-news/state.json`. An interrupted editorial lease expires automatically. A held item stays in state with the reason. Review it against the original notice before publishing any correction.
 
+After resolving an editorial hold, use `~/.local/bin/incometally-news retry-editorial <key>` to run both editorial passes again when the queue is idle. This command applies only to items that have not entered release.
+
 The launcher is copied from `scripts/incometally-news`, and the user units come from `ops/news/`. The service checkout is `~/.local/share/incometally-news/repo` on the `main` branch. The service uses the VM's existing GitHub CLI credentials for the IncomeTally repository. For official PDF attachments the collector uses Poppler when available or an installed `pypdf` wheel at `~/.local/share/incometally-news/lib/pypdf.whl`.
 
 A manual `~/.local/bin/incometally-news tick` reads the feeds and prepares work without releasing it. To pause releases, stop `incometally-news.timer` in the user service manager. Disable the `IncomeTally Tax News editor` automation in Orca to pause drafting and verification as well.

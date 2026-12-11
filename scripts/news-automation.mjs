@@ -252,6 +252,27 @@ switch (command) {
   case 'submit':
     submit(...args);
     break;
+  case 'retry-editorial': {
+    const job = state.jobs[args[0]];
+    if (
+      !job ||
+      job.phase !== 'held' ||
+      job.release ||
+      !job.brief.documents?.length ||
+      Object.values(state.jobs).some((item) => active.includes(item.phase))
+    ) {
+      throw new Error('An editorial hold with source evidence and an idle queue are required.');
+    }
+    job.previousHold = job.reason;
+    job.phase = 'draft';
+    delete job.lease;
+    delete job.reason;
+    delete job.draft;
+    delete job.article;
+    save();
+    console.log(JSON.stringify({ key: job.key, phase: job.phase, previousHold: job.previousHold }));
+    break;
+  }
   case 'status':
     console.log(
       JSON.stringify(
@@ -274,5 +295,5 @@ switch (command) {
     );
     break;
   default:
-    throw new Error('Expected tick, ready, claim, submit, or status.');
+    throw new Error('Expected tick, ready, claim, submit, retry-editorial, or status.');
 }

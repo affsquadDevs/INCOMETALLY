@@ -64,6 +64,39 @@ describe('IncomeTally news editorial policy', () => {
     });
   });
 
+  test('accepts a tax reminder with binding-rule guidance and locally formatted amounts', () => {
+    const url = 'https://sede.agenciatributaria.gob.es/Sede/todas-noticias/lottery.html';
+    const quote =
+      'Estarán exentos los premios cuyo importe íntegro sea igual o inferior a 40.000 euros.';
+    const brief = {
+      sourceId: 'es-aeat-news',
+      sourceName: 'Agencia Tributaria',
+      country: 'ES',
+      headline: 'Premios del sorteo de la lotería de Navidad',
+      sourceUrl: url,
+      sourcePublishedAt: '2026-12-11T00:00:00+01:00',
+      documents: [{ url, name: 'Official notice', text: quote }],
+    };
+    const draft = {
+      decision: 'publish',
+      reason: 'Official reminder of the existing exemption.',
+      article: {
+        slug: 'spain-christmas-lottery-tax-reminder',
+        country: 'ES',
+        title: 'Spain’s Christmas lottery tax reminder',
+        description: 'The tax agency explains the existing prize exemption.',
+        body: `Prizes up to €40,000 are exempt. [Read the official guidance](${url}).`,
+        sourcePublishedAt: '2026-12-11',
+        effectiveDate: null,
+        status: 'guidance',
+        sources: [{ url, name: 'Agencia Tributaria notice' }],
+      },
+      evidence: [{ url, quote }],
+    };
+
+    expect(validateDraft(brief, draft, now)).toMatchObject({ outcome: 'publish' });
+  });
+
   test('holds invalid keys, country changes, future source times and date mismatches', () => {
     const { brief, draft } = fixture();
     brief.sourcePublishedAt = '2026-12-12T00:01:00+01:00';
