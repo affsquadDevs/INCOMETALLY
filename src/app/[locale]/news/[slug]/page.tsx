@@ -19,8 +19,8 @@ interface PageProps {
 
 const authorUrl = localizedUrl(defaultLocale, '/about-us');
 
-export function generateStaticParams({ params }: { params: { locale: string } }) {
-  return params.locale === defaultLocale ? getNewsArticles().map(({ slug }) => ({ slug })) : [];
+export function generateStaticParams() {
+  return getNewsArticles().map(({ slug }) => ({ locale: defaultLocale, slug }));
 }
 
 async function getArticleForPage(params: PageProps['params']) {
