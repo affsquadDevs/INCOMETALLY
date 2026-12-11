@@ -262,6 +262,15 @@ switch (command) {
   case 'submit':
     submit(...args);
     break;
+  case 'release-claim': {
+    const [key, lease] = args;
+    const job = state.jobs[key];
+    if (lease && job?.lease?.token === lease) {
+      delete job.lease;
+      save();
+    }
+    break;
+  }
   case 'retry-editorial': {
     const job = state.jobs[args[0]];
     if (
@@ -305,5 +314,7 @@ switch (command) {
     );
     break;
   default:
-    throw new Error('Expected tick, ready, claim, submit, retry-editorial, or status.');
+    throw new Error(
+      'Expected tick, ready, claim, submit, release-claim, retry-editorial, or status.'
+    );
 }

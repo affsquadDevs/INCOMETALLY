@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for an IncomeTally Tax News editorial job every five minutes
+
+[Timer]
+OnCalendar=*:3/5
+AccuracySec=30s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

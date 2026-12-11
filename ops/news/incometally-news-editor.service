@@ -1,0 +1,10 @@
+[Unit]
+Description=Draft or verify one IncomeTally Tax News article on the SEO VM
+After=network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecCondition=%h/.local/bin/incometally-news ready
+ExecStart=/usr/bin/env node %h/.local/share/incometally-news/repo/scripts/run-news-editor.mjs
+TimeoutStartSec=8min
