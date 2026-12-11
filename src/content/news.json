@@ -23,5 +23,22 @@
         "url": "https://www.gesetze-im-internet.de/estg/__36.html"
       }
     ]
+  },
+  {
+    "slug": "spain-christmas-lottery-prize-tax-2026",
+    "country": "ES",
+    "title": "How Spain taxes 2026 Christmas lottery prizes",
+    "description": "Spain’s tax agency explains the €40,000 exemption, 20% withholding on winnings above it, and how the exemption is split when a winning ticket is shared.",
+    "body": "Spain’s Agencia Tributaria issued guidance on December 11, 2026, explaining how the existing special levy applies to Christmas lottery prizes. The levy is assessed separately for each winning décimo (one-tenth ticket), fraction or coupon. A gross prize of €40,000 or less is exempt. For a larger prize, the state lottery operator, SELAE, withholds 20% of the amount above €40,000 when it pays the prize. SELAE must identify the winners of prizes subject to the levy, including when several people or entities share a winning décimo. [Agencia Tributaria guidance](https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/diciembre/11/premios-sorteo-loteria-navidad.html)\n\nWhen a prize is shared, each winner gets a share of the €40,000 exemption in proportion to their stake. If one person collects the prize as the sole named beneficiary or collection representative and distributes it, that person must be able to show the tax agency who received a share and each winner’s percentage. [Agencia Tributaria guidance](https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/diciembre/11/premios-sorteo-loteria-navidad.html)\n\nOnce tax is withheld at payout, Spanish personal income taxpayers and nonresident taxpayers without a permanent establishment do not need to file a separate self-assessment for the prize. Eligible nonresidents may request a refund under an applicable double-taxation treaty. Corporate income taxpayers must include a prize subject to the levy in their taxable income for the period and count the withholding as a payment on account. [Agencia Tributaria guidance](https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/diciembre/11/premios-sorteo-loteria-navidad.html)",
+    "sourcePublishedAt": "2026-12-11",
+    "effectiveDate": null,
+    "status": "guidance",
+    "sources": [
+      {
+        "url": "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/diciembre/11/premios-sorteo-loteria-navidad.html",
+        "name": "Agencia Tributaria"
+      }
+    ],
+    "publishedAt": "2026-12-11T23:53:41.630Z"
   }
 ]
