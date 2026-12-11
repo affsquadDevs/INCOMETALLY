@@ -181,6 +181,7 @@ function claim() {
       lease: job.lease.token,
       stage,
       brief: job.brief,
+      officialPublicationDate: job.brief.sourcePublishedAt.slice(0, 10),
       draft: job.draft,
       schema: stage === 'draft' ? draftSchema : undefined,
     })
@@ -204,10 +205,19 @@ function submit(key, lease, path) {
   const result = JSON.parse(submission);
 
   if (job.phase === 'draft') {
-    const checked = validateDraft(job.brief, result);
+    const draft = result?.article
+      ? {
+          ...result,
+          article: {
+            ...result.article,
+            sourcePublishedAt: job.brief.sourcePublishedAt.slice(0, 10),
+          },
+        }
+      : result;
+    const checked = validateDraft(job.brief, draft);
     if (checked.outcome === 'publish') {
       job.phase = 'verify';
-      job.draft = result;
+      job.draft = draft;
       delete job.reason;
     } else {
       job.phase = checked.outcome === 'skip' ? 'skipped' : 'held';
