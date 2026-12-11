@@ -31,6 +31,9 @@ jobs:
       - name: Run tests
         run: npm run test:run
 
+      - name: Test tax news sources
+        run: python3 -m unittest discover -s scripts -p 'test_fetch_tax_news.py'
+
       - name: Build
         run: npm run build
 

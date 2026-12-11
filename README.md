@@ -46,6 +46,8 @@ python3 scripts/fetch-tax-news.py --match 'Lohnsteuer ab Januar 2027'
 
 After verifying the notice, add the English article to `src/content/news.json`. The build validates the article format and publishes it under `/news/<slug>`. Use the source publication date separately from the article date. `effectiveDate` supports a full date, a month in `YYYY-MM` format, or `null`.
 
+The production pipeline polls the configured authorities on the SEO VM. The Orca editor drafts and checks each item in separate runs. The release service opens a content-only pull request for approved articles, requires CI and a successful Vercel preview, and verifies the live article after merging. See [Tax News operations](docs/TAX_NEWS_AUTOMATION.md).
+
 ## Adding a New Country
 
 Use the automated scaffold generator:

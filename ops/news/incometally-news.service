@@ -1,0 +1,10 @@
+[Unit]
+Description=Check official tax news and advance verified IncomeTally releases
+After=network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+Environment=INCOMETALLY_NEWS_PUBLISH=1
+ExecStart=%h/.local/bin/incometally-news tick
+TimeoutStartSec=5min
