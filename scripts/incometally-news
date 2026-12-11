@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo="${INCOMETALLY_NEWS_REPO:-$HOME/.local/share/incometally-news/repo}"
+export INCOMETALLY_NEWS_STATE="${INCOMETALLY_NEWS_STATE:-$HOME/.local/state/incometally-news}"
+export INCOMETALLY_NEWS_PDF_WHEEL="${INCOMETALLY_NEWS_PDF_WHEEL:-$HOME/.local/share/incometally-news/lib/pypdf.whl}"
+
+install -d -m 700 "$INCOMETALLY_NEWS_STATE"
+exec 9>"$INCOMETALLY_NEWS_STATE/worker.lock"
+flock -w 60 9
+
+if [[ ${1:-} == tick ]]; then
+  previous_lock=$(git -C "$repo" rev-parse HEAD:package-lock.json)
+  git -C "$repo" pull --quiet --ff-only origin main
+  current_lock=$(git -C "$repo" rev-parse HEAD:package-lock.json)
+  if [[ ! -d "$repo/node_modules" || "$previous_lock" != "$current_lock" ]]; then
+    npm --prefix "$repo" ci --omit=dev --no-audit --no-fund
+  fi
+fi
+
+exec node "$repo/scripts/news-automation.mjs" "$@"

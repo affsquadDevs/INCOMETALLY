@@ -1,0 +1,10 @@
+[Unit]
+Description=Check IncomeTally's official tax news sources every ten minutes
+
+[Timer]
+OnCalendar=*:0/10
+AccuracySec=30s
+Persistent=true
+
+[Install]
+WantedBy=timers.target
