@@ -94,7 +94,7 @@ const disputedAction =
   /\b(?:conflicting (?:guidance|instructions|notices)|it is unclear whether|uncertain whether|has yet to be verified|invalidated by|widerspruchliche vorgaben|es ist unklar,? ob)\b/;
 const statusSignals = {
   guidance:
-    /\b(?:guidance|instructions?|must|should|apply|use|anwenden|anzuwenden|angewendet|anwendung|hinweise?|sind|erfolgt|zu berechnen|ubergangsregelungen|orientacoes?|instrucciones?|aplicara|applicazione|instrukcja|foreskrifter)\b/i,
+    /\b(?:guidance|instructions?|must|should|apply|use|anwenden|anzuwenden|angewendet|anwendung|hinweise?|sind|erfolgt|zu berechnen|ubergangsregelungen|orientacoes?|sao aplicaveis|instrucciones?|aplicara|norma establece|estaran exentos|se exigira|doit etre|est soumis|s'applique|applicazione|si applica|si precisa|chiarimenti|instrukcja|nalezy|stosuje sie|foreskrifter|ska betala)\b/i,
   announcement:
     /\b(?:announced|published|released|launch(?:es|ed)|opens?|starts?|bekanntgegeben|veroffentlicht|startet|bereitgestellt|publie|publica|pubblicato|ogloszono|publicerad)\b/i,
   enacted:
@@ -158,10 +158,18 @@ const currencyNames = {
   '£': 'GBP',
   usd: 'USD',
   eur: 'EUR',
+  euro: 'EUR',
+  euros: 'EUR',
   gbp: 'GBP',
+  'pounds sterling': 'GBP',
   pln: 'PLN',
   sek: 'SEK',
+  'svenska kronor': 'SEK',
+  'swedish kronor': 'SEK',
   zl: 'PLN',
+  zloty: 'PLN',
+  zlote: 'PLN',
+  zlotych: 'PLN',
 };
 const scales = {
   million: 'million',
@@ -182,10 +190,22 @@ const scales = {
   tausend: 'thousand',
   mil: 'thousand',
 };
-const currencyWords = 'usd|eur|gbp|pln|sek|zl';
+const currencyWords = Object.keys(currencyNames)
+  .filter((value) => /^[a-z]/.test(value))
+  .join('|');
 const scaleWords = Object.keys(scales).join('|');
-const percentWords =
-  '%|percentage points?|per cent|percent|prozentpunkte?|prozent|por ciento|pour cent';
+const percentUnits = [
+  '%',
+  'percent',
+  'per cent',
+  'prozent',
+  'por ciento',
+  'pour cent',
+  'per cento',
+  'por cento',
+  'procent',
+];
+const percentWords = ['percentage points?', 'prozentpunkte?', ...percentUnits].join('|');
 const quantityPattern = new RegExp(
   `(?<![\\p{L}\\d])(?:([$€£]|(?:${currencyWords})\\b)\\s*)?([+-]?\\d+(?:[.,]\\d+| \\d{3}(?!\\d))*)(?:\\s*(${scaleWords})\\b)?(?:\\s*(${percentWords}|[$€£]|(?:${currencyWords})\\b))?`,
   'gu'
@@ -331,10 +351,7 @@ function extractClaims(value, country, english) {
     const numeric = canonicalQuantity(number, englishNumbers ? '.' : ',');
     let unit = currencyNames[prefix] ?? currencyNames[suffix] ?? '';
 
-    if (
-      suffix === '%' ||
-      ['percent', 'per cent', 'prozent', 'por ciento', 'pour cent'].includes(suffix)
-    ) {
+    if (percentUnits.includes(suffix)) {
       unit = 'percent';
     } else if (suffix?.startsWith('percentage point') || suffix?.startsWith('prozentpunkt')) {
       unit = 'percentage points';
