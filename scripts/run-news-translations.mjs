@@ -92,7 +92,7 @@ function prompts({ article, failures }, group) {
     `Article and requested locales:\n${payload}`,
   ];
   const previous = group.flatMap((locale) =>
-    failures[locale] ? [[locale, failures[locale].reason]] : []
+    failures[locale] ? [[locale, failures[locale].notes ?? [failures[locale].reason]]] : []
   );
   return {
     draft: [
@@ -112,9 +112,15 @@ function prompts({ article, failures }, group) {
 }
 
 function recordFailure(job, group, reason) {
+  const message = reason.replace(/\s+/gu, ' ').slice(0, 400);
   for (const locale of group) {
-    const attempts = (job.failures[locale]?.attempts ?? 0) + 1;
-    job.failures[locale] = { attempts, reason: reason.replace(/\s+/gu, ' ').slice(0, 400) };
+    const previous = job.failures[locale];
+    const notes = previous?.notes ?? (previous ? [previous.reason] : []);
+    job.failures[locale] = {
+      attempts: (previous?.attempts ?? 0) + 1,
+      reason: message,
+      notes: [...new Set([message, ...notes])].slice(0, 3),
+    };
   }
 }
 
