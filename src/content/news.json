@@ -40,5 +40,22 @@
       }
     ],
     "publishedAt": "2026-12-11T23:53:41.630Z"
+  },
+  {
+    "slug": "irs-reminder-correct-digital-asset-reporting-errors",
+    "country": "US",
+    "title": "IRS reminds taxpayers how to correct digital asset reporting errors",
+    "description": "U.S. taxpayers can amend prior returns to correct digital asset reporting errors. An amendment that meets IRS requirements may help them avoid certain accuracy-related penalties.",
+    "body": "In guidance published December 11, 2026, the IRS reminded U.S. taxpayers that they can correct digital asset reporting errors on previously filed returns by filing an amended return and paying any additional tax owed. The reporting obligation covers income, gains and losses from taxable digital asset transactions even when the taxpayer receives no Form 1099-DA or other broker tax statement. [IRS reminder](https://www.irs.gov/newsroom/irs-reminder-taxpayers-can-correct-digital-asset-reporting-errors)\n\nTiming matters for penalty relief. Taxpayers who correct errors before the IRS contacts them about an examination may avoid certain accuracy-related penalties if their amended return meets the timing and other requirements for a qualified amended return. Interest on additional tax generally still applies. [IRS reminder](https://www.irs.gov/newsroom/irs-reminder-taxpayers-can-correct-digital-asset-reporting-errors)\n\nFor errors on a previously filed Form 1040, 1040-SR or 1040-NR, the IRS says taxpayers may need to file Form 1040-X with the corrected amounts and any required updated forms, schedules and supporting documents. Electronic filing is available for eligible tax years. Taxpayers who cannot file electronically must file by mail. [IRS reminder](https://www.irs.gov/newsroom/irs-reminder-taxpayers-can-correct-digital-asset-reporting-errors)",
+    "sourcePublishedAt": "2026-12-11",
+    "effectiveDate": null,
+    "status": "guidance",
+    "sources": [
+      {
+        "url": "https://www.irs.gov/newsroom/irs-reminder-taxpayers-can-correct-digital-asset-reporting-errors",
+        "name": "Internal Revenue Service"
+      }
+    ],
+    "publishedAt": "2026-12-12T00:09:16.691Z"
   }
 ]
