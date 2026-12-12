@@ -78,8 +78,7 @@
     "guides": "Guides",
     "news": "News",
     "toggleMenu": "Toggle menu",
-    "selectLanguage": "Select language",
-    "selectHomeLanguage": "Select a language to open its home page"
+    "selectLanguage": "Select language"
   },
   "footer": {
     "productTitle": "PRODUCT",
@@ -95,6 +94,23 @@
     "disclaimerLabel": "Disclaimer:",
     "disclaimer": "IncomeTally provides income and tax calculators for informational purposes only. Results are estimates and may not reflect actual tax obligations or financial outcomes. This website does not provide financial, tax, or legal advice. Always consult a qualified professional for personalized guidance.",
     "rights": "All rights reserved."
+  },
+  "news": {
+    "title": "Tax News",
+    "description": "Income tax and payroll updates from official sources, with publication dates and when changes take effect.",
+    "breadcrumb": "Breadcrumb",
+    "byline": "By <author>{name}</author>",
+    "published": "Published",
+    "sourcePublished": "Official source published",
+    "effective": "Effective",
+    "officialSources": "Official sources",
+    "calculator": "{country} salary calculator",
+    "empty": "Tax updates will appear here when published.",
+    "status": {
+      "announcement": "Announcement",
+      "guidance": "Official guidance",
+      "enacted": "Enacted"
+    }
   },
   "home": {
     "meta": {

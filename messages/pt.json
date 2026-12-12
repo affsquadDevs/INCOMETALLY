@@ -4,7 +4,7 @@
     "getStarted": "Começar",
     "aboutUs": "Sobre nós",
     "guides": "Guias",
-    "news": "Notícias (em inglês)",
+    "news": "Notícias",
     "toggleMenu": "Alternar menu",
     "selectLanguage": "Selecionar idioma"
   },
@@ -22,6 +22,23 @@
     "disclaimerLabel": "Aviso:",
     "disclaimer": "A IncomeTally disponibiliza calculadoras de rendimentos e impostos apenas para fins informativos. Os resultados são estimativas e podem não refletir as obrigações fiscais reais nem os resultados financeiros. Este site não presta aconselhamento financeiro, fiscal ou jurídico. Consulte sempre um profissional qualificado para orientação personalizada.",
     "rights": "Todos os direitos reservados."
+  },
+  "news": {
+    "title": "Notícias fiscais",
+    "description": "Novidades sobre o imposto sobre o rendimento e os salários, com fontes oficiais e datas de publicação e de entrada em vigor.",
+    "breadcrumb": "Percurso de navegação",
+    "byline": "Por <author>{name}</author>",
+    "published": "Publicação",
+    "sourcePublished": "Publicação da fonte oficial",
+    "effective": "Entrada em vigor",
+    "officialSources": "Fontes oficiais",
+    "calculator": "Calculadora de salário – {country}",
+    "empty": "As notícias fiscais serão publicadas aqui.",
+    "status": {
+      "announcement": "Anúncio",
+      "guidance": "Orientação oficial",
+      "enacted": "Promulgação"
+    }
   },
   "home": {
     "meta": {

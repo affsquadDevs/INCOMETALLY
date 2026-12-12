@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { advanceRelease } from './news-release.mjs';
+import { advanceRelease, advanceTranslationRelease } from './news-release.mjs';
+import { newsSourceHash } from '../src/lib/news-translation-source.mjs';
+import translationLocales from '../src/content/news-translation-locales.json' with { type: 'json' };
 
 const repo = 'repos/affsquadDevs/INCOMETALLY/';
 const fullName = 'affsquadDevs/INCOMETALLY';
 const file = 'src/content/news.json';
+const translationsFile = 'src/content/news-translations.json';
 const branch = `news-auto/${'a'.repeat(20)}`;
+const translationBranch = `news-translations-auto/${'a'.repeat(20)}`;
 const main = 'b'.repeat(40);
 const head = 'c'.repeat(40);
 const merge = 'd'.repeat(40);
@@ -32,18 +36,38 @@ const job = {
   article,
   other: 'kept',
 };
+const bundle = {
+  sourceHash: newsSourceHash(article),
+  translations: Object.fromEntries(
+    Object.keys(translationLocales).map((locale) => [
+      locale,
+      {
+        title: `Approved local title (${locale})`,
+        description: `Approved local description (${locale})`,
+        body: `Approved local article (${locale})`,
+      },
+    ])
+  ),
+};
+const translationJob = { key: job.key, phase: 'approved', article, bundle, other: 'kept' };
 
-function fixture() {
+function fixture({ translating = false } = {}) {
+  const expectedBranch = translating ? translationBranch : branch;
+  const expectedFile = translating ? translationsFile : file;
   const mutations = [];
   const state = {
-    mainArticles: [],
+    mainSha: main,
+    mainArticles: translating ? [article] : [],
+    baseArticles: translating ? [article] : [],
     headArticles: [],
+    mainTranslations: {},
+    headTranslations: {},
     ref: null,
     pull: null,
     checkRuns: [],
     previewStatus: null,
     productionStatus: null,
-    files: [{ filename: file, status: 'modified' }],
+    files: [{ filename: expectedFile, status: 'modified' }],
     previewCreator: 'vercel[bot]',
     loseOpenResponse: false,
     loseMergeResponse: false,
@@ -56,24 +80,26 @@ function fixture() {
       expect(body.variables.input.expectedHeadOid).toBe(main);
       expect(body.variables.input.branch).toEqual({
         repositoryNameWithOwner: fullName,
-        branchName: branch,
+        branchName: expectedBranch,
       });
       const [addition] = body.variables.input.fileChanges.additions;
-      expect(addition.path).toBe(file);
-      state.headArticles = JSON.parse(Buffer.from(addition.contents, 'base64').toString('utf8'));
+      expect(addition.path).toBe(expectedFile);
+      const content = JSON.parse(Buffer.from(addition.contents, 'base64').toString('utf8'));
+      if (translating) state.headTranslations = content;
+      else state.headArticles = content;
       state.ref = head;
       return { data: { createCommitOnBranch: { commit: { oid: head } } } };
     }
     expect(endpoint.startsWith(repo)).toBe(true);
     const [path, query] = endpoint.slice(repo.length).split('?');
     const params = new URLSearchParams(query);
-    if (path === 'git/ref/heads/main') return { object: { sha: main } };
-    if (path === `git/ref/heads/${branch}`) {
+    if (path === 'git/ref/heads/main') return { object: { sha: state.mainSha } };
+    if (path === `git/ref/heads/${expectedBranch}`) {
       if (!state.ref) throw Object.assign(new Error('Not found'), { status: 404 });
       return { object: { sha: state.ref } };
     }
     if (path === 'git/refs') {
-      expect(body).toEqual({ ref: `refs/heads/${branch}`, sha: main });
+      expect(body).toEqual({ ref: `refs/heads/${expectedBranch}`, sha: main });
       state.ref = main;
       return { object: { sha: main } };
     }
@@ -82,14 +108,22 @@ function fixture() {
     }
     if (path === `contents/${file}`) {
       expect(accept).toBe('application/vnd.github.raw+json');
-      return params.get('ref') === head ? state.headArticles : state.mainArticles;
+      const ref = params.get('ref');
+      if (translating && ref === main) return state.baseArticles;
+      return ref === head ? state.headArticles : state.mainArticles;
+    }
+    if (path === `contents/${translationsFile}` && translating) {
+      expect(accept).toBe('application/vnd.github.raw+json');
+      return [head, merge].includes(params.get('ref'))
+        ? state.headTranslations
+        : state.mainTranslations;
     }
     if (path === 'pulls' && method === 'POST') {
       state.pull = {
         number: 42,
         user: { login: 'releaseowner' },
         base: { ref: 'main', repo: { full_name: fullName } },
-        head: { ref: branch, repo: { full_name: fullName }, sha: head },
+        head: { ref: expectedBranch, repo: { full_name: fullName }, sha: head },
         body: body.body,
         commits: 1,
         state: 'open',
@@ -259,5 +293,133 @@ describe('News release', () => {
       release: { mergeSha: merge, productionUrl: production, publishedUrl: url },
     });
     expect(api.mutations.filter(({ method }) => method === 'PUT')).toHaveLength(1);
+  });
+});
+
+describe('News translation release', () => {
+  it('only upserts the approved slug in the translation file and recovers the same pull request', async () => {
+    const api = fixture({ translating: true });
+    const priorBundle = { ...bundle, sourceHash: 'b'.repeat(64) };
+    api.state.mainTranslations = { 'other-article': priorBundle, [article.slug]: priorBundle };
+    api.state.loseOpenResponse = true;
+
+    const staged = await advanceTranslationRelease(translationJob, api);
+    expect(staged).toMatchObject({
+      phase: 'pr',
+      release: { branch: translationBranch, headSha: head, number: 42 },
+      other: 'kept',
+    });
+    expect(api.state.headTranslations).toEqual({
+      'other-article': priorBundle,
+      [article.slug]: bundle,
+    });
+    expect(api.state.headArticles).toEqual([]);
+    expect(api.state.pull.body).toContain(bundle.sourceHash);
+    expect(await advanceTranslationRelease(translationJob, api)).toEqual(staged);
+    expect(api.mutations).toHaveLength(3);
+  });
+
+  it('holds incomplete translation inputs before creating a branch', async () => {
+    const api = fixture({ translating: true });
+    const translations = { ...bundle.translations };
+    delete translations.fr;
+    const next = await advanceTranslationRelease(
+      { ...translationJob, bundle: { ...bundle, translations } },
+      api
+    );
+    expect(next).toMatchObject({ phase: 'held', reason: /complete approved translations/ });
+    expect(api.mutations).toHaveLength(0);
+  });
+
+  it('holds when the English source on current main changed after staging', async () => {
+    const api = fixture({ translating: true });
+    const staged = await advanceTranslationRelease(translationJob, api);
+    api.state.checkRuns = [check('success')];
+    api.state.previewStatus = 'success';
+    api.state.mainSha = unexpectedHead;
+    api.state.mainArticles = [{ ...article, description: 'Corrected after translation.' }];
+
+    expect(await advanceTranslationRelease(staged, api)).toMatchObject({
+      phase: 'held',
+      reason: /English News source changed/,
+    });
+    expect(api.mutations.filter(({ method }) => method === 'PUT')).toHaveLength(0);
+  });
+
+  it('holds an unexpected change to another slug in the same file', async () => {
+    const api = fixture({ translating: true });
+    const staged = await advanceTranslationRelease(translationJob, api);
+    api.state.headTranslations['another-article'] = bundle;
+    expect(await advanceTranslationRelease(staged, api)).toMatchObject({
+      phase: 'held',
+      reason: /exactly the approved JSON edit/,
+    });
+    expect(api.mutations.filter(({ method }) => method === 'PUT')).toHaveLength(0);
+  });
+
+  it('requires all localized pages to carry the correct canonical, title, and language', async () => {
+    const api = fixture({ translating: true });
+    const staged = await advanceTranslationRelease(translationJob, api);
+    api.state.checkRuns = [check('success')];
+    api.state.previewStatus = 'success';
+    const merged = await advanceTranslationRelease(staged, api);
+    expect(merged).toMatchObject({ phase: 'merged', release: { mergeSha: merge } });
+    api.state.productionStatus = 'success';
+    const installed = api.state.headTranslations;
+    api.state.headTranslations = {};
+    expect(await advanceTranslationRelease(merged, api)).toMatchObject({
+      phase: 'held',
+      reason: /exact production commit lacks/,
+    });
+    api.state.headTranslations = installed;
+    let active = 0;
+    let maxActive = 0;
+    function fetchFixture(problem) {
+      return async (requestedUrl, options) => {
+        expect(options.redirect).toBe('manual');
+        expect(options.signal.aborted).toBe(false);
+        const locale = new URL(requestedUrl).pathname.split('/')[1];
+        const translation = bundle.translations[locale];
+        maxActive = Math.max(maxActive, ++active);
+        await new Promise((resolve) => setImmediate(resolve));
+        active--;
+        if (locale === 'el' && problem === 404) return new Response(null, { status: 404 });
+        return new Response(`<title>${translation.title} | Income Tally</title><link rel="canonical" href="${requestedUrl}" />
+          <script id="newsarticle-jsonld" type="application/ld+json">${JSON.stringify({
+            '@type': 'NewsArticle',
+            headline: translation.title,
+            url: requestedUrl,
+            datePublished: article.publishedAt,
+            inLanguage: locale === 'el' && problem === 'language' ? 'en' : locale,
+          })}</script>`);
+      };
+    }
+
+    expect(
+      await advanceTranslationRelease(merged, { ...api, fetchImpl: fetchFixture(404) })
+    ).toMatchObject({
+      phase: 'merged',
+      reason: /el translation \(HTTP 404\)/,
+    });
+    expect(
+      await advanceTranslationRelease(merged, { ...api, fetchImpl: fetchFixture('language') })
+    ).toMatchObject({
+      phase: 'held',
+      reason: /live el translation/,
+    });
+    const published = await advanceTranslationRelease(merged, {
+      ...api,
+      fetchImpl: fetchFixture(),
+    });
+    expect(published).toMatchObject({ phase: 'published', release: { productionUrl: production } });
+    expect(published.release.publishedUrls).toEqual(
+      Object.fromEntries(
+        Object.keys(translationLocales).map((locale) => [
+          locale,
+          `https://incometally.com/${locale}/news/${article.slug}`,
+        ])
+      )
+    );
+    expect(maxActive).toBe(4);
   });
 });

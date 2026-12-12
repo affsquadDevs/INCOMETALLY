@@ -1,71 +1,78 @@
 import type { Metadata } from 'next';
-import { notFound, permanentRedirect } from 'next/navigation';
-import { setRequestLocale } from 'next-intl/server';
+import { notFound, redirect } from 'next/navigation';
+import { hasLocale } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Link } from '@/i18n/navigation';
-import { defaultLocale } from '@/i18n/routing';
+import { locales } from '@/i18n/routing';
 import { buildPageSeo, localizedUrl } from '@/i18n/seo';
 import { siteConfig } from '@/config/site';
-import { getNewsArticle, getNewsArticles } from '@/data/news';
-import { countries } from '@/lib/countries';
+import { getNewsArticle, getNewsArticleLocales, getNewsArticles } from '@/data/news';
+import { getLocalizedCountry } from '@/lib/content';
 import { generateBreadcrumbJsonLd } from '@/lib/seo/breadcrumbs';
 import { serializeJsonLd } from '@/lib/seo/json-ld';
-import { formatNewsDate, newsStatusLabels, newsTitle } from '../news-format';
+import { formatNewsDate } from '../news-format';
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
 }
 
-const authorUrl = localizedUrl(defaultLocale, '/about-us');
-
 export function generateStaticParams() {
-  return getNewsArticles().map(({ slug }) => ({ locale: defaultLocale, slug }));
+  return getNewsArticles().flatMap(({ slug }) =>
+    getNewsArticleLocales(slug).map((locale) => ({ locale, slug }))
+  );
 }
 
 async function getArticleForPage(params: PageProps['params']) {
   const { locale, slug } = await params;
-  const article = getNewsArticle(slug);
-  if (!article) notFound();
+  if (!hasLocale(locales, locale) || !getNewsArticle(slug)) notFound();
 
-  const path = `/news/${article.slug}`;
-  if (locale !== defaultLocale) permanentRedirect(path);
+  const path = `/news/${slug}`;
+  const article = getNewsArticle(slug, locale);
+  if (!article) redirect(path);
 
-  return { article, path };
+  return { article, locale, path };
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { article, path } = await getArticleForPage(params);
-  const { openGraph } = buildPageSeo(defaultLocale, path, {
-    type: 'article',
-    title: article.title,
-    description: article.description,
-    publishedTime: article.publishedAt,
-    authors: [authorUrl],
-    section: newsTitle,
-  });
+  const { article, locale, path } = await getArticleForPage(params);
+  const t = await getTranslations({ locale, namespace: 'news' });
+  const authorUrl = localizedUrl(locale, '/about-us');
 
   return {
     title: article.title,
     description: article.description,
     authors: [{ name: siteConfig.name, url: authorUrl }],
-    alternates: { canonical: localizedUrl(defaultLocale, path) },
-    openGraph,
+    ...buildPageSeo(
+      locale,
+      path,
+      {
+        type: 'article',
+        title: article.title,
+        description: article.description,
+        publishedTime: article.publishedAt,
+        authors: [authorUrl],
+        section: t('title'),
+      },
+      getNewsArticleLocales(article.slug)
+    ),
     twitter: {
       card: 'summary_large_image',
       title: article.title,
       description: article.description,
-      images: [localizedUrl(defaultLocale, '/opengraph-image')],
+      images: [localizedUrl(locale, '/opengraph-image')],
     },
   };
 }
 
 export default async function NewsArticlePage({ params }: PageProps) {
-  const { article, path } = await getArticleForPage(params);
-  setRequestLocale(defaultLocale);
+  const { article, locale, path } = await getArticleForPage(params);
+  setRequestLocale(locale);
+  const [t, footer] = await Promise.all([getTranslations('news'), getTranslations('footer')]);
 
-  const country = countries[article.country];
-  const url = localizedUrl(defaultLocale, path);
+  const country = getLocalizedCountry(article.country, locale)!;
+  const url = localizedUrl(locale, path);
   const organizationId = `${siteConfig.domain}/#organization`;
   const newsArticleSchema = {
     '@context': 'https://schema.org',
@@ -75,9 +82,9 @@ export default async function NewsArticlePage({ params }: PageProps) {
     headline: article.title,
     description: article.description,
     datePublished: article.publishedAt,
-    inLanguage: defaultLocale,
-    articleSection: newsTitle,
-    spatialCoverage: { '@type': 'Country', name: country.name },
+    inLanguage: locale,
+    articleSection: t('title'),
+    spatialCoverage: { '@type': 'Country', name: country.displayName },
     author: {
       '@type': 'Organization',
       '@id': organizationId,
@@ -94,8 +101,8 @@ export default async function NewsArticlePage({ params }: PageProps) {
   };
 
   const breadcrumbs = [
-    { name: 'Home', url: localizedUrl(defaultLocale, '/') },
-    { name: newsTitle, url: localizedUrl(defaultLocale, '/news') },
+    { name: footer('home'), url: localizedUrl(locale, '/') },
+    { name: t('title'), url: localizedUrl(locale, '/news') },
     { name: article.title, url },
   ];
 
@@ -112,17 +119,17 @@ export default async function NewsArticlePage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: generateBreadcrumbJsonLd(breadcrumbs) }}
       />
       <div className="mx-auto max-w-4xl px-6 py-10 md:py-16 lg:px-12">
-        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-black/70">
+        <nav aria-label={t('breadcrumb')} className="mb-6 text-sm text-black/70">
           <ol className="flex items-center gap-2">
             <li>
               <Link href="/" className="hover:underline">
-                Home
+                {footer('home')}
               </Link>
             </li>
             <li aria-hidden="true">/</li>
             <li>
               <Link href="/news" className="hover:underline">
-                {newsTitle}
+                {t('title')}
               </Link>
             </li>
             <li aria-current="page" className="sr-only">
@@ -133,42 +140,48 @@ export default async function NewsArticlePage({ params }: PageProps) {
         <article>
           <header className="mb-8">
             <p className="mb-3 text-sm text-black/70">
-              {country.name}
+              {country.displayName}
               <span aria-hidden="true"> · </span>
               <span className="sr-only">, </span>
-              {newsStatusLabels[article.status]}
+              {t(`status.${article.status}`)}
             </p>
             <h1 className="mb-4 text-4xl leading-tight text-black md:text-5xl">{article.title}</h1>
             <p className="mb-4 max-w-3xl text-lg leading-relaxed text-black/70">
               {article.description}
             </p>
             <p className="mb-5 text-sm text-black/70">
-              By{' '}
-              <Link href="/about-us" className="underline underline-offset-2 hover:text-black">
-                {siteConfig.name}
-              </Link>
+              {t.rich('byline', {
+                author: (children) => (
+                  <Link href="/about-us" className="underline underline-offset-2 hover:text-black">
+                    {children}
+                  </Link>
+                ),
+                name: siteConfig.name,
+              })}
             </p>
             <dl className="grid gap-3 border-y border-black/10 py-4 text-sm sm:grid-cols-3">
               <div>
-                <dt className="text-black/70">Published</dt>
+                <dt className="text-black/70">{t('published')}</dt>
                 <dd>
-                  <time dateTime={article.publishedAt}>{formatNewsDate(article.publishedAt)}</time>
+                  <time dateTime={article.publishedAt}>
+                    {formatNewsDate(article.publishedAt, locale)}
+                  </time>
                 </dd>
               </div>
               <div>
-                <dt className="text-black/70">Official source published</dt>
+                <dt className="text-black/70">{t('sourcePublished')}</dt>
                 <dd>
                   <time dateTime={article.sourcePublishedAt}>
-                    {formatNewsDate(article.sourcePublishedAt)}
+                    {formatNewsDate(article.sourcePublishedAt, locale)}
                   </time>
                 </dd>
               </div>
               {article.effectiveDate && (
                 <div>
-                  <dt className="text-black/70">Takes effect</dt>
+                  <dt className="text-black/70">{t('effective')}</dt>
                   <dd>
                     <time dateTime={article.effectiveDate}>
-                      {formatNewsDate(article.effectiveDate)}
+                      {formatNewsDate(article.effectiveDate, locale)}
                     </time>
                   </dd>
                 </div>
@@ -190,7 +203,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
               className="mt-8 border-t border-black/10 pt-6"
             >
               <h2 id="official-sources" className="mb-3 text-xl">
-                Official sources
+                {t('officialSources')}
               </h2>
               <ul className="list-disc space-y-2 pl-5 text-sm">
                 {article.sources.map((source) => (
@@ -211,7 +224,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
             href={`/salary-calculator/${country.code.toLowerCase()}`}
             className="mt-8 inline-block rounded-md border border-black/20 px-4 py-3 text-sm hover:bg-black hover:text-white"
           >
-            {country.name} salary calculator <span aria-hidden="true">→</span>
+            {t('calculator', { country: country.displayName })} <span aria-hidden="true">→</span>
           </Link>
         </article>
       </div>

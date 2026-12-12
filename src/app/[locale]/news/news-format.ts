@@ -1,27 +1,8 @@
-import type { NewsArticle } from '@/data/news';
+import { defaultLocale, type Locale } from '@/i18n/routing';
 
-export const newsTitle = 'Tax News';
-export const newsDescription =
-  'Income tax and payroll updates from official sources, with publication dates and when changes take effect.';
-
-export const newsStatusLabels: Record<NewsArticle['status'], string> = {
-  announcement: 'Announcement',
-  guidance: 'Official guidance',
-  enacted: 'Enacted',
-};
-
-const dateFormat = new Intl.DateTimeFormat('en-US', {
-  dateStyle: 'long',
-  timeZone: 'UTC',
-});
-
-const monthFormat = new Intl.DateTimeFormat('en-US', {
-  year: 'numeric',
-  month: 'long',
-  timeZone: 'UTC',
-});
-
-export function formatNewsDate(date: string): string {
-  const formatter = date.length === 7 ? monthFormat : dateFormat;
-  return formatter.format(new Date(date));
+export function formatNewsDate(date: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(locale === defaultLocale ? 'en-US' : locale, {
+    timeZone: 'UTC',
+    ...(date.length === 7 ? { year: 'numeric', month: 'long' } : { dateStyle: 'long' }),
+  }).format(new Date(date));
 }

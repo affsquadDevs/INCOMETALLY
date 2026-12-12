@@ -4,7 +4,7 @@
     "getStarted": "Rozpocznij",
     "aboutUs": "O nas",
     "guides": "Poradniki",
-    "news": "Aktualności (po angielsku)",
+    "news": "Aktualności",
     "toggleMenu": "Przełącz menu",
     "selectLanguage": "Wybierz język"
   },
@@ -22,6 +22,23 @@
     "disclaimerLabel": "Zastrzeżenie:",
     "disclaimer": "IncomeTally udostępnia kalkulatory dochodów i podatków wyłącznie w celach informacyjnych. Wyniki są szacunkowe i mogą nie odzwierciedlać rzeczywistych zobowiązań podatkowych ani sytuacji finansowej. Ta strona nie świadczy doradztwa finansowego, podatkowego ani prawnego. W sprawach indywidualnych zawsze skonsultuj się z wykwalifikowanym specjalistą.",
     "rights": "Wszelkie prawa zastrzeżone."
+  },
+  "news": {
+    "title": "Aktualności podatkowe",
+    "description": "Zmiany w podatku dochodowym i rozliczeniach płac na podstawie oficjalnych źródeł, z datami publikacji i wejścia w życie.",
+    "breadcrumb": "Ścieżka nawigacji",
+    "byline": "Autor <author>{name}</author>",
+    "published": "Opublikowano",
+    "sourcePublished": "Publikacja źródła urzędowego",
+    "effective": "Wejście w życie",
+    "officialSources": "Oficjalne źródła",
+    "calculator": "Kalkulator wynagrodzeń – {country}",
+    "empty": "Tutaj pojawią się aktualności podatkowe.",
+    "status": {
+      "announcement": "Zapowiedź",
+      "guidance": "Oficjalne wytyczne",
+      "enacted": "Uchwalono"
+    }
   },
   "home": {
     "meta": {

@@ -88,15 +88,17 @@ function isGlobal(f) {
 /** A predicate over { locale, path } for a changed file, 'GLOBAL', or null (ignore). */
 function matcherFor(f) {
   if (isIgnored(f)) return null;
-  if (isGlobal(f)) return 'GLOBAL';
 
   if (
     f === 'src/content/news.json' ||
+    f === 'src/content/news-translations.json' ||
     f === 'src/data/news.ts' ||
+    f === 'src/lib/news-translation-source.mjs' ||
     f.startsWith('src/app/[locale]/news/')
   ) {
-    return (p) => p.locale === 'en' && (p.path === '/news' || p.path.startsWith('/news/'));
+    return (p) => p.path === '/news' || p.path.startsWith('/news/');
   }
+  if (isGlobal(f)) return 'GLOBAL';
 
   let m;
   if ((m = f.match(/^messages\/([a-z]{2})\.json$/))) {

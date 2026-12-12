@@ -4,7 +4,7 @@
     "getStarted": "Začít",
     "aboutUs": "O nás",
     "guides": "Průvodci",
-    "news": "Novinky (anglicky)",
+    "news": "Novinky",
     "toggleMenu": "Přepnout menu",
     "selectLanguage": "Vybrat jazyk"
   },
@@ -22,6 +22,23 @@
     "disclaimerLabel": "Upozornění:",
     "disclaimer": "IncomeTally poskytuje kalkulačky příjmů a daní pouze pro informační účely. Výsledky jsou odhady a nemusí odpovídat skutečným daňovým povinnostem ani finančním výsledkům. Tento web neposkytuje finanční, daňové ani právní poradenství. Pro radu na míru se vždy obraťte na kvalifikovaného odborníka.",
     "rights": "Všechna práva vyhrazena."
+  },
+  "news": {
+    "title": "Daňové novinky",
+    "description": "Zprávy o dani z příjmů a zpracování mezd z oficiálních zdrojů, s daty zveřejnění a nabytí účinnosti.",
+    "breadcrumb": "Drobečková navigace",
+    "byline": "Autor <author>{name}</author>",
+    "published": "Zveřejněno",
+    "sourcePublished": "Zveřejnění úředního zdroje",
+    "effective": "Nabytí účinnosti",
+    "officialSources": "Oficiální zdroje",
+    "calculator": "Mzdová kalkulačka – {country}",
+    "empty": "Zde budou zveřejňovány daňové novinky.",
+    "status": {
+      "announcement": "Oznámení",
+      "guidance": "Oficiální pokyny",
+      "enacted": "Schváleno"
+    }
   },
   "home": {
     "meta": {

@@ -244,7 +244,7 @@ function validPlainText(value, maxLength) {
   );
 }
 
-function readMarkdown(markdown) {
+export function readMarkdown(markdown) {
   const links = new Set();
   const citedLinks = new Set();
   const rejected = new Set();
