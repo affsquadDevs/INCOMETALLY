@@ -1,9 +1,9 @@
 import { MetadataRoute } from 'next';
 import { getAllCountryCodes } from '@/lib/countries';
 import { guides } from '@/data/guides';
-import { getNewsArticles } from '@/data/news';
+import { getNewsArchiveLocales, getNewsArticleLocales, getNewsArticles } from '@/data/news';
 import { getLocalizedGuideBySlug } from '@/lib/content';
-import { buildAlternates, localizedUrl } from '@/i18n/seo';
+import { buildAlternates } from '@/i18n/seo';
 import { defaultLocale, locales } from '@/i18n/routing';
 
 type ChangeFrequency = MetadataRoute.Sitemap[number]['changeFrequency'];
@@ -69,13 +69,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  const news = getNewsArticles();
+  const archiveLocales = getNewsArchiveLocales();
+  const archiveAlternates = buildAlternates(defaultLocale, '/news', archiveLocales);
   return [
     ...localizedRoutes,
-    { url: localizedUrl(defaultLocale, '/news'), lastModified: news[0]?.publishedAt },
-    ...news.map(({ slug, publishedAt }) => ({
-      url: localizedUrl(defaultLocale, `/news/${slug}`),
-      lastModified: publishedAt,
+    ...archiveLocales.map((locale) => ({
+      url: archiveAlternates.languages[locale],
+      lastModified: getNewsArticles(locale)[0]?.publishedAt,
+      alternates: { languages: archiveAlternates.languages },
     })),
+    ...getNewsArticles().flatMap(({ slug, publishedAt }) => {
+      const articleLocales = getNewsArticleLocales(slug);
+      const { languages } = buildAlternates(defaultLocale, `/news/${slug}`, articleLocales);
+      return articleLocales.map((locale) => ({
+        url: languages[locale],
+        lastModified: publishedAt,
+        alternates: { languages },
+      }));
+    }),
   ];
 }

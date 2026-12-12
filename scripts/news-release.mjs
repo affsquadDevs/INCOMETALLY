@@ -1,18 +1,23 @@
 import { execFile } from 'node:child_process';
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
+import { newsSourceHash } from '../src/lib/news-translation-source.mjs';
+import translationLocales from '../src/content/news-translation-locales.json' with { type: 'json' };
 
 const REPO = 'affsquadDevs/INCOMETALLY';
 const OWNER = REPO.split('/')[0];
 const BASE = 'main';
 const NEWS_FILE = 'src/content/news.json';
+const TRANSLATIONS_FILE = 'src/content/news-translations.json';
 const SITE = 'https://incometally.com';
 const SHA = /^[a-f0-9]{40}$/;
+const SHA256 = /^[a-f0-9]{64}$/;
 const VERCEL = 'vercel[bot]';
 
 const httpsUrl = z.url({ protocol: /^https$/ });
+const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const articleSchema = z.strictObject({
-  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  slug: slugSchema,
   country: z.enum(['US', 'UK', 'DE', 'PL', 'FR', 'ES', 'IT', 'SE', 'PT']),
   title: z.string().trim().min(1).max(110),
   description: z.string().trim().min(1),
@@ -23,6 +28,17 @@ const articleSchema = z.strictObject({
   status: z.enum(['announcement', 'guidance', 'enacted']),
   sources: z.array(z.strictObject({ name: z.string().trim().min(1), url: httpsUrl })).min(1),
 });
+
+const translationSchema = z.strictObject({
+  title: z.string().trim().min(1).max(150),
+  description: z.string().trim().min(1).max(420),
+  body: z.string().trim().min(1).max(20_000),
+});
+const bundleSchema = z.strictObject({
+  sourceHash: z.string().regex(SHA256),
+  translations: z.record(z.enum(Object.keys(translationLocales)), translationSchema),
+});
+const translationsFileSchema = z.record(slugSchema, bundleSchema);
 
 const commitMutation = `
   mutation($input: CreateCommitOnBranchInput!) {
@@ -131,6 +147,62 @@ async function readArticles(repo, ref) {
   return articles;
 }
 
+async function readTranslations(repo, ref) {
+  const bundles = await repo(`contents/${TRANSLATIONS_FILE}?ref=${encodeURIComponent(ref)}`, {
+    accept: 'application/vnd.github.raw+json',
+  });
+  if (!translationsFileSchema.safeParse(bundles).success) {
+    throw new ReleaseError('News translations JSON at the GitHub reference is invalid.');
+  }
+  return bundles;
+}
+
+async function readTranslationSource(repo, ref, job) {
+  const articles = await readArticles(repo, ref);
+  const article = articles.find(({ slug }) => slug === job.article.slug);
+  if (
+    !article ||
+    newsSourceHash(article) !== job.bundle.sourceHash ||
+    !isDeepStrictEqual(article, job.article)
+  ) {
+    throw new ReleaseError('The English News source changed or is missing.');
+  }
+  return article;
+}
+
+const englishChange = {
+  file: NEWS_FILE,
+  branchPrefix: 'news-auto',
+  label: 'Publish News',
+  marker: (job) => `<!-- incometally-news:${job.key} -->`,
+  description: (job) => `Approved official notice: ${job.brief.sourceUrl}`,
+  read: readArticles,
+  async candidate(repo, ref, job, duplicateReason) {
+    const articles = await readArticles(repo, ref);
+    if (duplicate(articles, job)) throw new ReleaseError(duplicateReason);
+    return [...articles, job.article];
+  },
+};
+
+const translationChange = {
+  file: TRANSLATIONS_FILE,
+  branchPrefix: 'news-translations-auto',
+  label: 'Publish News translations',
+  marker: (job) => `<!-- incometally-news-translations:${job.key}:${job.bundle.sourceHash} -->`,
+  description: (job) => `Approved English source: ${job.article.slug} (${job.bundle.sourceHash})`,
+  read: readTranslations,
+  async candidate(repo, ref, job) {
+    const [article, bundles] = await Promise.all([
+      readTranslationSource(repo, ref, job),
+      readTranslations(repo, ref),
+    ]);
+    if (isDeepStrictEqual(bundles[article.slug], job.bundle)) {
+      throw new ReleaseError('The approved News translations already exist at this reference.');
+    }
+    return { ...bundles, [article.slug]: job.bundle };
+  },
+};
+
 async function readBranch(repo, name) {
   try {
     const ref = await repo(`git/ref/heads/${name}`);
@@ -141,10 +213,6 @@ async function readBranch(repo, name) {
     if (error.status === 404) return null;
     throw error;
   }
-}
-
-function marker(job) {
-  return `<!-- incometally-news:${job.key} -->`;
 }
 
 async function findPull(repo, branch) {
@@ -160,7 +228,7 @@ async function findPull(repo, branch) {
   return matches[0];
 }
 
-function checkPull(job, pull, branch, login) {
+function checkPull(job, pull, branch, login, change) {
   if (
     !Number.isSafeInteger(pull.number) ||
     pull.user?.login?.toLowerCase() !== login ||
@@ -169,7 +237,7 @@ function checkPull(job, pull, branch, login) {
     pull.base.ref !== BASE ||
     pull.head.ref !== branch ||
     !SHA.test(pull.head.sha) ||
-    !pull.body?.startsWith(`${marker(job)}\n`)
+    !pull.body?.startsWith(`${change.marker(job)}\n`)
   ) {
     throw new ReleaseError('The pull request identity does not match the approved News job.');
   }
@@ -193,30 +261,30 @@ function pullState(pull, branch) {
   };
 }
 
-async function verifyCommit(repo, head, job) {
+async function verifyCommit(repo, head, job, change) {
   const commit = await repo(`commits/${head}?per_page=2`);
   if (
     commit.sha !== head ||
     commit.parents?.length !== 1 ||
     commit.files?.length !== 1 ||
-    commit.files[0].filename !== NEWS_FILE ||
+    commit.files[0].filename !== change.file ||
     commit.files[0].status !== 'modified'
   ) {
     throw new ReleaseError('The News commit changes something outside the approved JSON addition.');
   }
 
-  const [before, after] = await Promise.all([
-    readArticles(repo, commit.parents[0].sha),
-    readArticles(repo, head),
+  const mismatch =
+    change === translationChange
+      ? 'The News commit does not contain exactly the approved JSON edit.'
+      : 'The News commit does not contain exactly the approved article addition.';
+  const [expected, after] = await Promise.all([
+    change.candidate(repo, commit.parents[0].sha, job, mismatch),
+    change.read(repo, head),
   ]);
-  if (duplicate(before, job) || !isDeepStrictEqual(after, [...before, job.article])) {
-    throw new ReleaseError(
-      'The News commit does not contain exactly the approved article addition.'
-    );
-  }
+  if (!isDeepStrictEqual(after, expected)) throw new ReleaseError(mismatch);
 }
 
-async function stageBranch(request, repo, job, branch, main, articles) {
+async function stageBranch(request, repo, job, branch, main, content, change) {
   let head = await readBranch(repo, branch);
   if (!head) {
     try {
@@ -237,7 +305,7 @@ async function stageBranch(request, repo, job, branch, main, articles) {
       if (compared.behind_by !== 1) {
         throw new ReleaseError('The existing News branch contains unexpected commits.');
       }
-      await verifyCommit(repo, head, job);
+      await verifyCommit(repo, head, job, change);
       return head;
     }
 
@@ -259,14 +327,12 @@ async function stageBranch(request, repo, job, branch, main, articles) {
           input: {
             branch: { repositoryNameWithOwner: REPO, branchName: branch },
             expectedHeadOid: main,
-            message: { headline: `Publish News: ${job.article.slug}` },
+            message: { headline: `${change.label}: ${job.article.slug}` },
             fileChanges: {
               additions: [
                 {
-                  path: NEWS_FILE,
-                  contents: Buffer.from(
-                    `${JSON.stringify([...articles, job.article], null, 2)}\n`
-                  ).toString('base64'),
+                  path: change.file,
+                  contents: Buffer.from(`${JSON.stringify(content, null, 2)}\n`).toString('base64'),
                 },
               ],
             },
@@ -281,19 +347,19 @@ async function stageBranch(request, repo, job, branch, main, articles) {
     if (!head || head === main) throw error;
   }
 
-  await verifyCommit(repo, head, job);
+  await verifyCommit(repo, head, job, change);
   return head;
 }
 
-async function openPull(repo, job, branch) {
+async function openPull(repo, job, branch, change) {
   try {
     return await repo('pulls', {
       method: 'POST',
       body: {
         head: branch,
         base: BASE,
-        title: `Publish News: ${job.article.title}`,
-        body: `${marker(job)}\n\nApproved official notice: ${job.brief.sourceUrl}`,
+        title: `${change.label}: ${job.article.title}`,
+        body: `${change.marker(job)}\n\n${change.description(job)}`,
       },
     });
   } catch (error) {
@@ -304,23 +370,26 @@ async function openPull(repo, job, branch) {
   }
 }
 
-async function stageRelease(request, repo, job, branch, login) {
+async function stageRelease(request, repo, job, branch, login, change) {
   let pull = await findPull(repo, branch);
   if (pull) {
     pull = await repo(`pulls/${pull.number}`);
-    checkPull(job, pull, branch, login);
-    await verifyCommit(repo, pull.head.sha, job);
-    if (pull.merged) return recoverMerge(repo, job, pull, branch);
+    checkPull(job, pull, branch, login, change);
+    await verifyCommit(repo, pull.head.sha, job, change);
+    if (pull.merged) return recoverMerge(repo, job, pull, branch, change);
+    if (change === translationChange) await change.candidate(repo, BASE, job);
   } else {
     const main = await readBranch(repo, BASE);
     if (!main) throw new ReleaseError('The GitHub production branch is missing.');
-    const articles = await readArticles(repo, main);
-    if (duplicate(articles, job))
-      throw new ReleaseError('An article with this slug or official notice already exists.');
-
-    const headSha = await stageBranch(request, repo, job, branch, main, articles);
-    pull = await openPull(repo, job, branch);
-    checkPull({ ...job, release: { ...job.release, headSha } }, pull, branch, login);
+    const content = await change.candidate(
+      repo,
+      main,
+      job,
+      'An article with this slug or official notice already exists.'
+    );
+    const headSha = await stageBranch(request, repo, job, branch, main, content, change);
+    pull = await openPull(repo, job, branch, change);
+    checkPull({ ...job, release: { ...job.release, headSha } }, pull, branch, login, change);
   }
   return update(job, 'pr', 'Waiting for CI and the Vercel preview.', pullState(pull, branch));
 }
@@ -386,11 +455,11 @@ function mergedRelease(job, pull, branch, release = {}) {
   });
 }
 
-async function recoverMerge(repo, job, pull, branch) {
+async function recoverMerge(repo, job, pull, branch, change) {
   const [ci, previewUrl] = await Promise.all([
     passedCi(repo, pull.head.sha),
     vercelDeployment(repo, pull.head.sha, 'Preview'),
-    verifyCommit(repo, pull.head.sha, job),
+    verifyCommit(repo, pull.head.sha, job, change),
   ]);
   if (!ci || !previewUrl) {
     return update(
@@ -403,17 +472,17 @@ async function recoverMerge(repo, job, pull, branch) {
   return mergedRelease(job, pull, branch, { previewUrl });
 }
 
-async function mergePull(repo, job, branch, login) {
+async function mergePull(repo, job, branch, login, change) {
   const number = job.release?.number;
   if (!Number.isSafeInteger(number) || !SHA.test(job.release?.headSha)) {
     throw new ReleaseError('The staged News pull request is missing its exact head identity.');
   }
   let pull = await repo(`pulls/${number}`);
-  checkPull(job, pull, branch, login);
-  if (pull.merged) return recoverMerge(repo, job, pull, branch);
+  checkPull(job, pull, branch, login, change);
+  if (pull.merged) return recoverMerge(repo, job, pull, branch, change);
 
   const files = await repo(`pulls/${number}/files?per_page=2`);
-  if (files.length !== 1 || files[0].filename !== NEWS_FILE || files[0].status !== 'modified') {
+  if (files.length !== 1 || files[0].filename !== change.file || files[0].status !== 'modified') {
     throw new ReleaseError('The pull request has changes outside the approved News JSON addition.');
   }
   if (pull.mergeable === false)
@@ -422,16 +491,30 @@ async function mergePull(repo, job, branch, login) {
     return update(job, 'pr', 'Waiting for GitHub to determine mergeability.');
 
   const { headSha } = job.release;
-  await verifyCommit(repo, headSha, job);
-  const [ci, previewUrl, articles] = await Promise.all([
+  await verifyCommit(repo, headSha, job, change);
+  const [ci, previewUrl] = await Promise.all([
     passedCi(repo, headSha),
     vercelDeployment(repo, headSha, 'Preview'),
-    readArticles(repo, BASE),
+    change === englishChange
+      ? change.candidate(
+          repo,
+          BASE,
+          job,
+          'The article slug or official notice appeared on main before merge.'
+        )
+      : undefined,
   ]);
-  if (duplicate(articles, job))
-    throw new ReleaseError('The article slug or official notice appeared on main before merge.');
   if (!ci || !previewUrl)
     return update(job, 'pr', 'Waiting for exact-head CI and Vercel preview success.');
+
+  if (change === translationChange) {
+    const main = await readBranch(repo, BASE);
+    if (!main) throw new ReleaseError('The GitHub production branch is missing.');
+    await change.candidate(repo, main, job);
+    if ((await readBranch(repo, BASE)) !== main) {
+      return update(job, 'pr', 'Main changed during translation verification.');
+    }
+  }
 
   // The REST merge SHA precondition is equivalent to gh pr merge --match-head-commit.
   try {
@@ -444,17 +527,17 @@ async function mergePull(repo, job, branch, login) {
     }
   } catch (error) {
     pull = await repo(`pulls/${number}`);
-    checkPull(job, pull, branch, login);
+    checkPull(job, pull, branch, login, change);
     if (!pull.merged) throw error;
     return mergedRelease(job, pull, branch, { previewUrl });
   }
 
   pull = await repo(`pulls/${number}`);
-  checkPull(job, pull, branch, login);
+  checkPull(job, pull, branch, login, change);
   return mergedRelease(job, pull, branch, { previewUrl });
 }
 
-function pageMatches(html, article, url) {
+function pageMatches(html, article, url, locale) {
   const canonical = [...html.matchAll(/<link\b[^>]*>/gi)].some(
     ([tag]) => /\srel="canonical"/.test(tag) && /\shref="([^"]+)"/.exec(tag)?.[1] === url
   );
@@ -475,20 +558,83 @@ function pageMatches(html, article, url) {
       data['@type'] === 'NewsArticle' &&
       data.headline === article.title &&
       data.url === url &&
-      data.datePublished === article.publishedAt
+      data.datePublished === article.publishedAt &&
+      (locale === undefined || data.inLanguage === locale)
     );
   } catch {
     return false;
   }
 }
 
-async function verifyPublication(repo, job, branch, login, fetchPage) {
+async function verifyTranslations(job, productionUrl, fetchPage) {
+  const entries = Object.entries(job.bundle.translations);
+  const publishedUrls = {};
+  const signal = AbortSignal.timeout(20_000);
+
+  for (let index = 0; index < entries.length; index += 4) {
+    const results = await Promise.all(
+      entries.slice(index, index + 4).map(async ([locale, translation]) => {
+        const url = `${SITE}/${locale}/news/${job.article.slug}`;
+        let response;
+        let html;
+        try {
+          response = await fetchPage(url, {
+            headers: {
+              'User-Agent': 'IncomeTally news release verification',
+              'Cache-Control': 'no-cache',
+            },
+            redirect: 'manual',
+            signal,
+          });
+          if (response.status === 200) html = await response.text();
+        } catch {
+          return { locale, pending: 'the public request failed' };
+        }
+        if (response.status === 404 || response.status === 429 || response.status >= 500) {
+          return { locale, pending: `HTTP ${response.status}` };
+        }
+        if (
+          response.status !== 200 ||
+          !pageMatches(html, { ...job.article, title: translation.title }, url, locale)
+        ) {
+          throw new ReleaseError(
+            `The live ${locale} translation did not match its approved title, canonical URL, or language.`
+          );
+        }
+        return { locale, url };
+      })
+    );
+
+    const pending = results.find((result) => result.pending);
+    if (pending) {
+      return update(
+        job,
+        'merged',
+        `Waiting for the live ${pending.locale} translation (${pending.pending}).`,
+        { productionUrl }
+      );
+    }
+    for (const { locale, url } of results) publishedUrls[locale] = url;
+  }
+
+  return update(
+    job,
+    'published',
+    'Verified the exact production deployment and every live translation.',
+    {
+      productionUrl,
+      publishedUrls,
+    }
+  );
+}
+
+async function verifyPublication(repo, job, branch, login, fetchPage, change) {
   const { number, mergeSha, headSha } = job.release ?? {};
   if (!Number.isSafeInteger(number) || !SHA.test(mergeSha) || !SHA.test(headSha)) {
     throw new ReleaseError('The merged News job is missing its exact release identity.');
   }
   const pull = await repo(`pulls/${number}`);
-  checkPull(job, pull, branch, login);
+  checkPull(job, pull, branch, login, change);
   if (!pull.merged || pull.merge_commit_sha !== mergeSha) {
     throw new ReleaseError('The stored merge commit no longer matches the pull request.');
   }
@@ -496,6 +642,18 @@ async function verifyPublication(repo, job, branch, login, fetchPage) {
   const productionUrl = await vercelDeployment(repo, mergeSha, 'Production');
   if (!productionUrl)
     return update(job, 'merged', 'Waiting for the exact Vercel production deployment.');
+
+  if (change === translationChange) {
+    const [bundles] = await Promise.all([
+      readTranslations(repo, mergeSha),
+      readTranslationSource(repo, mergeSha, job),
+      readTranslationSource(repo, BASE, job),
+    ]);
+    if (!isDeepStrictEqual(bundles[job.article.slug], job.bundle)) {
+      throw new ReleaseError('The exact production commit lacks the approved translation bundle.');
+    }
+    return verifyTranslations(job, productionUrl, fetchPage);
+  }
 
   const publishedUrl = `${SITE}/news/${job.article.slug}`;
   let response;
@@ -542,16 +700,33 @@ async function verifyPublication(repo, job, branch, login, fetchPage) {
   );
 }
 
-export async function advanceRelease(job, { request = githubRequest, fetchPage = fetch } = {}) {
+async function advance(job, request, fetchPage, change) {
   if (!['approved', 'pr', 'merged'].includes(job.phase)) return job;
 
   try {
     const article = articleSchema.safeParse(job.article);
     if (
-      !/^[a-f0-9]{64}$/.test(job.key) ||
+      !SHA256.test(job.key) ||
       !article.success ||
       job.article.slug.length > 100 ||
-      !isDeepStrictEqual(article.data, job.article) ||
+      !isDeepStrictEqual(article.data, job.article)
+    ) {
+      throw new ReleaseError(
+        'The release job does not contain a valid approved article and official notice.'
+      );
+    }
+    if (change === translationChange) {
+      const bundle = bundleSchema.safeParse(job.bundle);
+      if (
+        !bundle.success ||
+        !isDeepStrictEqual(bundle.data, job.bundle) ||
+        newsSourceHash(job.article) !== bundle.data.sourceHash
+      ) {
+        throw new ReleaseError(
+          'The release job does not contain complete approved translations for the English source.'
+        );
+      }
+    } else if (
       job.article.country !== job.brief?.country ||
       !job.article.sources.some(({ url }) => url === job.brief.sourceUrl)
     ) {
@@ -559,7 +734,7 @@ export async function advanceRelease(job, { request = githubRequest, fetchPage =
         'The release job does not contain a valid approved article and official notice.'
       );
     }
-    const branch = `news-auto/${job.key.slice(0, 20)}`;
+    const branch = `${change.branchPrefix}/${job.key.slice(0, 20)}`;
     if (job.release?.branch && job.release.branch !== branch) {
       throw new ReleaseError(
         'The stored release branch differs from the deterministic job branch.'
@@ -572,13 +747,25 @@ export async function advanceRelease(job, { request = githubRequest, fetchPage =
     if (!login)
       throw new ReleaseError('The GitHub CLI did not confirm its authenticated identity.');
 
-    if (job.phase === 'approved') return await stageRelease(request, repo, job, branch, login);
-    if (job.phase === 'pr') return await mergePull(repo, job, branch, login);
-    return await verifyPublication(repo, job, branch, login, fetchPage);
+    if (job.phase === 'approved')
+      return await stageRelease(request, repo, job, branch, login, change);
+    if (job.phase === 'pr') return await mergePull(repo, job, branch, login, change);
+    return await verifyPublication(repo, job, branch, login, fetchPage, change);
   } catch (error) {
     if (error instanceof ReleaseError) {
       return update(job, error.retryable ? job.phase : 'held', error.message);
     }
     return update(job, 'held', 'The release encountered an unexpected response.');
   }
+}
+
+export async function advanceRelease(job, { request = githubRequest, fetchPage = fetch } = {}) {
+  return advance(job, request, fetchPage, englishChange);
+}
+
+export async function advanceTranslationRelease(
+  job,
+  { request = githubRequest, fetchImpl = fetch } = {}
+) {
+  return advance(job, request, fetchImpl, translationChange);
 }

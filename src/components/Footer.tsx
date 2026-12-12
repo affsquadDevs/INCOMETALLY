@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import NextLink from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { siteConfig } from '@/config/site';
@@ -63,21 +62,16 @@ export default function Footer() {
                 {t(section.title)}
               </h3>
               <ul className="space-y-2">
-                {section.links.map((link) => {
-                  const isNews = link.key === 'news';
-                  const FooterLink = isNews ? NextLink : Link;
-                  return (
-                    <li key={link.href}>
-                      <FooterLink
-                        href={link.href}
-                        hrefLang={isNews ? 'en' : undefined}
-                        className="text-white hover:opacity-70 transition-opacity text-sm leading-relaxed"
-                      >
-                        {isNews ? nav('news') : t(link.key)}
-                      </FooterLink>
-                    </li>
-                  );
-                })}
+                {section.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-white hover:opacity-70 transition-opacity text-sm leading-relaxed"
+                    >
+                      {link.key === 'news' ? nav('news') : t(link.key)}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
           ))}

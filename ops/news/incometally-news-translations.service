@@ -1,0 +1,10 @@
+[Unit]
+Description=Translate and publish verified IncomeTally Tax News editions
+After=network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+Environment=INCOMETALLY_NEWS_TRANSLATION_PUBLISH=1
+ExecStart=/usr/bin/flock -n %h/.local/state/incometally-news/translations.lock /usr/bin/env node %h/.local/share/incometally-news/repo/scripts/run-news-translations.mjs tick
+TimeoutStartSec=10min

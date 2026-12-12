@@ -4,7 +4,7 @@
     "getStarted": "Loslegen",
     "aboutUs": "Über uns",
     "guides": "Ratgeber",
-    "news": "Aktuelles (Englisch)",
+    "news": "Aktuelles",
     "toggleMenu": "Menü umschalten",
     "selectLanguage": "Sprache auswählen"
   },
@@ -22,6 +22,23 @@
     "disclaimerLabel": "Haftungsausschluss:",
     "disclaimer": "IncomeTally stellt Einkommens- und Steuerrechner ausschließlich zu Informationszwecken bereit. Die Ergebnisse sind Schätzungen und spiegeln möglicherweise nicht die tatsächlichen Steuerpflichten oder finanziellen Ergebnisse wider. Diese Website bietet keine Finanz-, Steuer- oder Rechtsberatung. Wenden Sie sich für eine individuelle Beratung stets an eine qualifizierte Fachkraft.",
     "rights": "Alle Rechte vorbehalten."
+  },
+  "news": {
+    "title": "Steuernachrichten",
+    "description": "Aktuelles zu Einkommensteuer und Lohnabrechnung mit amtlichen Quellen sowie Veröffentlichungs- und Inkrafttretensdaten.",
+    "breadcrumb": "Navigationspfad",
+    "byline": "Von <author>{name}</author>",
+    "published": "Veröffentlicht",
+    "sourcePublished": "Amtliche Veröffentlichung",
+    "effective": "Inkrafttreten",
+    "officialSources": "Amtliche Quellen",
+    "calculator": "Gehaltsrechner – {country}",
+    "empty": "Steuernachrichten erscheinen hier nach der Veröffentlichung.",
+    "status": {
+      "announcement": "Ankündigung",
+      "guidance": "Amtliche Hinweise",
+      "enacted": "Verabschiedet"
+    }
   },
   "home": {
     "meta": {

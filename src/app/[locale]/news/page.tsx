@@ -1,41 +1,52 @@
 import type { Metadata } from 'next';
-import { permanentRedirect } from 'next/navigation';
-import { setRequestLocale } from 'next-intl/server';
+import { notFound, redirect } from 'next/navigation';
+import { hasLocale } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { defaultLocale } from '@/i18n/routing';
-import { buildPageSeo, localizedUrl } from '@/i18n/seo';
-import { getNewsArticles } from '@/data/news';
-import { countries } from '@/lib/countries';
-import { formatNewsDate, newsDescription, newsStatusLabels, newsTitle } from './news-format';
+import { defaultLocale, locales } from '@/i18n/routing';
+import { buildPageSeo } from '@/i18n/seo';
+import { getNewsArchiveLocales, getNewsArticles } from '@/data/news';
+import { getLocalizedCountry } from '@/lib/content';
+import { formatNewsDate } from './news-format';
 
 const path = '/news';
 
-const { openGraph } = buildPageSeo(defaultLocale, path, {
-  type: 'website',
-  title: newsTitle,
-  description: newsDescription,
-});
+interface PageProps {
+  params: Promise<{ locale: string }>;
+}
 
-export const metadata: Metadata = {
-  title: newsTitle,
-  description: newsDescription,
-  alternates: { canonical: localizedUrl(defaultLocale, path) },
-  openGraph,
-};
-
-export default async function NewsPage({ params }: { params: Promise<{ locale: string }> }) {
+async function getArchiveForPage(params: PageProps['params']) {
   const { locale } = await params;
-  if (locale !== defaultLocale) permanentRedirect(path);
-  setRequestLocale(locale);
+  if (!hasLocale(locales, locale)) notFound();
+  const articles = getNewsArticles(locale);
+  if (locale !== defaultLocale && articles.length === 0) redirect(path);
+  return { locale, articles };
+}
 
-  const articles = getNewsArticles();
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await getArchiveForPage(params);
+  const t = await getTranslations({ locale, namespace: 'news' });
+  const title = t('title');
+  const description = t('description');
+
+  return {
+    title,
+    description,
+    ...buildPageSeo(locale, path, { type: 'website', title, description }, getNewsArchiveLocales()),
+  };
+}
+
+export default async function NewsPage({ params }: PageProps) {
+  const { locale, articles } = await getArchiveForPage(params);
+  setRequestLocale(locale);
+  const t = await getTranslations('news');
 
   return (
     <div className="min-h-screen pt-16">
       <div className="mx-auto max-w-4xl px-6 py-12 md:py-16 lg:px-12">
         <header className="mb-10">
-          <h1 className="mb-4 text-4xl text-black md:text-5xl">{newsTitle}</h1>
-          <p className="max-w-2xl text-lg leading-relaxed text-black/70">{newsDescription}</p>
+          <h1 className="mb-4 text-4xl text-black md:text-5xl">{t('title')}</h1>
+          <p className="max-w-2xl text-lg leading-relaxed text-black/70">{t('description')}</p>
         </header>
 
         {articles.length > 0 ? (
@@ -44,10 +55,10 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
               <li key={article.slug}>
                 <article className="rounded-lg border border-black/10 bg-white p-5 sm:p-6">
                   <p className="mb-2 text-sm text-black/70">
-                    {countries[article.country].name}
+                    {getLocalizedCountry(article.country, locale)?.displayName}
                     <span aria-hidden="true"> · </span>
                     <span className="sr-only">, </span>
-                    {newsStatusLabels[article.status]}
+                    {t(`status.${article.status}`)}
                   </p>
                   <h2 className="mb-2 text-xl leading-snug text-black md:text-2xl">
                     <Link
@@ -60,16 +71,16 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
                   <p className="mb-4 leading-relaxed text-black/70">{article.description}</p>
                   <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-black/70">
                     <span>
-                      Published{' '}
+                      {t('published')}{' '}
                       <time dateTime={article.publishedAt}>
-                        {formatNewsDate(article.publishedAt)}
+                        {formatNewsDate(article.publishedAt, locale)}
                       </time>
                     </span>
                     {article.effectiveDate && (
                       <span>
-                        Effective{' '}
+                        {t('effective')}{' '}
                         <time dateTime={article.effectiveDate}>
-                          {formatNewsDate(article.effectiveDate)}
+                          {formatNewsDate(article.effectiveDate, locale)}
                         </time>
                       </span>
                     )}
@@ -80,7 +91,7 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
           </ol>
         ) : (
           <p className="rounded-lg border border-black/10 bg-white p-6 text-black/70">
-            Tax updates will appear here when published.
+            {t('empty')}
           </p>
         )}
       </div>

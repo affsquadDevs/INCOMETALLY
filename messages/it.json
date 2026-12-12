@@ -4,7 +4,7 @@
     "getStarted": "Inizia",
     "aboutUs": "Chi siamo",
     "guides": "Guide",
-    "news": "Notizie (in inglese)",
+    "news": "Notizie",
     "toggleMenu": "Apri/chiudi menu",
     "selectLanguage": "Seleziona lingua"
   },
@@ -22,6 +22,23 @@
     "disclaimerLabel": "Avvertenza:",
     "disclaimer": "IncomeTally fornisce calcolatori di reddito e imposte solo a scopo informativo. I risultati sono stime e potrebbero non riflettere gli obblighi fiscali reali o i risultati finanziari. Questo sito non fornisce consulenza finanziaria, fiscale o legale. Consulta sempre un professionista qualificato per indicazioni personalizzate.",
     "rights": "Tutti i diritti riservati."
+  },
+  "news": {
+    "title": "Notizie fiscali",
+    "description": "Novità sull’imposta sul reddito e sulle buste paga, con fonti ufficiali e date di pubblicazione e di entrata in vigore.",
+    "breadcrumb": "Percorso di navigazione",
+    "byline": "A cura di <author>{name}</author>",
+    "published": "Pubblicazione",
+    "sourcePublished": "Pubblicazione della fonte ufficiale",
+    "effective": "Entrata in vigore",
+    "officialSources": "Fonti ufficiali",
+    "calculator": "Calcolatore dello stipendio – {country}",
+    "empty": "Le notizie fiscali saranno pubblicate qui.",
+    "status": {
+      "announcement": "Annuncio",
+      "guidance": "Indicazioni ufficiali",
+      "enacted": "Promulgazione"
+    }
   },
   "home": {
     "meta": {

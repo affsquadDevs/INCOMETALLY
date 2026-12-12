@@ -4,7 +4,7 @@
     "getStarted": "Kom igång",
     "aboutUs": "Om oss",
     "guides": "Guider",
-    "news": "Nyheter (på engelska)",
+    "news": "Nyheter",
     "toggleMenu": "Växla meny",
     "selectLanguage": "Välj språk"
   },
@@ -22,6 +22,23 @@
     "disclaimerLabel": "Friskrivning:",
     "disclaimer": "IncomeTally tillhandahåller inkomst- och skattekalkylatorer endast i informationssyfte. Resultaten är uppskattningar och återspeglar kanske inte faktiska skatteförpliktelser eller ekonomiska utfall. Den här webbplatsen ger inte finansiell, skattemässig eller juridisk rådgivning. Rådgör alltid med en kvalificerad expert för personlig vägledning.",
     "rights": "Med ensamrätt."
+  },
+  "news": {
+    "title": "Skattenyheter",
+    "description": "Nyheter om inkomstskatt och löner från officiella källor, med publiceringsdatum och datum då ändringarna börjar gälla.",
+    "breadcrumb": "Brödsmulor",
+    "byline": "Av <author>{name}</author>",
+    "published": "Publicerad",
+    "sourcePublished": "Officiell publicering",
+    "effective": "Börjar gälla",
+    "officialSources": "Officiella källor",
+    "calculator": "Lönekalkylator – {country}",
+    "empty": "Skattenyheter publiceras här.",
+    "status": {
+      "announcement": "Meddelande",
+      "guidance": "Officiell vägledning",
+      "enacted": "Antagen"
+    }
   },
   "home": {
     "meta": {

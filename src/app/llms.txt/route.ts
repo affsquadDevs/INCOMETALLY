@@ -1,5 +1,5 @@
-import { getNewsArticles } from '@/data/news';
-import { defaultLocale } from '@/i18n/routing';
+import { getNewsArchiveLocales, getNewsArticles } from '@/data/news';
+import { defaultLocale, localeNames } from '@/i18n/routing';
 import { localizedUrl } from '@/i18n/seo';
 import { countries, getAllCountryCodes } from '@/lib/countries';
 
@@ -28,6 +28,12 @@ export function GET(): Response {
     sources.map(({ url, name }) => [url, name] as const)
   );
   const officialLinks = Array.from(new Map(citedSources), ([url, name]) => link(name, url));
+  const newsArchives = [
+    link('Tax News and the latest official updates', url('/news')),
+    ...getNewsArchiveLocales()
+      .filter((locale) => locale !== defaultLocale)
+      .map((locale) => link(localeNames[locale], localizedUrl(locale, '/news'))),
+  ];
   const calculators = [
     link('Salary calculator hub', url('/salary-calculator')),
     ...getAllCountryCodes().map((code) =>
@@ -37,10 +43,10 @@ export function GET(): Response {
 
   const text = [
     '# IncomeTally',
-    '> IncomeTally provides salary and take-home pay estimates, tax guides, and English-language tax and payroll news based on official sources.',
-    'Tax News checks official government and tax authority feeds every 10 minutes for the nine countries below. Each published article links to the original notice and identifies the authority’s publication date, legal status, and effective date when established. This file lists recent articles from the same published collection as Tax News.',
+    '> IncomeTally provides salary and take-home pay estimates, tax guides, and tax and payroll news based on official sources.',
+    'Tax News checks official government and tax authority feeds every 10 minutes for the nine countries below. Each published article links to the original notice and identifies the authority’s publication date, legal status, and effective date when established. Recent articles below link to the English originals. The linked local-language archives list articles with translations.',
     'For time-sensitive answers, check the linked authority for revisions and distinguish its publication date, the rule’s effective date, and IncomeTally’s article date. For calculations, select the applicable tax year and jurisdiction on the country calculator. Each calculator lists the official sources for its estimates. News publication and calculator updates follow separate schedules.',
-    `## Tax News\n\n${link('Tax News and the latest official updates', url('/news'))}`,
+    `## Tax News\n\n${newsArchives.join('\n')}`,
     ...(articles.length ? [`## Recent articles\n\n${articles.join('\n')}`] : []),
     ...(officialLinks.length
       ? [`## Official sources for recent articles\n\n${officialLinks.join('\n')}`]

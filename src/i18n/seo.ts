@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { locales, defaultLocale } from '@/i18n/routing';
+import { locales, defaultLocale, type Locale } from '@/i18n/routing';
 import { siteConfig } from '@/config/site';
 
 const domain = siteConfig.domain;
@@ -49,9 +49,13 @@ export interface Alternates {
  * @example
  *   alternates: buildAlternates(locale, '/about-us')
  */
-export function buildAlternates(locale: string, path: string): Alternates {
+export function buildAlternates(
+  locale: string,
+  path: string,
+  availableLocales: readonly Locale[] = locales
+): Alternates {
   const languages: Record<string, string> = {};
-  for (const l of locales) {
+  for (const l of availableLocales) {
     languages[l] = localizedUrl(l, path);
   }
   languages['x-default'] = localizedUrl(defaultLocale, path);
@@ -65,9 +69,10 @@ export function buildAlternates(locale: string, path: string): Alternates {
 export function buildPageSeo(
   locale: string,
   path: string,
-  openGraph: NonNullable<Metadata['openGraph']>
+  openGraph: NonNullable<Metadata['openGraph']>,
+  availableLocales: readonly Locale[] = locales
 ): Pick<Metadata, 'alternates' | 'openGraph'> {
-  const alternates = buildAlternates(locale, path);
+  const alternates = buildAlternates(locale, path, availableLocales);
 
   return {
     alternates,
