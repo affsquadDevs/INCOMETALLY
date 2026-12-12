@@ -71,6 +71,56 @@ describe('news translation editorial gate', () => {
     });
   });
 
+  test('accepts Greek euro names, ordinal days, and the month–year connective', () => {
+    const greek = {
+      title: 'Φορολογικά όρια για τον Ιανουάριο του 2027',
+      description: 'Παραμένουν σε ισχύ το όριο των 40.000,50 ευρώ και ο συντελεστής 20 %.',
+      body: `Στην ανακοίνωση της 11ης Δεκεμβρίου του 2026, η αρχή επιβεβαίωσε το όριο των 40.000,50 ευρώ και τον συντελεστή 20 %. Το έντυπο 1040-X παραμένει διαθέσιμο. [Επίσημη ανακοίνωση](${sourceUrl})`,
+    };
+    expect(validateTranslations(article, ['el'], { el: greek }).success).toBe(true);
+
+    const wrongDay = { ...greek, body: greek.body.replace('11ης', '12ης') };
+    expect(validateTranslations(article, ['el'], { el: wrongDay }).success).toBe(false);
+  });
+
+  test('accepts Ukrainian euro names while preserving the amount and currency', () => {
+    const ukrainian = {
+      title: 'Податкові пороги на січень 2027 року',
+      description: 'Поріг у 40 000,50 євро та ставка 20 % залишаються чинними.',
+      body: `11 грудня 2026 року орган підтвердив поріг у 40 000,50 євро та ставку 20 %. Форма 1040-X залишається доступною. [Офіційне повідомлення](${sourceUrl})`,
+    };
+    expect(validateTranslations(article, ['uk'], { uk: ukrainian }).success).toBe(true);
+
+    const wrongCurrency = {
+      ...ukrainian,
+      description: ukrainian.description.replace('євро', 'USD'),
+    };
+    expect(validateTranslations(article, ['uk'], { uk: wrongCurrency }).success).toBe(false);
+  });
+
+  test('accepts spaces around the separators in Czech day-month-year dates', () => {
+    const czech = {
+      title: 'Daňové limity pro leden 2027',
+      description: 'Limit 40 000,50 eur a sazba 20 % zůstávají v platnosti.',
+      body: `Dne 11. 12. 2026 úřad potvrdil limit 40 000,50 eur a sazbu 20 %. Formulář 1040-X zůstává k dispozici. [Oficiální oznámení](${sourceUrl})`,
+    };
+    expect(validateTranslations(article, ['cs'], { cs: czech }).success).toBe(true);
+
+    const wrongDate = { ...czech, body: czech.body.replace('11. 12. 2026', '12. 11. 2026') };
+    expect(validateTranslations(article, ['cs'], { cs: wrongDate }).success).toBe(false);
+  });
+
+  test.each(['‐', '‑'])(
+    'normalizes the typographic hyphen %s in an otherwise exact form code',
+    (hyphen) => {
+      const sameCode = { ...french, body: french.body.replace('1040-X', `1040${hyphen}X`) };
+      expect(validateTranslations(article, ['fr'], { fr: sameCode }).success).toBe(true);
+
+      const wrongCode = { ...french, body: french.body.replace('1040-X', `1040${hyphen}NR`) };
+      expect(validateTranslations(article, ['fr'], { fr: wrongCode }).success).toBe(false);
+    }
+  );
+
   test.each([
     [
       'pl',

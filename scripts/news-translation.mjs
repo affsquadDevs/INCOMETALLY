@@ -72,7 +72,7 @@ function lookup(groups) {
 }
 
 const units = lookup({
-  EUR: '€|euro|euros|eur',
+  EUR: '€|euro|euros|eur|ευρώ|євро',
   USD: '$|us$|us dollar|us dollars|us-dollar|usd',
   GBP: '£|gbp',
   PLN: 'pln|zł',
@@ -122,7 +122,7 @@ function monthNames(locale) {
       for (let month = 1; month <= 12; month += 1) {
         const parts = format.formatToParts(new Date(Date.UTC(2026, month - 1, 15)));
         const name = fold(parts.find((part) => part.type === 'month').value).replace(/\.$/, '');
-        names.set(name, String(month).padStart(2, '0'));
+        if (/^\p{L}/u.test(name)) names.set(name, String(month).padStart(2, '0'));
       }
     }
   }
@@ -145,7 +145,7 @@ function dateKey(year, month, day) {
 function removeDates(text, locale, facts) {
   const names = monthNames(locale);
   const words = alternatives(names);
-  const ordinal = '(\\d{1,2})(?:st|nd|rd|th|er|:[ae]|\\.[ºª]|[.º°])?';
+  const ordinal = '(\\d{1,2})(?:st|nd|rd|th|er|ης|η|:[ae]|\\.[ºª]|[.º°])?';
   const month = `(${words})\\.?`;
   const yearLink = '(?:(?:de|del|of|roku|του|des jahres)\\s+)?';
   const monthDayYear = new RegExp(
@@ -178,8 +178,12 @@ function removeDates(text, locale, facts) {
       remember(match, year, names.get(month), day)
     )
     .replace(monthYear, (match, month, year) => remember(match, year, names.get(month)))
-    .replace(/(?<!\d)(\d{1,2})([./])(\d{1,2})\2(\d{4})(?!\d)/g, (match, first, _, second, year) =>
-      locale === 'en' ? remember(match, year, first, second) : remember(match, year, second, first)
+    .replace(
+      /(?<!\d)(\d{1,2}) *([./]) *(\d{1,2}) *\2 *(\d{4})(?!\d)/g,
+      (match, first, _, second, year) =>
+        locale === 'en'
+          ? remember(match, year, first, second)
+          : remember(match, year, second, first)
     )
     .replace(monthDay, (match, month, day) => remember(match, undefined, names.get(month), day))
     .replace(dayMonth, (match, day, month) => remember(match, undefined, names.get(month), day));
@@ -206,10 +210,12 @@ function factsIn(value, locale) {
     .map(([symbol]) => symbol)
     .filter((symbol) => !/^[0-9]$/.test(symbol))
     .map((symbol) => `numeric-symbol:${symbol}`);
-  const identifiers = value.replace(/\b(?:\d{2,6}-[A-Z]{1,6}|[A-Z]{1,6}-\d{1,6})\b/g, (code) => {
-    facts.push(`identifier:${code}`);
-    return '\n';
-  });
+  const identifiers = value
+    .replace(/[\u2010\u2011]/g, '-')
+    .replace(/\b(?:\d{2,6}-[A-Z]{1,6}|[A-Z]{1,6}-\d{1,6})\b/g, (code) => {
+      facts.push(`identifier:${code}`);
+      return '\n';
+    });
   const withoutDates = removeDates(fold(identifiers), locale, facts);
   const format = new Intl.NumberFormat(locale).formatToParts(12345.6);
   const decimal = format.find((part) => part.type === 'decimal').value;
