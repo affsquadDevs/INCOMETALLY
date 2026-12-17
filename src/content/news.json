@@ -57,5 +57,22 @@
       }
     ],
     "publishedAt": "2026-12-12T00:09:16.691Z"
+  },
+  {
+    "slug": "irs-extends-dyed-diesel-penalty-relief-through-march-2027",
+    "country": "US",
+    "title": "IRS extends dyed diesel penalty relief through March 31, 2027",
+    "description": "Farmers, truckers and other businesses have three more months of federal penalty relief and reduced paperwork for certain uses of dyed diesel fuel.",
+    "body": "The IRS has extended nationwide relief from federal excise tax penalties for people and businesses that sell or use dyed diesel fuel to power vehicles on highways. The relief will continue through March 31, 2027, three months beyond its previous expiration date.\n\nThe extension also covers certain reporting and recordkeeping requirements for taxable uses of dyed diesel. According to the [IRS announcement](https://www.irs.gov/newsroom/irs-extends-penalty-relief-for-dyed-diesel-fuel-reporting), the existing terms and conditions remain in place throughout the extended period.\n\nFor farmers, truckers and other businesses, the extension means less paperwork and continued flexibility to choose between clear and dyed diesel. The IRS has also moved references to January 1, 2027, in its earlier relief announcements to April 1, 2027.\n\nState excise tax rules may differ. The IRS says many states have introduced similar relief, but some have not. Businesses can check with their applicable state agencies for current state-level guidance.",
+    "sourcePublishedAt": "2026-12-17",
+    "effectiveDate": null,
+    "status": "announcement",
+    "sources": [
+      {
+        "url": "https://www.irs.gov/newsroom/irs-extends-penalty-relief-for-dyed-diesel-fuel-reporting",
+        "name": "Internal Revenue Service — IRS extends penalty relief for dyed diesel fuel reporting (IR-2026-152)"
+      }
+    ],
+    "publishedAt": "2026-12-17T18:18:26.494Z"
   }
 ]
