@@ -170,6 +170,15 @@ export default async function CountryCalculatorPage({ params }: PageProps) {
               {t('howItWorksHeading', { country: country.displayName })}
             </h2>
             <div className="prose prose-lg max-w-none">
+              {locale === 'en' && country.code === 'US' && (
+                <p className="mb-4 text-black opacity-90">
+                  See a worked take-home pay example for a $60,000 salary in our guide to{' '}
+                  <Link href="/guides/gross-income-vs-net-income" className="underline">
+                    gross income vs. net income
+                  </Link>
+                  .
+                </p>
+              )}
               <div className="text-black opacity-90 leading-relaxed whitespace-pre-line">
                 {country.taxExplanation}
               </div>

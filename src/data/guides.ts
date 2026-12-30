@@ -672,6 +672,14 @@ You can calculate income manually, but it quickly becomes complex once taxes are
 
 This is exactly what the IncomeTally [salary calculator](/salary-calculator) is designed to do — estimate income across different pay periods and countries using transparent assumptions. If you are paid by the hour or want to switch between pay periods, see [how to convert hourly, monthly and yearly income](/guides/how-to-convert-income-pay-periods).
 
+### US example: $60,000 gross salary
+
+Open the [US salary calculator](/salary-calculator/us) for tax year 2026. Select **Yearly**, enter **60000** as gross income, and choose **Single**, **Employee (W-2)**, and **Standard deduction**. Leave the age and blindness boxes unchecked and keep dependents, pre-tax deductions, and state and local tax rates at zero. Assume wages are the only income and there are no tax credits or benefit deductions.
+
+The calculator subtracts the $16,100 standard deduction to get $43,900 of taxable income. It estimates $5,020 in federal income tax using the [IRS 2026 tax brackets and standard deduction](https://www.irs.gov/irb/2025-45_IRB#REV-PROC-2025-32) and subtracts $3,720 in Social Security and $870 in Medicare using the [IRS 2026 employee payroll tax rates](https://www.irs.gov/pub/irs-prior/p15--2026.pdf).
+
+That leaves an estimated **$50,390 per year**, or **$4,199.17 per month** averaged over 12 months. Your paycheck can differ because payroll may include other deductions and your federal withholding depends on your pay and Form W-4. See the [IRS guide to tax withholding](https://www.irs.gov/payments/tax-withholding).
+
 ## Why Understanding Income Matters
 
 Knowing the difference between gross and net income helps you compare job offers accurately, avoid salary disappointment, plan your monthly budget, understand your real purchasing power, and estimate taxes more realistically. It is especially important for freelancers, remote workers, and people relocating between countries.
